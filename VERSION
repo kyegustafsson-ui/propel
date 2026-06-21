@@ -1,0 +1,67 @@
+v1.7.0
+Released: June 19, 2026
+
+Major Updates (v1.7.0):
+- THEME ENGINE: black night mode with top blue gradient + light gridlines; full light-mode redo with black-glass surfaces; drop shadows stripped from cards/buttons
+- SETTINGS MODAL: floating centered dialog (TradingView-style) — escape to close, backdrop click to close
+- SYSTEM THEME: auto-follows OS preference; live updates when Windows/Mac toggles
+- THEME ICONS: laptop icons for each option (filled-dark for night, sun for day, split for system)
+- BRANDING: new propel. wordmark with 3-blade propeller as the 'o'; light-variant app icon
+- VISUAL DATA: clipped chart labels fixed; invalid box-shadow stripped
+
+v1.6.0
+Released: June 13, 2026
+
+Major Updates (v1.6.0):
+- AURORA GLASS THEME: frosted panels over an animated, cursor-reactive gradient (3rd theme)
+- Propel branding wired into sidebar + favicon
+
+Major Updates (v1.5.0): June 6, 2026
+
+Major Updates (v1.5.0):
+- TRADER PROFILE: behavioral coaching from your journal (tilt, hold-time, time-of-day edge, emotion, grade honesty)
+- Plain-English summary of your strongest behavioral patterns
+- Sample trades now include exit times
+
+Major Updates (v1.4.0): June 6, 2026
+
+Major Updates (v1.4.0):
+- DASHBOARD REDESIGN: hero zone with giant win-rate + net P&L, segmented win/loss/open pill bar
+- AMBIENT GLOW: color haze behind header and hero
+- INSIGHTS: bright pastel cards keyed by severity
+- APP-WIDE: translucent soft-surface cards, larger radii, circular icon buttons (dark + light)
+
+Major Updates (v1.3.0):
+- MODERN THEME SYSTEM: "Midnight Indigo" dark mode + "Clean Daylight" light mode
+- TYPOGRAPHY: Inter as default UI font; monospace retained for numbers/prices/P&L
+- REFINED UI: softer corners, reduced all-caps, unified accent hover/glow states
+- Semantic green/red P&L coloring preserved
+
+--- Previous (v1.0.1) ---
+Released: May 16, 2026 (Evening)
+
+Major Updates:
+- BLACK THEME: Replaced blue accent colors with black for a more professional look
+- SLIDE-BASED TRADE LOGGER: 6-step wizard interface with Continue buttons for intuitive trade entry
+- INTEGRATED WEEKLY GOALS: Weekly goals now appear as a subcategory in the main Goals tab
+- THEME SETTINGS: New settings modal (⚙️ button) with dark/light mode toggle
+- FONT CUSTOMIZATION: 5 font options (Inter, Roboto, Poppins, Open Sans, Lato)
+- IMPROVED AESTHETICS: Black-themed UI with better visual hierarchy
+- CSS VARIABLES: Dynamic theming system for easy future customization
+
+Features:
+- Multi-pattern trade logging (CISD, IFVG, FVG, ATH, EQH, EQL, Data High, Displacement)
+- Step-by-step trade entry wizard
+- Risk management with R:R calculation
+- Performance dashboard with pattern analytics
+- Integrated weekly & daily goals tracker
+- Rules engine with violation auditing
+- Emotion tracking
+- Trade grade system (A-D)
+- Memory file sync to trading journal
+- Transcript parser for automated trade logging
+- Delete trade functionality
+- Theme & font customization
+
+Status: Stable (V1.0.1)
+Production-ready with enhanced UX and theming.

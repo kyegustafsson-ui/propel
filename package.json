@@ -1,0 +1,86 @@
+{
+  "name": "propel",
+  "version": "1.7.1",
+  "author": "Kye",
+  "description": "Professional trading analysis with pattern recognition, rule auditing, real-time validation, and data backup",
+  "main": "./electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-build-win": "npm run build && electron-builder --win --publish never",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2",
+    "electron-is-dev": "^2.0.0",
+    "electron-log": "^5.0.0",
+    "electron-updater": "^6.1.1",
+    "phosphor-react": "^1.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^26.8.1",
+    "react-scripts": "5.0.1",
+    "wait-on": "^7.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.propel.desktop",
+    "productName": "Propel",
+    "directories": {
+      "buildResources": "public",
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "build/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "forceCodeSigning": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Propel",
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "artifactName": "Propel-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Propel-${version}-portable.exe"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "kyegu",
+      "repo": "propel"
+    },
+    "extraMetadata": {
+      "main": "./electron/main.js"
+    }
+  }
+}

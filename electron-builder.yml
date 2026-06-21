@@ -1,0 +1,40 @@
+appId: com.propel.desktop
+productName: Propel
+directories:
+  buildResources: public
+  output: dist
+
+files:
+  - from: build
+    to: .
+  - electron/**/*
+  - node_modules/**/*
+  - package.json
+  - "!public/electron.js"
+
+win:
+  target:
+    - nsis
+    - portable
+  forceCodeSigning: false
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Propel
+  installerIcon: public/icon.ico
+  uninstallerIcon: public/icon.ico
+  artifactName: Propel-Setup-${version}.exe
+
+portable:
+  artifactName: Propel-${version}-portable.exe
+
+publish:
+  provider: github
+  owner: kyegu
+  repo: trading-journal-app
+
+extraMetadata:
+  main: electron/main.js
