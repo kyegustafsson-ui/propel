@@ -1,7 +1,7 @@
 {
   "name": "propel",
-  "version": "1.7.1",
-  "author": "Kye",
+  "version": "1.8.1",
+  "author": "Propel",
   "description": "Professional trading analysis with pattern recognition, rule auditing, real-time validation, and data backup",
   "main": "./electron/main.js",
   "homepage": "./",
@@ -10,10 +10,12 @@
     "build": "react-scripts build",
     "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
     "electron-build-win": "npm run build && electron-builder --win --publish never",
+    "electron-release-win": "npm run build && electron-builder --win --publish always",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
   "dependencies": {
+    "@sentry/electron": "^5.12.0",
     "@supabase/supabase-js": "^2.108.2",
     "electron-is-dev": "^2.0.0",
     "electron-log": "^5.0.0",
@@ -26,6 +28,7 @@
     "concurrently": "^8.0.0",
     "electron": "^27.0.0",
     "electron-builder": "^26.8.1",
+    "electron-icon-builder": "^2.0.1",
     "react-scripts": "5.0.1",
     "wait-on": "^7.0.0"
   },
@@ -56,14 +59,13 @@
     ],
     "win": {
       "target": [
-        "nsis",
-        "portable"
+        "nsis"
       ],
       "forceCodeSigning": false
     },
     "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
+      "oneClick": true,
+      "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Propel",
@@ -71,12 +73,9 @@
       "uninstallerIcon": "public/icon.ico",
       "artifactName": "Propel-Setup-${version}.exe"
     },
-    "portable": {
-      "artifactName": "Propel-${version}-portable.exe"
-    },
     "publish": {
       "provider": "github",
-      "owner": "kyegu",
+      "owner": "kyegustafsson-ui",
       "repo": "propel"
     },
     "extraMetadata": {

@@ -41,8 +41,8 @@ async function pushAccounts(names) {
   const cloudNames = new Set((cloud || []).map((r) => r.name));
   const local = new Set(names);
 
-  // Upsert with display_order
-  const rows = names.map((name, i) => ({ name, display_order: i }));
+  // Upsert with position
+  const rows = names.map((name, i) => ({ name, position: i }));
   if (rows.length) {
     await supabase.from('accounts').upsert(rows, { onConflict: 'user_id,name' });
   }
@@ -151,7 +151,7 @@ export async function hydrateFromCloud() {
     const { data: accountRows } = await supabase
       .from('accounts')
       .select('*')
-      .order('display_order', { ascending: true });
+      .order('position', { ascending: true });
     if (accountRows && accountRows.length > 0) {
       const names = accountRows.map((r) => r.name);
       const details = {};

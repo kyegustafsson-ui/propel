@@ -19,20 +19,20 @@ create table if not exists public.trades (
   id              bigserial primary key,
   user_id         uuid not null references auth.users(id) on delete cascade,
   client_id       text,                          -- original localStorage id (for migration dedupe)
-  date            date not null,
+  date            date,
   entry_time      text,
   exit_time       text,
   patterns        text[] default '{}',
-  direction       text check (direction in ('Long', 'Short')),
+  direction       text,    -- validation done client-side; no DB CHECK to keep migrations flexible
   entry_price     numeric,
   exit_price      numeric,
   stop_loss       numeric,
   take_profit     numeric,
   risk_amount     numeric,
   risk_type       text default 'USD',
-  result          text check (result in ('PENDING', 'WIN', 'LOSS', 'BE')),
+  result          text,    -- WIN | LOSS | BE | PENDING
   emotion         text,
-  grade           text check (grade in ('A', 'B', 'C', 'D')),
+  grade           text,    -- A | B | C | D
   notes           text,
   account         text,
   image_url       text,
@@ -44,6 +44,11 @@ create table if not exists public.trades (
 
 create index if not exists trades_user_id_date_idx on public.trades(user_id, date desc);
 create index if not exists trades_user_client_idx on public.trades(user_id, client_id);
+
+-- Required for first-login migration upsert (ON CONFLICT user_id, client_id).
+-- NULLs in client_id don't conflict so untagged rows are allowed.
+alter table public.trades drop constraint if exists trades_user_client_id_unique;
+alter table public.trades add constraint trades_user_client_id_unique unique (user_id, client_id);
 
 alter table public.trades enable row level security;
 
@@ -87,6 +92,10 @@ create table if not exists public.patterns (
   date_added  date default current_date,
   created_at  timestamptz default now()
 );
+
+-- Required for preferencesSync + first-login migration upsert
+alter table public.patterns drop constraint if exists patterns_user_name_unique;
+alter table public.patterns add constraint patterns_user_name_unique unique (user_id, name);
 
 alter table public.patterns enable row level security;
 create policy "patterns_select_own" on public.patterns for select  using  (auth.uid() = user_id);
@@ -178,3 +187,32 @@ create trigger goals_set_updated_at before update on public.goals
 drop trigger if exists prefs_set_updated_at on public.preferences;
 create trigger prefs_set_updated_at before update on public.preferences
   for each row execute function public.set_updated_at();
+
+-- ----------------------------------------------------------------------------
+-- DEFAULTS for user_id columns — auto-populate with auth.uid() on INSERT so
+-- the JS code doesn't need to pass user_id on every row. Without this every
+-- insert hits RLS rejection unless the app remembers to set user_id.
+-- ----------------------------------------------------------------------------
+alter table public.trades         alter column user_id set default auth.uid();
+alter table public.accounts       alter column user_id set default auth.uid();
+alter table public.patterns       alter column user_id set default auth.uid();
+alter table public.rules          alter column user_id set default auth.uid();
+alter table public.goals          alter column user_id set default auth.uid();
+alter table public.preferences    alter column user_id set default auth.uid();
+alter table public.migration_flag alter column user_id set default auth.uid();
+
+-- ----------------------------------------------------------------------------
+-- TABLE-LEVEL GRANTS — required in addition to RLS policies. Without these
+-- the authenticated role gets "42501 permission denied for table" on any
+-- query, even when RLS allows the row.
+-- ----------------------------------------------------------------------------
+grant select, insert, update, delete on public.trades         to authenticated;
+grant select, insert, update, delete on public.accounts       to authenticated;
+grant select, insert, update, delete on public.patterns       to authenticated;
+grant select, insert, update, delete on public.rules          to authenticated;
+grant select, insert, update, delete on public.goals          to authenticated;
+grant select, insert, update, delete on public.preferences    to authenticated;
+grant select, insert, update, delete on public.migration_flag to authenticated;
+
+-- bigserial primary keys use sequences which need their own grant for INSERT
+grant usage, select on all sequences in schema public to authenticated;

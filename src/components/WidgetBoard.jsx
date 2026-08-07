@@ -6,9 +6,7 @@ const card = {
   border: '1px solid var(--surface-border)',
   borderRadius: '16px',
   padding: '14px 16px',
-  boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)',
-  backdropFilter: 'blur(5px) saturate(1.35)',
-  WebkitBackdropFilter: 'blur(5px) saturate(1.35)',
+  boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'
 };
 const titleStyle = { color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 600, marginBottom: '10px' };
 const mono = { fontFamily: 'var(--font-mono)' };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Icon from './Icon';
 import { TrendUp, ChartBar } from 'phosphor-react';
 
@@ -9,82 +9,61 @@ import { TrendUp, ChartBar } from 'phosphor-react';
 function VisualData({ trades, stats }) {
   const [timeframe, setTimeframe] = useState('all'); // all, 30, 7, 1
 
-  // Filter trades by timeframe
-  const getFilteredTrades = () => {
+  // PERF #3: all derived data memoized on [trades, timeframe] — previously
+  // ran 3 full sorts + 4 list scans on EVERY render (including hover, scroll,
+  // and unrelated state changes). With 500+ trades that was the main jank.
+  const filteredTrades = useMemo(() => {
     if (timeframe === 'all') return trades;
-
-    const now = new Date();
     const days = timeframe === '30' ? 30 : timeframe === '7' ? 7 : 1;
-    const cutoffDate = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+    const cutoffDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    return trades.filter((trade) => new Date(trade.date) >= cutoffDate);
+  }, [trades, timeframe]);
 
-    return trades.filter(trade => new Date(trade.date) >= cutoffDate);
-  };
-
-  const filteredTrades = getFilteredTrades();
-  // Calculate cumulative win rate data
-  const getCumulativeWinRate = () => {
+  const winRateData = useMemo(() => {
     if (filteredTrades.length === 0) return [];
     const sorted = [...filteredTrades].sort((a, b) => new Date(a.date) - new Date(b.date));
     let wins = 0, total = 0;
-    return sorted.map(trade => {
+    return sorted.map((trade) => {
       total++;
       if (trade.result === 'WIN') wins++;
-      return {
-        date: trade.date,
-        winRate: (wins / total) * 100,
-        trades: total
-      };
+      return { date: trade.date, winRate: (wins / total) * 100, trades: total };
     });
-  };
+  }, [filteredTrades]);
 
-  // Calculate cumulative P&L
-  const getEquityCurve = () => {
+  const equityCurveData = useMemo(() => {
     if (filteredTrades.length === 0) return [];
     const sorted = [...filteredTrades].sort((a, b) => new Date(a.date) - new Date(b.date));
     let cumulative = 0;
-    return sorted.map(trade => {
+    return sorted.map((trade) => {
       if (trade.result === 'WIN') cumulative += parseFloat(trade.riskAmount || 0) * parseFloat(trade.riskReward || 1);
       else if (trade.result === 'LOSS') cumulative -= parseFloat(trade.riskAmount || 0);
-      return {
-        date: trade.date,
-        pnl: cumulative
-      };
+      return { date: trade.date, pnl: cumulative };
     });
-  };
+  }, [filteredTrades]);
 
-  // Get pattern win rates
-  const getPatternWinRates = () => {
-    const PATTERN_LIST = [...new Set(filteredTrades.flatMap(t => t.patterns || []))];
-    const stats = {};
-
-    PATTERN_LIST.forEach(pattern => {
-      stats[pattern] = { wins: 0, total: 0 };
-    });
-
-    filteredTrades.forEach(trade => {
-      if (trade.patterns && Array.isArray(trade.patterns)) {
-        trade.patterns.forEach(pattern => {
-          if (stats[pattern]) {
-            stats[pattern].total++;
-            if (trade.result === 'WIN') stats[pattern].wins++;
+  const patternData = useMemo(() => {
+    const PATTERN_LIST = [...new Set(filteredTrades.flatMap((t) => t.patterns || []))];
+    const buckets = {};
+    PATTERN_LIST.forEach((p) => { buckets[p] = { wins: 0, total: 0 }; });
+    filteredTrades.forEach((trade) => {
+      if (Array.isArray(trade.patterns)) {
+        trade.patterns.forEach((pattern) => {
+          if (buckets[pattern]) {
+            buckets[pattern].total++;
+            if (trade.result === 'WIN') buckets[pattern].wins++;
           }
         });
       }
     });
-
-    return Object.entries(stats)
+    return Object.entries(buckets)
       .map(([pattern, data]) => ({
         pattern,
         winRate: data.total > 0 ? (data.wins / data.total) * 100 : 0,
         total: data.total
       }))
-      .filter(p => p.total > 0)
+      .filter((p) => p.total > 0)
       .sort((a, b) => b.winRate - a.winRate);
-  };
-
-  const winRateData = getCumulativeWinRate();
-  const equityCurveData = getEquityCurve();
-  const patternData = getPatternWinRates();
+  }, [filteredTrades]);
 
   const chartHeight = 320;
   const chartWidth = 700;
@@ -143,7 +122,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
+              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 Win Rate Progression
@@ -244,7 +223,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
+              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 P&L Equity Curve
@@ -339,7 +318,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
+              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 Confluence Win Rate Ranking

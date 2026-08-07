@@ -755,6 +755,37 @@ li {
 .insight-mint .insight-title { color: #064e3b; }
 .insight-mint .insight-body { color: #065f46; }
 
+/* Day-mode overrides: subtle tint + colored border instead of highlighter fill.
+   Full-saturation pastels look premium on black but like highlighter on white,
+   so we swap them out only for [data-theme="day"] and leave dark mode alone. */
+[data-theme="day"] .insight-violet {
+  background: rgba(139, 92, 246, 0.09);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+[data-theme="day"] .insight-violet .insight-title { color: #6d28d9; }
+[data-theme="day"] .insight-violet .insight-body  { color: #2e1065; }
+
+[data-theme="day"] .insight-amber {
+  background: rgba(234, 179, 8, 0.09);
+  border: 1px solid rgba(234, 179, 8, 0.30);
+}
+[data-theme="day"] .insight-amber .insight-title { color: #a16207; }
+[data-theme="day"] .insight-amber .insight-body  { color: #713f12; }
+
+[data-theme="day"] .insight-rose {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.24);
+}
+[data-theme="day"] .insight-rose .insight-title { color: #be123c; }
+[data-theme="day"] .insight-rose .insight-body  { color: #881337; }
+
+[data-theme="day"] .insight-mint {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+}
+[data-theme="day"] .insight-mint .insight-title { color: #047857; }
+[data-theme="day"] .insight-mint .insight-body  { color: #064e3b; }
+
 
 
 /* ============================================================================
@@ -843,8 +874,9 @@ li {
 [data-theme] .card,
 [data-theme] .stat-box,
 [data-theme] .hero {
-  backdrop-filter: blur(5px) saturate(1.35);
-  -webkit-backdrop-filter: blur(5px) saturate(1.35);
+  /* PERF: backdrop-filter on every card was the biggest GPU cost — each
+     card created its own compositing layer. Removed for cards; modals +
+     sidebar still have blur where the effect matters. */
   box-shadow: none;
 }
 
@@ -859,28 +891,20 @@ li {
 }
 
 [data-theme] .sidebar-nav button {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  backdrop-filter: blur(6px) saturate(1.3);
-  -webkit-backdrop-filter: blur(6px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* PERF: removed blur — too many sibling nav buttons each compositing */
 }
 
 [data-theme] .sidebar-nav button:hover {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 46%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
   transform: translateY(-1px);
 }
 
 [data-theme] .sidebar-nav button.active {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 50%),
-    linear-gradient(180deg, var(--accent-primary), var(--accent-hover));
-  border-color: rgba(255, 255, 255, 0.45);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
   color: #ffffff;
 }
 
@@ -940,28 +964,20 @@ li {
    DAY MODE - dark-glass overlays for surfaces that read on a light base
    ============================================================================ */
 [data-theme="day"] .sidebar-nav button {
-  background:
-    linear-gradient(135deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0) 48%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02));
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   color: var(--text-secondary);
 }
 [data-theme="day"] .sidebar-nav button:hover {
   color: var(--text-primary);
-  background:
-    linear-gradient(135deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 46%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.04));
+  background: rgba(0, 0, 0, 0.07);
   border-color: var(--accent-primary);
   transform: translateY(-1px);
 }
 [data-theme="day"] .sidebar-nav button.active {
   color: #ffffff;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 50%),
-    linear-gradient(180deg, var(--accent-primary), var(--accent-hover));
+  background: var(--accent-primary);
   border-color: var(--accent-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 /* Day table overlays — black tint instead of white */

@@ -16,6 +16,16 @@ class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('Error caught by boundary:', error, errorInfo);
+    // Report to Sentry if configured. Safe no-op if SDK not loaded or DSN unset.
+    try {
+      // eslint-disable-next-line global-require
+      const Sentry = require('@sentry/electron/renderer');
+      Sentry.captureException(error, {
+        extra: { componentStack: errorInfo && errorInfo.componentStack }
+      });
+    } catch (_) {
+      // Sentry not available — silent skip.
+    }
   }
 
   render() {

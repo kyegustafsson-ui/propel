@@ -1,24 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import './App.css';
 import TradeLoggerSlides from './components/TradeLoggerSlides';
-import Dashboard from './components/Dashboard';
-import TraderProfile from './components/TraderProfile';
-import ChartBackdrop from './components/ChartBackdrop';
-import VisualData from './components/VisualData';
-import GoalTracker from './components/GoalTracker';
-import WeeklyGoals from './components/WeeklyGoals';
-import Consistency from './components/Consistency';
-import Settings from './components/Settings';
+// PERF #4: lazy-load every tab except the default Log Trade view so the cold
+// start doesn't pay the parse + render cost for dashboards/profiles/charts
+// that may never be opened in a given session.
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const TraderProfile = lazy(() => import('./components/TraderProfile'));
+const VisualData = lazy(() => import('./components/VisualData'));
+const GoalTracker = lazy(() => import('./components/GoalTracker'));
+const WeeklyGoals = lazy(() => import('./components/WeeklyGoals'));
+const Consistency = lazy(() => import('./components/Consistency'));
+const Settings = lazy(() => import('./components/Settings'));
 import UpdateBanner from './components/UpdateBanner';
+import ConnectionStatus from './components/ConnectionStatus';
+import OfflineLogger from './components/OfflineLogger';
+import { useConnectionStatus } from './hooks/useConnectionStatus';
 import ErrorBoundary from './components/ErrorBoundary';
 import ErrorModal from './components/ErrorModal';
 import Icon from './components/Icon';
-import { FileText, ChartBar, TrendUp, Target, Circle, Brain, Gear } from 'phosphor-react';
+import { FileText, ChartBar, TrendUp, Target, Circle, Brain, Gear, ShieldCheck } from 'phosphor-react';
 import RulesEngine from './utils/rulesEngine';
 import useError from './hooks/useError';
 import { ThemeProvider } from './ThemeContext';
 import { useAuth } from './contexts/AuthContext';
 import Auth from './components/Auth';
+import useAdmin from './hooks/useAdmin';
+import LockedScreen from './components/LockedScreen';
+const Admin = lazy(() => import('./components/Admin'));
 import './utils/localStorageAPI';
 import { activateSupabaseAPI } from './utils/supabaseAPI';
 import useFirstLoginMigration from './hooks/useFirstLoginMigration';
@@ -98,6 +106,18 @@ function App() {
 }
 
 function AppContent() {
+  // Single connection-status owner — passed to ConnectionStatus badge AND used
+  // to gate the Log Trade view so users don't fill out 7 slides only to fail.
+  const connection = useConnectionStatus();
+  const { user } = useAuth();
+  const admin = useAdmin(user);
+
+  // Locked-account gate. Replaces the whole app with the lock screen so a
+  // locked user can't trade, can't see their dashboard, can only sign out.
+  // Admin flips is_locked back via the Admin → Users panel to restore access.
+  if (admin.isLocked) {
+    return <LockedScreen reason={admin.profile?.locked_reason} />;
+  }
   const [activeTab, setActiveTab] = useState('logger');
   const [sidebarWidth, setSidebarWidth] = useState(() => parseInt(localStorage.getItem('sidebarWidth'), 10) || 260);
   const [goalsSubTab, setGoalsSubTab] = useState('daily');
@@ -108,7 +128,7 @@ function AppContent() {
   const { error: errorState, clearError } = useError();
   const [notification, setNotification] = useState(null);
   const [accounts, setAccounts] = useState(() =>
-    JSON.parse(localStorage.getItem('tradingAccounts')) || ['XFA #2', 'XFA #1', 'EVAL', 'Demo']
+    JSON.parse(localStorage.getItem('tradingAccounts')) || []
   );
   const [activeAccount, setActiveAccount] = useState(() => localStorage.getItem('activeAccount') || '__ALL__');
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -226,7 +246,14 @@ function AppContent() {
         console.error('Startup data init failed:', initErr);
       }
     })();
-    const interval = setInterval(loadData, 5000);
+    // PERF #1: removed setInterval(loadData, 5000). It refetched all trades
+    // every 5 seconds forever — wasted bandwidth, CPU, battery. Now we reload
+    // only on:
+    //   - app startup (the loadData() above)
+    //   - after writes (handleTradeLocked / handleDeleteTrade already call it)
+    //   - window regaining focus (in case another device added a trade)
+    const onFocus = () => loadData();
+    window.addEventListener('focus', onFocus);
 
     // Keyboard shortcuts
     const handleKeyPress = (e) => {
@@ -249,7 +276,7 @@ function AppContent() {
 
     window.addEventListener('keydown', handleKeyPress);
     return () => {
-      clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
       window.removeEventListener('keydown', handleKeyPress);
     };
   }, []);
@@ -280,7 +307,7 @@ function AppContent() {
       const tradeList = await window.tradingAPI.getTrades();
       const patternList = await window.tradingAPI.getPatterns();
       const accountStats = await window.tradingAPI.getAccountStats();
-      const accountList = JSON.parse(localStorage.getItem('tradingAccounts')) || ['XFA #2', 'XFA #1', 'EVAL', 'Demo'];
+      const accountList = JSON.parse(localStorage.getItem('tradingAccounts')) || [];
 
       setTrades(tradeList || []);
       setPatterns(patternList || []);
@@ -385,7 +412,9 @@ function AppContent() {
           onClose={clearError}
           onRetry={errorState.onRetry}
         />
-        <Settings />
+        <Suspense fallback={null}>
+          <Settings />
+        </Suspense>
         <UpdateBanner />
         {notification && (
           <div style={{
@@ -418,7 +447,6 @@ function AppContent() {
           }
         `}</style>
         <div className="container">
-        <ChartBackdrop />
         <div className={`sidebar${sidebarWidth <= 100 ? ' collapsed' : ''}`} style={{ width: sidebarWidth + 'px', transition: 'width 0.22s cubic-bezier(0.4, 0, 0.2, 1)' }}>
           <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: sidebarWidth <= 100 ? 'center' : 'flex-start', marginBottom: '30px' }}>
             {sidebarWidth <= 100 ? (
@@ -489,6 +517,15 @@ function AppContent() {
           >
             <Icon as={Target} size={18} /> <span className="nav-label">Goals</span>
           </button>
+          {admin.isAdmin && (
+            <button
+              className={activeTab === 'admin' ? 'active' : ''}
+              onClick={() => setActiveTab('admin')}
+              title="Admin panel"
+            >
+              <Icon as={ShieldCheck} size={18} /> <span className="nav-label">Admin</span>
+            </button>
+          )}
         </div>
 
         <div className="sidebar-footer" style={{ marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid var(--border-color)' }}>
@@ -537,8 +574,14 @@ function AppContent() {
                 <Icon as={Target} size={24} style={{ marginRight: '8px' }} /> {goalsSubTab === 'daily' ? 'Daily Goals' : 'Weekly Goals'}
               </>
             )}
+            {activeTab === 'admin' && (
+              <>
+                <Icon as={ShieldCheck} size={24} style={{ marginRight: '8px' }} /> Admin
+              </>
+            )}
           </h1>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <ConnectionStatus status={connection.status} onRefresh={connection.refresh} />
             {accounts && accounts.length > 0 && (
               <div data-account-dropdown style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
                 <span style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.5px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Account</span>
@@ -632,7 +675,7 @@ function AppContent() {
               </div>
             )}
             <button
-              onClick={() => window.dispatchEvent(new CustomEvent('edgex-open-settings'))}
+              onClick={() => window.dispatchEvent(new CustomEvent('propel-open-settings'))}
               title="Settings"
               style={{
                 background: 'var(--surface-card)',
@@ -657,8 +700,14 @@ function AppContent() {
         </div>
 
         <div className="content">
+          {/* PERF #4: one Suspense boundary covers every lazy-loaded tab.
+              Fallback only shows on first visit per tab; subsequent visits
+              are instant since the chunk is cached in memory. */}
+          <Suspense fallback={<div style={{ padding: '40px', color: 'var(--text-secondary)', fontSize: '13px' }}>Loading…</div>}>
           {activeTab === 'logger' && (
-            <TradeLoggerSlides onTradeLocked={handleTradeLocked} isLoading={loading} accounts={accounts} />
+            connection.isOnline
+              ? <TradeLoggerSlides onTradeLocked={handleTradeLocked} isLoading={loading} accounts={accounts} />
+              : <OfflineLogger status={connection.status} onRetry={connection.refresh} />
           )}
           {activeTab === 'dashboard' && (
             <Dashboard trades={filteredTrades} patterns={patterns} stats={scopedStats} onDeleteTrade={handleDeleteTrade} missedTrades={missedTrades} />
@@ -714,6 +763,10 @@ function AppContent() {
               {goalsSubTab === 'weekly' && <WeeklyGoals />}
             </>
           )}
+          {activeTab === 'admin' && admin.isAdmin && (
+            <Admin />
+          )}
+          </Suspense>
         </div>
       </div>
     </div>

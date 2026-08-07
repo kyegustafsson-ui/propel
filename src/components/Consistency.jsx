@@ -5,8 +5,8 @@ import TradeUtils from '../utils/tradeUtils';
 
 function Consistency({ trades }) {
   const getCurrentAccount = () => {
-    const accounts = JSON.parse(localStorage.getItem('tradingAccounts')) || ['XFA #2', 'XFA #1', 'EVAL', 'Demo'];
-    return accounts[0] || 'XFA #2';
+    const accounts = JSON.parse(localStorage.getItem('tradingAccounts')) || [];
+    return accounts[0] || null;
   };
 
   const getConsistencyMetrics = () => {
@@ -155,7 +155,7 @@ function Consistency({ trades }) {
             <div style={{ marginTop: '14px' }}>
               <button
                 className="btn-primary"
-                onClick={() => window.dispatchEvent(new CustomEvent('edgex-open-settings', { detail: { tab: 'accounts' } }))}
+                onClick={() => window.dispatchEvent(new CustomEvent('propel-open-settings', { detail: { tab: 'accounts' } }))}
               >
                 Set up account
               </button>
@@ -172,8 +172,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Largest Single Day
           </div>
@@ -231,8 +230,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Consistency Rule
           </div>
@@ -252,8 +250,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
               Largest Day vs Rule Limit

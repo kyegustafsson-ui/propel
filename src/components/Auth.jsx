@@ -140,17 +140,8 @@ function Auth() {
   };
 
   const propellerLogo = (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
-      <svg viewBox="0 0 32 32" width="44" height="44" aria-label="Propel">
-        <circle cx="16" cy="16" r="13.8" fill="none" stroke="#6088fb" strokeWidth="4.2" />
-        <g fill="#6088fb">
-          <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" />
-          <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" transform="rotate(120 16 16)" />
-          <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" transform="rotate(240 16 16)" />
-        </g>
-        <circle cx="16" cy="16" r="1.9" fill="#6088fb" />
-      </svg>
-      <h1 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '30px', fontWeight: '700', margin: '0 0 0 10px', letterSpacing: '-1px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '28px' }}>
+      <h1 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '38px', fontWeight: '700', margin: 0, letterSpacing: '-1.5px', lineHeight: 1 }}>
         <span style={{ color: '#6088fb' }}>prop</span>el<span style={{ color: '#6088fb' }}>.</span>
       </h1>
     </div>

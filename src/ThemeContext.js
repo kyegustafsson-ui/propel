@@ -71,8 +71,11 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--accent-success', '#0c8f5f');
       root.style.setProperty('--accent-warning', '#d97706');
       root.style.setProperty('--accent-danger', '#e11d48');
-      root.style.setProperty('--surface-card', 'rgba(0, 0, 0, 0.04)');
-      root.style.setProperty('--surface-card-2', 'rgba(0, 0, 0, 0.09)');
+      // Bumped surface-card opacity from 0.04 → 0.07 so tiles occlude the grid
+      // pattern beneath. At 0.04 grid lines (0.072 black) were more opaque than
+      // the card and bled through card text — friend feedback.
+      root.style.setProperty('--surface-card', 'rgba(0, 0, 0, 0.07)');
+      root.style.setProperty('--surface-card-2', 'rgba(0, 0, 0, 0.12)');
       root.style.setProperty('--surface-border', 'rgba(0, 0, 0, 0.14)');
       root.style.setProperty('--glow-1', 'rgba(59, 102, 245, 0)');
       root.style.setProperty('--glow-2', 'rgba(96, 165, 250, 0)');
@@ -80,8 +83,12 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--radius-card', '20px');
       root.style.setProperty('--card-shadow', 'none');
       root.style.setProperty('--glass-sheen', 'rgba(0, 0, 0, 0.06)');
-      root.style.setProperty('--app-bg', 'linear-gradient(180deg, #a8c2ff 0%, #c9d8ff 12%, #e8eeff 28%, #ffffff 50%)');
-      root.style.setProperty('--grid-color', 'rgba(0, 0, 0, 0.06)');
+      // Barely-there tint at the top, gone by 30%. Mirrors dark mode's proportions
+      // instead of the beach-towel pastel gradient it used to be.
+      root.style.setProperty('--app-bg', 'linear-gradient(180deg, #f0f3fb 0%, #f8fafd 18%, #ffffff 38%)');
+      // Grid dimmed from 0.072 → 0.028: still visible as texture, no longer
+      // fights card text where cards are semi-translucent.
+      root.style.setProperty('--grid-color', 'rgba(0, 0, 0, 0.028)');
       root.style.setProperty('--surface-elevated', '#ffffff');
       root.style.setProperty('--surface-elevated-2', '#f4f6fb');
       root.style.setProperty('--aurora-op', '0');
@@ -107,8 +114,11 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--accent-success', '#6ee7b7');
       root.style.setProperty('--accent-warning', '#fcd34d');
       root.style.setProperty('--accent-danger', '#fb7185');
-      root.style.setProperty('--surface-card', 'rgba(255, 255, 255, 0.04)');
-      root.style.setProperty('--surface-card-2', 'rgba(255, 255, 255, 0.09)');
+      // Bumped surface-card opacity from 0.04 → 0.07 so tiles occlude the grid
+      // pattern beneath. At 0.04 grid lines (0.072 white) were more opaque than
+      // the card and bled through card text — friend feedback.
+      root.style.setProperty('--surface-card', 'rgba(255, 255, 255, 0.07)');
+      root.style.setProperty('--surface-card-2', 'rgba(255, 255, 255, 0.12)');
       root.style.setProperty('--surface-border', 'rgba(255, 255, 255, 0.14)');
       root.style.setProperty('--glow-1', 'rgba(59, 102, 245, 0)');
       root.style.setProperty('--glow-2', 'rgba(96, 165, 250, 0)');
@@ -117,7 +127,9 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--card-shadow', 'none');
       root.style.setProperty('--glass-sheen', 'rgba(255, 255, 255, 0.12)');
       root.style.setProperty('--app-bg', 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 38%)');
-      root.style.setProperty('--grid-color', 'rgba(255, 255, 255, 0.06)');
+      // Grid dimmed from 0.072 → 0.028: still visible as texture, no longer
+      // fights card text where cards are semi-translucent.
+      root.style.setProperty('--grid-color', 'rgba(255, 255, 255, 0.028)');
       root.style.setProperty('--surface-elevated', 'rgba(255, 255, 255, 0.06)');
       root.style.setProperty('--surface-elevated-2', 'rgba(255, 255, 255, 0.12)');
       root.style.setProperty('--aurora-op', '0');

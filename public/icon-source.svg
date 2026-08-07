@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <style>
+      .bg    { fill: #000000; }
+      .ring  { fill: none; stroke: #6088fb; stroke-width: 7; }
+      .blade { fill: none; stroke: #6088fb; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .hub   { fill: #6088fb; }
+    </style>
+  </defs>
+  <!-- Black rounded-square background -->
+  <rect width="256" height="256" rx="56" class="bg"/>
+  <!-- Outer ring -->
+  <circle cx="128" cy="128" r="90" class="ring"/>
+  <!-- Three fine-line propeller blades — outline only, narrow teardrop shape -->
+  <g>
+    <path class="blade" d="M 128 116 C 118 102 114 74 122 56 C 125 49 131 49 134 56 C 142 74 138 102 128 116 Z"/>
+    <path class="blade" d="M 128 116 C 118 102 114 74 122 56 C 125 49 131 49 134 56 C 142 74 138 102 128 116 Z" transform="rotate(120 128 128)"/>
+    <path class="blade" d="M 128 116 C 118 102 114 74 122 56 C 125 49 131 49 134 56 C 142 74 138 102 128 116 Z" transform="rotate(240 128 128)"/>
+  </g>
+  <!-- Center hub -->
+  <circle cx="128" cy="128" r="8" class="hub"/>
+</svg>

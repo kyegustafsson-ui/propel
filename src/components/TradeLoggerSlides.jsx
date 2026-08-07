@@ -6,7 +6,7 @@ import InsightsEngine from '../utils/insightsEngine';
 import LocalStorageAPI from '../utils/localStorageAPI';
 import Dropdown from './Dropdown';
 
-const DEFAULT_ACCOUNTS = ['XFA #2', 'XFA #1', 'EVAL', 'Demo'];
+const DEFAULT_ACCOUNTS = [];
 
 function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUNTS }) {
   const [slide, setSlide] = useState(0);
@@ -25,7 +25,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
     emotion: 'Calm',
     grade: 'A',
     notes: '',
-    account: accounts[0] || 'XFA #2',
+    account: accounts[0] || '',
     imageUrl: null,
     imagePreview: null,
     riskAmount: '',
@@ -125,7 +125,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
       if (formData.riskType === '%') {
         // Get current account balance
         const accountDetails = JSON.parse(localStorage.getItem('accountDetails')) || {};
-        const currentAccount = formData.account || 'XFA #2';
+        const currentAccount = formData.account || '';
         const details = accountDetails[currentAccount] || {};
         const accountSize = parseFloat(details.size || 0);
         const trades = JSON.parse(localStorage.getItem('trading_app_trades')) || [];
@@ -183,7 +183,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
       emotion: 'Calm',
       grade: 'A',
       notes: '',
-      account: 'XFA #2',
+      account: '',
       imageUrl: null,
       imagePreview: null,
       riskAmount: '',
@@ -271,7 +271,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
     (() => {
       const getAccountBalance = () => {
         const accountDetails = JSON.parse(localStorage.getItem('accountDetails')) || {};
-        const currentAccount = formData.account || 'XFA #2';
+        const currentAccount = formData.account || '';
         const details = accountDetails[currentAccount] || {};
         const accountSize = parseFloat(details.size || 0);
 

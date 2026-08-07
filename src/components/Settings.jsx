@@ -14,7 +14,6 @@ import {
   Sparkle,
   Trash,
   PencilSimple as Edit,
-  Lightbulb,
   Plus,
   Download,
   FloppyDisk as Save,
@@ -27,6 +26,18 @@ import { useSettings } from '../hooks/useSettings';
 import Dropdown from './Dropdown';
 import { useAuth } from '../contexts/AuthContext';
 import ExportUtils from '../utils/exportUtils';
+import { supabase } from '../supabaseClient';
+
+// Read version from Electron's preload (which reads package.json at runtime).
+// Falls back to 'dev' in browser-only contexts (CRA npm start without Electron).
+const getAppVersion = () => {
+  try {
+    if (typeof window !== 'undefined' && window.electron && typeof window.electron.getVersion === 'function') {
+      return window.electron.getVersion();
+    }
+  } catch (_) { /* fall through */ }
+  return 'dev';
+};
 
 /**
  * Settings Full-Screen Component - v1.1.1
@@ -40,7 +51,7 @@ function Settings() {
   const [activeSettingsTab, setActiveSettingsTab] = useState('display');
   const [confirmModal, setConfirmModal] = useState({ visible: false, title: '', message: '', onConfirm: null });
   const [accounts, setAccounts] = useState(
-    JSON.parse(localStorage.getItem('tradingAccounts')) || ['XFA #2', 'XFA #1', 'EVAL', 'Demo']
+    JSON.parse(localStorage.getItem('tradingAccounts')) || []
   );
   const [newAccountName, setNewAccountName] = useState('');
 
@@ -68,13 +79,21 @@ function Settings() {
   );
   const [backupMessage, setBackupMessage] = useState('');
 
+  // Feedback / bug report form (Help tab)
+  const [feedbackType, setFeedbackType] = useState('bug');
+  const [feedbackTitle, setFeedbackTitle] = useState('');
+  const [feedbackBody, setFeedbackBody] = useState('');
+  // 'idle' | 'submitting' | 'success' | 'error'
+  const [feedbackStatus, setFeedbackStatus] = useState('idle');
+  const [feedbackError, setFeedbackError] = useState('');
+
   useEffect(() => {
     const openTo = (e) => {
       setIsOpen(true);
       if (e.detail && e.detail.tab) setActiveSettingsTab(e.detail.tab);
     };
-    window.addEventListener('edgex-open-settings', openTo);
-    return () => window.removeEventListener('edgex-open-settings', openTo);
+    window.addEventListener('propel-open-settings', openTo);
+    return () => window.removeEventListener('propel-open-settings', openTo);
   }, []);
 
   // Escape key closes modal
@@ -118,6 +137,41 @@ function Settings() {
       <rect x="1.5" y="17.6" width="21" height="2" rx="0.7" fill="none" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
+
+  const submitFeedback = async () => {
+    setFeedbackError('');
+    if (!feedbackTitle.trim()) {
+      setFeedbackError('Please enter a short summary before sending.');
+      setFeedbackStatus('error');
+      return;
+    }
+    if (!user) {
+      setFeedbackError('You need to be signed in to send feedback.');
+      setFeedbackStatus('error');
+      return;
+    }
+    setFeedbackStatus('submitting');
+    try {
+      const { error } = await supabase.from('feedback').insert({
+        user_id: user.id,
+        email: user.email,
+        type: feedbackType,
+        title: feedbackTitle.trim(),
+        body: feedbackBody.trim() || null,
+        app_version: getAppVersion(),
+        platform: typeof navigator !== 'undefined' ? navigator.userAgent : null
+      });
+      if (error) throw error;
+      setFeedbackStatus('success');
+      setFeedbackTitle('');
+      setFeedbackBody('');
+      setFeedbackType('bug');
+      setTimeout(() => setFeedbackStatus('idle'), 5000);
+    } catch (err) {
+      setFeedbackError(err?.message || 'Something went wrong. Please try again.');
+      setFeedbackStatus('error');
+    }
+  };
 
   const createBackup = () => {
     try {
@@ -178,19 +232,6 @@ function Settings() {
     { id: 'data', label: 'Data & Backup', icon: Save },
     { id: 'help', label: 'Help', icon: HelpCircle },
     { id: 'about', label: 'About', icon: Info }
-  ];
-
-  // Suggested rules for new users (reference only, not enforced)
-  const SUGGESTED_RULES = [
-    { id: 'sugg1', name: 'Clear HTF Structure', description: 'HTF must be clean, not choppy' },
-    { id: 'sugg2', name: 'Trade with Structure Only', description: 'Trade aligned with HTF structure' },
-    { id: 'sugg3', name: 'Confirmation Across All TFs', description: 'Multi-timeframe alignment required' },
-    { id: 'sugg4', name: 'No Choppy Conditions', description: 'Good delivery on 3m, no poor wicks' },
-    { id: 'sugg5', name: 'Check Economic Calendar', description: 'Avoid high-impact news events' },
-    { id: 'sugg6', name: 'No Emotional Entries', description: 'Calm and collected emotion state' },
-    { id: 'sugg7', name: 'No No-News Mondays', description: 'Skip Mondays without calendar events' },
-    { id: 'sugg8', name: 'Max 1 Trade Per Day', description: 'One trade per day rule' },
-    { id: 'sugg9', name: 'ES/NQ Correlation', description: 'Check correlation before entry' }
   ];
 
   // All rules state (editable - users start with no rules and can add their own)
@@ -308,7 +349,7 @@ function Settings() {
 
   return (
     <>
-      {/* Settings button now lives inside App.jsx header — opens via 'edgex-open-settings' event */}
+      {/* Settings button now lives inside App.jsx header — opens via 'propel-open-settings' event */}
 
       {/* Floating Settings Modal */}
       {isOpen && (
@@ -316,9 +357,12 @@ function Settings() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0, 0, 0, 0.55)',
-            backdropFilter: 'blur(3px)',
-            WebkitBackdropFilter: 'blur(3px)',
+            // Removed backdrop-filter blur here. It stacked with the modal card's
+            // own blur(28px), creating two GPU compositing layers over the whole
+            // viewport. Every hover, keystroke, and re-render forced both to
+            // re-composite. A solid dark overlay reads the same visually and
+            // cuts the modal lag substantially.
+            background: 'rgba(0, 0, 0, 0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -950,69 +994,8 @@ function Settings() {
                   <div style={{ maxWidth: '700px' }}>
                     <div style={{ background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.2)', borderRadius: '6px', padding: '12px', marginBottom: '24px', fontSize: '13px', color: 'var(--text-secondary)', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                       <Icon as={List} size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
-                      <div>Create your own rules to enforce discipline. Below are some suggestions for traders just starting out.</div>
+                      <div>Create your own rules to enforce discipline. Add 1-2 you actually enforce — quality over quantity.</div>
                     </div>
-
-                    {/* Suggested Rules Section */}
-                    {allRules.length === 0 && (
-                      <div style={{ marginBottom: '28px' }}>
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <Icon as={Lightbulb} size={18} /> Suggested Rules for New Traders
-                        </h3>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                          {SUGGESTED_RULES.map((rule) => (
-                            <div
-                              key={rule.id}
-                              style={{
-                                padding: '16px',
-                                background: 'rgba(16, 185, 129, 0.05)',
-                                border: '1px solid rgba(16, 185, 129, 0.2)',
-                                borderRadius: '6px',
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'start'
-                              }}
-                            >
-                              <div>
-                                <h4 style={{ color: 'var(--text-primary)', margin: '0 0 4px 0', fontSize: '14px', fontWeight: '600' }}>
-                                  {rule.name}
-                                </h4>
-                                <p style={{ color: 'var(--text-secondary)', fontSize: '12px', margin: 0, lineHeight: '1.5' }}>
-                                  {rule.description}
-                                </p>
-                              </div>
-                              <button
-                                onClick={() => {
-                                  const newRule = {
-                                    id: Date.now(),
-                                    name: rule.name,
-                                    description: rule.description
-                                  };
-                                  const updated = [...allRules, newRule];
-                                  setAllRules(updated);
-                                  localStorage.setItem('tradingRules', JSON.stringify(updated));
-                                }}
-                                style={{
-                                  padding: '8px 12px',
-                                  background: 'var(--accent-primary)',
-                                  color: 'white',
-                                  border: '1px solid var(--accent-primary)',
-                                  borderRadius: '4px',
-                                  cursor: 'pointer',
-                                  fontWeight: '600',
-                                  fontSize: '12px',
-                                  whiteSpace: 'nowrap',
-                                  marginLeft: '12px',
-                                  transition: 'all 0.15s ease'
-                                }}
-                              >
-                                Add
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
 
                     {/* Add New Rule Section */}
                     <div style={{ marginBottom: '28px' }}>
@@ -1312,6 +1295,135 @@ function Settings() {
                 {/* Help Tab */}
                 {activeSettingsTab === 'help' && (
                   <div style={{ maxWidth: '900px' }}>
+                    {/* Report a bug / send feedback */}
+                    <div style={{
+                      marginBottom: '28px',
+                      padding: '20px',
+                      background: 'var(--bg-secondary)',
+                      border: '1px solid var(--border-color)',
+                      borderRadius: '10px'
+                    }}>
+                      <h3 style={{
+                        color: 'var(--text-primary)',
+                        fontSize: '15px',
+                        fontWeight: '600',
+                        marginBottom: '6px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                      }}>
+                        <Icon as={HelpCircle} size={18} /> Report a bug or send feedback
+                      </h3>
+                      <p style={{
+                        color: 'var(--text-secondary)',
+                        fontSize: '12px',
+                        lineHeight: '1.6',
+                        margin: '0 0 16px 0'
+                      }}>
+                        Goes straight to the developer. Your app version and OS are attached automatically.
+                      </p>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <div>
+                          <label style={{
+                            fontSize: '12px',
+                            color: 'var(--text-secondary)',
+                            display: 'block',
+                            marginBottom: '6px',
+                            fontWeight: '600'
+                          }}>Type</label>
+                          <Dropdown
+                            value={feedbackType}
+                            onChange={setFeedbackType}
+                            options={[
+                              { value: 'bug', label: 'Bug report' },
+                              { value: 'feedback', label: 'General feedback' },
+                              { value: 'idea', label: 'Feature idea' }
+                            ]}
+                            fullWidth
+                          />
+                        </div>
+
+                        <input
+                          type="text"
+                          value={feedbackTitle}
+                          onChange={(e) => setFeedbackTitle(e.target.value)}
+                          placeholder="Short summary (e.g., 'Stop loss field resets when I switch tabs')"
+                          maxLength={200}
+                          style={{
+                            background: 'var(--bg-tertiary)',
+                            color: 'var(--text-primary)',
+                            border: '1px solid var(--border-color)',
+                            borderRadius: '6px',
+                            padding: '10px 12px',
+                            fontSize: '13px',
+                            fontFamily: 'inherit'
+                          }}
+                        />
+
+                        <textarea
+                          value={feedbackBody}
+                          onChange={(e) => setFeedbackBody(e.target.value)}
+                          placeholder="What happened? What were you expecting? Steps to reproduce if it's a bug."
+                          rows="4"
+                          style={{
+                            background: 'var(--bg-tertiary)',
+                            color: 'var(--text-primary)',
+                            border: '1px solid var(--border-color)',
+                            borderRadius: '6px',
+                            padding: '10px 12px',
+                            fontSize: '13px',
+                            fontFamily: 'inherit',
+                            resize: 'vertical',
+                            lineHeight: '1.5'
+                          }}
+                        />
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                          <button
+                            onClick={submitFeedback}
+                            disabled={feedbackStatus === 'submitting'}
+                            style={{
+                              padding: '10px 20px',
+                              background: feedbackStatus === 'submitting' ? 'var(--bg-tertiary)' : 'var(--accent-primary)',
+                              color: 'white',
+                              border: '1px solid var(--accent-primary)',
+                              borderRadius: '6px',
+                              cursor: feedbackStatus === 'submitting' ? 'not-allowed' : 'pointer',
+                              fontWeight: '600',
+                              fontSize: '13px',
+                              opacity: feedbackStatus === 'submitting' ? 0.6 : 1,
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            {feedbackStatus === 'submitting' ? 'Sending…' : 'Send'}
+                          </button>
+
+                          {feedbackStatus === 'success' && (
+                            <span style={{
+                              fontSize: '12px',
+                              color: 'var(--accent-success)',
+                              fontWeight: '600',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px'
+                            }}>
+                              <Icon as={CheckCircle} size={14} /> Thanks — got it.
+                            </span>
+                          )}
+                          {feedbackStatus === 'error' && (
+                            <span style={{
+                              fontSize: '12px',
+                              color: 'var(--accent-danger)',
+                              fontWeight: '500'
+                            }}>
+                              {feedbackError}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                       <div>
                         <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1370,7 +1482,7 @@ function Settings() {
                         Propel
                       </h3>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '8px' }}>
-                        <strong>Version 1.7.0</strong>
+                        <strong>Version {getAppVersion()}</strong>
                       </p>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: '1.6', marginBottom: '16px' }}>
                         Professional trading analysis with pattern recognition, rule compliance auditing, and AI-powered insights to optimize your trading edge.
@@ -1397,7 +1509,7 @@ function Settings() {
                     <div style={{ marginBottom: '24px' }}>
                       <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '12px' }}>Data Management</h3>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
-                        All data stays on your device. Trade insights are computed locally — nothing is ever sent to a server.
+                        Trades sync to your account via Supabase (encrypted in transit, isolated per user by Row Level Security). Insights are computed locally in the app — never on a server. Export your data anytime.
                       </p>
 
                       {/* Export Options */}
@@ -1510,10 +1622,32 @@ function Settings() {
                               visible: true,
                               title: 'Delete ALL data?',
                               message: 'This will permanently delete all trades, patterns, rules, and settings. This cannot be undone.',
-                              onConfirm: () => {
-                                localStorage.clear();
-                                setConfirmModal({ visible: false, title: '', message: '', onConfirm: null });
-                                window.location.reload();
+                              onConfirm: async () => {
+                                // Delete from Supabase FIRST — otherwise hydrateFromCloud
+                                // repopulates localStorage on reload and the button appears
+                                // to do nothing. RLS enforces user scope, but we filter
+                                // by user_id explicitly too as a belt-and-braces guard.
+                                try {
+                                  if (user?.id) {
+                                    const uid = user.id;
+                                    const results = await Promise.all([
+                                      supabase.from('trades').delete().eq('user_id', uid),
+                                      supabase.from('patterns').delete().eq('user_id', uid),
+                                      supabase.from('rules').delete().eq('user_id', uid),
+                                      supabase.from('accounts').delete().eq('user_id', uid)
+                                    ]);
+                                    const failed = results.find((r) => r.error);
+                                    if (failed) throw failed.error;
+                                  }
+                                  localStorage.clear();
+                                  setConfirmModal({ visible: false, title: '', message: '', onConfirm: null });
+                                  window.location.reload();
+                                } catch (err) {
+                                  // eslint-disable-next-line no-console
+                                  console.error('[settings] clear all failed:', err);
+                                  window.alert('Failed to clear cloud data: ' + (err?.message || err));
+                                  setConfirmModal({ visible: false, title: '', message: '', onConfirm: null });
+                                }
                               }
                             });
                           }}

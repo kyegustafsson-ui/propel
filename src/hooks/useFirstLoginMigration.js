@@ -31,7 +31,8 @@ const readJSON = (key, fallback) => {
   }
 };
 
-const toSnakeTrade = (t) => ({
+const toSnakeTrade = (t, userId) => ({
+  user_id: userId,
   client_id: t.id || null,
   date: t.date || null,
   entry_time: t.entryTime || null,
@@ -96,7 +97,7 @@ export function useFirstLoginMigration(user) {
         // Upload trades — chunked to stay under any payload limits
         let tradesUploaded = 0;
         if (localTrades.length > 0) {
-          const rows = localTrades.map(toSnakeTrade);
+          const rows = localTrades.map((t) => toSnakeTrade(t, user.id));
           const chunkSize = 100;
           for (let i = 0; i < rows.length; i += chunkSize) {
             const chunk = rows.slice(i, i + chunkSize);
@@ -112,6 +113,7 @@ export function useFirstLoginMigration(user) {
         let patternsUploaded = 0;
         if (localPatterns.length > 0) {
           const rows = localPatterns.map((p) => ({
+            user_id: user.id,
             client_id: p.id ? String(p.id) : null,
             name: p.name,
             description: p.description || '',
@@ -128,6 +130,7 @@ export function useFirstLoginMigration(user) {
         let rulesUploaded = 0;
         if (localRules.length > 0) {
           const rows = localRules.map((r) => ({
+            user_id: user.id,
             client_id: r.id ? String(r.id) : null,
             name: r.name,
             description: r.description || ''

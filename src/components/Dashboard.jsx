@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Icon from './Icon';
 import { Calendar, FileText, DownloadSimple, ChartBar, UploadSimple } from 'phosphor-react';
 import RulesEngine from '../utils/rulesEngine';
@@ -61,8 +61,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
 
   // Calculate account metrics from trades and account details
   const getCurrentAccount = () => {
-    const accounts = JSON.parse(localStorage.getItem('tradingAccounts')) || ['XFA #2', 'XFA #1', 'EVAL', 'Demo'];
-    return accounts[0] || 'XFA #2';
+    const accounts = JSON.parse(localStorage.getItem('tradingAccounts')) || [];
+    return accounts[0] || '';
   };
 
   const getAccountMetrics = () => {
@@ -114,11 +114,15 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
     });
   };
 
-  const setupData = getWinRateBySetup();
-  const recentTrades = getRecentTrades();
-  const monthlyBreakdown = TradeUtils.getTradesByMonth(trades);
-  const trendData = getWinRateTrendData();
-  const metrics = getAccountMetrics();
+  // PERF #3: memoize derived data so the dashboard doesn't re-run sorts,
+  // groupings, and metric calcs on every unrelated state change.
+  // (Functions referenced here read only from `trades` / `accountDetails`,
+  //  so those are the correct dependency keys.)
+  const setupData = useMemo(() => getWinRateBySetup(), [trades]);
+  const recentTrades = useMemo(() => getRecentTrades(), [trades]);
+  const monthlyBreakdown = useMemo(() => TradeUtils.getTradesByMonth(trades), [trades]);
+  const trendData = useMemo(() => getWinRateTrendData(), [trades]);
+  const metrics = useMemo(() => getAccountMetrics(), [trades, accountDetails]);
 
   // Hero metrics (v1.4)
   const winRateNum = stats?.winRate ?? 0;
@@ -229,8 +233,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Account Type
           </div>
@@ -248,8 +251,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Account Size
           </div>
@@ -310,8 +312,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Win Rate
           </div>
@@ -333,8 +334,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)'
-        }}>
+          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>

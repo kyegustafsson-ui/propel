@@ -17,7 +17,7 @@ That OneDrive copy is stale (pre-v1.4) and should be ignored. Always work in App
 
 - Electron 27 wrapping a Create React App (React 18, JavaScript with JSDoc — not TypeScript)
 - Supabase (Postgres + auth + RLS) for cloud sync — same project as the marketing site at `propel-web`
-- electron-updater publishes installers to GitHub release of `kyegustafsson-ui/edgex` (repo is public)
+- electron-updater publishes installers to GitHub release of `kyegustafsson-ui/propel` (repo is public; formerly `edgex`, GitHub redirects the old URL for now)
 - localStorage acts as a write-through cache; Supabase is source of truth on login
 
 ---
@@ -59,7 +59,7 @@ That OneDrive copy is stale (pre-v1.4) and should be ignored. Always work in App
 
 ## Supabase schema gotchas
 
-`supabase/schema.sql` is the original. `supabase/admin-schema.sql` adds profiles + suggested_patterns + suggested_rules.
+`supabase/schema.sql` is the original. `supabase/admin-schema.sql` adds profiles + suggested_patterns. `supabase/feedback-schema.sql` adds the feedback table + `public.is_admin()` helper.
 
 **What we had to fix mid-flight (don't repeat):**
 - Every table needs `GRANT SELECT, INSERT, UPDATE, DELETE ... TO authenticated;` — RLS alone is not enough

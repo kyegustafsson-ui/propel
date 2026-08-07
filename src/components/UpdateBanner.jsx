@@ -44,13 +44,17 @@ function UpdateBanner() {
     }
     if (electron.onUpdateError) {
       electron.onUpdateError((_event, message) => {
-        setState((s) => ({ ...s, phase: 'error', error: message }));
+        // Don't surface update errors in the UI — they're not actionable for
+        // users and electron-updater dumps the full HTTP response into msg,
+        // which looks like garbage. Log for devs, stay hidden.
+        // eslint-disable-next-line no-console
+        console.warn('[updater] error:', String(message).slice(0, 200));
       });
     }
   }, []);
 
-  // Hide if dismissed, idle, or web build (no electron bridge)
-  if (state.dismissed || state.phase === 'idle') return null;
+  // Hide if dismissed, idle, errored, or web build (no electron bridge)
+  if (state.dismissed || state.phase === 'idle' || state.phase === 'error') return null;
   if (typeof window !== 'undefined' && !window.electron) return null;
 
   const handleRestart = () => {
