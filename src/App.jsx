@@ -118,7 +118,6 @@ function AppContent() {
     return <LockedScreen reason={admin.profile?.locked_reason} />;
   }
   const [activeTab, setActiveTab] = useState('logger');
-  const [sidebarWidth, setSidebarWidth] = useState(() => parseInt(localStorage.getItem('sidebarWidth'), 10) || 260);
   const [goalsSubTab, setGoalsSubTab] = useState('daily');
   const [trades, setTrades] = useState([]);
   const [patterns, setPatterns] = useState([]);
@@ -385,40 +384,16 @@ function AppContent() {
     loadData();
   };
 
-  const SIDEBAR_COLLAPSED = 72;
-  const SIDEBAR_EXPANDED = 260;
-  const SIDEBAR_SNAP_THRESHOLD = 166; // midpoint
-  const startDrag = (e) => {
-    e.preventDefault();
-    const startX = e.clientX;
-    const startW = sidebarWidth;
-    let latest = startW;
-    let moved = false;
-    const onMove = (ev) => {
-      const dx = ev.clientX - startX;
-      if (Math.abs(dx) > 3) moved = true;
-      const w = startW + dx;
-      const snapped = w < SIDEBAR_SNAP_THRESHOLD ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED;
-      if (snapped !== latest) {
-        latest = snapped;
-        setSidebarWidth(snapped);
-      }
-    };
-    const onUp = () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-      document.body.style.userSelect = '';
-      // Plain click (no drag) toggles
-      if (!moved) {
-        latest = startW <= SIDEBAR_SNAP_THRESHOLD ? SIDEBAR_EXPANDED : SIDEBAR_COLLAPSED;
-        setSidebarWidth(latest);
-      }
-      localStorage.setItem('sidebarWidth', String(latest));
-    };
-    document.body.style.userSelect = 'none';
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-  };
+  // v1.9 editorial layout: sidebar (and its drag-resize) replaced by top nav.
+  // Restore from git history (redesign-flat branch, pre-topnav) if ever needed.
+  const NAV_TABS = [
+    ['logger', 'Log trade'],
+    ['dashboard', 'Dashboard'],
+    ['profile', 'Profile'],
+    ['visual', 'Visual data'],
+    ['consistency', 'Consistency'],
+    ['goals', 'Goals']
+  ];
 
   return (
     <ErrorBoundary>
@@ -465,100 +440,61 @@ function AppContent() {
             }
           }
         `}</style>
-        <div className="container">
-        <div className={`sidebar${sidebarWidth <= 100 ? ' collapsed' : ''}`} style={{ width: sidebarWidth + 'px', transition: 'width 0.22s cubic-bezier(0.4, 0, 0.2, 1)' }}>
-          <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: sidebarWidth <= 100 ? 'center' : 'flex-start', marginBottom: '30px' }}>
-            {sidebarWidth <= 100 ? (
-              <svg viewBox="0 0 32 32" width="32" height="32" style={{ flexShrink: 0 }} aria-label="Propel" role="img">
-                <circle cx="16" cy="16" r="13.8" fill="none" stroke="var(--accent-primary)" strokeWidth="4.2" />
-                <g fill="var(--accent-primary)">
-                  <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" />
-                  <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" transform="rotate(120 16 16)" />
-                  <path d="M 16 14.5 C 14.2 12.6 13.5 8 14.2 5 C 14.8 3 17.2 3 17.8 5 C 18.5 8 17.8 12.6 16 14.5 Z" transform="rotate(240 16 16)" />
-                </g>
-                <circle cx="16" cy="16" r="1.9" fill="var(--accent-primary)" />
-              </svg>
-            ) : (
-              <div className="sidebar-brand" style={{ display: 'flex', alignItems: 'center' }}>
-                <h2 style={{
-                  display: 'inline-flex',
-                  alignItems: 'baseline',
-                  fontSize: '24px',
-                  fontWeight: '700',
-                  color: 'var(--text-primary)',
-                  letterSpacing: '-1px',
-                  fontFamily: "'Inter', system-ui, sans-serif",
-                  lineHeight: 1,
-                  margin: 0
-                }}>
-                  <span style={{ color: 'var(--accent-primary)' }}>prop</span>
-                  <span>el</span>
-                  <span style={{ color: 'var(--accent-primary)' }}>.</span>
-                </h2>
-              </div>
+        <div className="container container-topnav">
+        <header className="topnav">
+          <div className="topnav-brand">
+            <h2 style={{
+              display: 'inline-flex',
+              alignItems: 'baseline',
+              fontSize: '20px',
+              fontWeight: '700',
+              color: 'var(--text-primary)',
+              letterSpacing: '-0.8px',
+              fontFamily: "'Inter', system-ui, sans-serif",
+              lineHeight: 1,
+              margin: 0
+            }}>
+              <span style={{ color: 'var(--accent-primary)' }}>prop</span>
+              <span>el</span>
+              <span style={{ color: 'var(--accent-primary)' }}>.</span>
+            </h2>
+          </div>
+          <nav className="topnav-tabs">
+            {NAV_TABS.map(([key, label]) => (
+              <button
+                key={key}
+                className={`topnav-tab${activeTab === key ? ' active' : ''}`}
+                onClick={() => setActiveTab(key)}
+              >
+                {label}
+              </button>
+            ))}
+            {admin.isAdmin && (
+              <button
+                className={`topnav-tab${activeTab === 'admin' ? ' active' : ''}`}
+                onClick={() => setActiveTab('admin')}
+                title="Admin panel"
+              >
+                Admin
+              </button>
             )}
-          </div>
-
-        <div className="sidebar-nav">
-          <button
-            className={activeTab === 'logger' ? 'active' : ''}
-            onClick={() => setActiveTab('logger')}
-          >
-            <Icon as={FileText} size={18} /> <span className="nav-label">Log Trade</span>
-          </button>
-          <button
-            className={activeTab === 'dashboard' ? 'active' : ''}
-            onClick={() => setActiveTab('dashboard')}
-          >
-            <Icon as={ChartBar} size={18} /> <span className="nav-label">Dashboard</span>
-          </button>
-          <button
-            className={activeTab === 'profile' ? 'active' : ''}
-            onClick={() => setActiveTab('profile')}
-          >
-            <Icon as={Brain} size={18} /> <span className="nav-label">Profile</span>
-          </button>
-          <button
-            className={activeTab === 'visual' ? 'active' : ''}
-            onClick={() => setActiveTab('visual')}
-          >
-            <Icon as={TrendUp} size={18} /> <span className="nav-label">Visual Data</span>
-          </button>
-          <button
-            className={activeTab === 'consistency' ? 'active' : ''}
-            onClick={() => setActiveTab('consistency')}
-          >
-            <Icon as={Circle} size={18} /> <span className="nav-label">Consistency</span>
-          </button>
-          <button
-            className={activeTab === 'goals' ? 'active' : ''}
-            onClick={() => setActiveTab('goals')}
-          >
-            <Icon as={Target} size={18} /> <span className="nav-label">Goals</span>
-          </button>
-          {admin.isAdmin && (
+          </nav>
+          <div className="topnav-right">
+            <span className="topnav-stats" title={`${stats?.totalTrades || 0} trades`}>
+              <span style={{ color: 'var(--accent-success)' }}>{stats?.wins || 0}W</span>
+              <span style={{ color: 'var(--text-tertiary)' }}> · {stats?.winRate || 0}%</span>
+            </span>
+            <ConnectionStatus status={connection.status} onRefresh={connection.refresh} />
             <button
-              className={activeTab === 'admin' ? 'active' : ''}
-              onClick={() => setActiveTab('admin')}
-              title="Admin panel"
+              onClick={() => window.dispatchEvent(new CustomEvent('propel-open-settings'))}
+              title="Settings"
+              className="icon-btn"
+              style={{ width: '32px', height: '32px', borderRadius: '8px' }}
             >
-              <Icon as={ShieldCheck} size={18} /> <span className="nav-label">Admin</span>
+              <Icon as={Gear} size={16} />
             </button>
-          )}
-        </div>
-
-        <div className="sidebar-footer" style={{ marginTop: 'auto', paddingTop: '20px', borderTop: '1px solid var(--border-color)' }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>Stats</div>
-          <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--accent-success)', marginBottom: '4px' }}>
-            {stats?.wins || 0}W
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-            {stats?.totalTrades || 0} trades | {stats?.winRate || 0}%
-          </div>
-        </div>
-      </div>
-
-        <div className="sidebar-resizer" onMouseDown={startDrag} title="Drag to resize" />
+        </header>
 
       <div className="main-content">
         <div className="header">
@@ -600,7 +536,6 @@ function AppContent() {
             )}
           </h1>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <ConnectionStatus status={connection.status} onRefresh={connection.refresh} />
             {accounts && accounts.length > 0 && (
               <div data-account-dropdown style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
                 <span style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.5px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Account</span>
@@ -693,28 +628,6 @@ function AppContent() {
                 )}
               </div>
             )}
-            <button
-              onClick={() => window.dispatchEvent(new CustomEvent('propel-open-settings'))}
-              title="Settings"
-              style={{
-                background: 'var(--surface-card)',
-                color: 'var(--text-primary)',
-                border: '1px solid var(--surface-border)',
-                borderRadius: '10px',
-                padding: '8px 12px',
-                height: '36px',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'border-color 0.15s ease',
-                boxShadow: 'none'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--surface-border)'; }}
-            >
-              <Icon as={Gear} size={18} />
-            </button>
           </div>
         </div>
 

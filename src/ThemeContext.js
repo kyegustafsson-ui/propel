@@ -78,7 +78,7 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--glow-1', 'transparent');
       root.style.setProperty('--glow-2', 'transparent');
       root.style.setProperty('--on-accent', '#ffffff');
-      root.style.setProperty('--radius-card', '12px');
+      root.style.setProperty('--radius-card', '16px');
       root.style.setProperty('--card-shadow', 'none');
       root.style.setProperty('--glass-sheen', 'transparent');
       root.style.setProperty('--app-bg', '#ffffff');
@@ -115,7 +115,7 @@ export const ThemeProvider = ({ children }) => {
       root.style.setProperty('--glow-1', 'transparent');
       root.style.setProperty('--glow-2', 'transparent');
       root.style.setProperty('--on-accent', '#0b1027');
-      root.style.setProperty('--radius-card', '12px');
+      root.style.setProperty('--radius-card', '16px');
       root.style.setProperty('--card-shadow', 'none');
       root.style.setProperty('--glass-sheen', 'transparent');
       root.style.setProperty('--app-bg', '#000000');
