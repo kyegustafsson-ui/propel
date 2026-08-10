@@ -48,13 +48,25 @@
 /* v1.9 editorial layout — top nav replaces the sidebar */
 .container-topnav {
   flex-direction: column;
+  --content-col: 1180px;
+}
+
+/* Content was designed against a 260px sidebar; without it everything
+   sprawled edge-to-edge. Constrain header + content to a centered column:
+   side padding grows automatically once the window is wider than the column. */
+.container-topnav .header {
+  padding: 28px max(32px, calc((100% - var(--content-col)) / 2)) 8px;
+}
+
+.container-topnav .content {
+  padding: 12px max(32px, calc((100% - var(--content-col)) / 2)) 48px;
 }
 
 .topnav {
   display: flex;
   align-items: center;
   gap: var(--spacing-2xl);
-  padding: 0 var(--spacing-3xl);
+  padding: 0 max(32px, calc((100% - var(--content-col, 1180px)) / 2));
   height: 56px;
   flex-shrink: 0;
   border-bottom: 1px solid var(--border-color);
