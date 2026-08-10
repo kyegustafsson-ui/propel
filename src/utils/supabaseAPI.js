@@ -45,13 +45,27 @@ const toSnakeTrade = (trade) => {
   const snake = remapKeys(trade, TRADE_TO_SNAKE);
   // Strip client-only fields that don't belong in the row
   delete snake.imagePreview;
-  delete snake.riskReward; // not in schema yet; computed on the fly
   // Coerce empty strings to null for numeric columns (Postgres rejects '')
-  ['entry_price', 'exit_price', 'stop_loss', 'take_profit', 'risk_amount'].forEach((k) => {
+  ['entry_price', 'exit_price', 'stop_loss', 'take_profit', 'risk_amount', 'risk_reward'].forEach((k) => {
     if (snake[k] === '' || snake[k] === undefined) snake[k] = null;
     else if (snake[k] !== null) snake[k] = Number(snake[k]);
   });
   return snake;
+};
+
+/**
+ * v1.9: `symbol` and `risk_reward` need supabase/migration-v1.9.sql to be run.
+ * Until then, PostgREST rejects rows containing them ("Could not find the
+ * ... column"). Rather than hard-failing the save, strip the new columns and
+ * retry once — the trade still saves, just without the new fields.
+ */
+const NEW_COLUMNS = ['symbol', 'risk_reward'];
+const isMissingColumnError = (error) =>
+  /column/i.test(error?.message || '') && NEW_COLUMNS.some((c) => (error?.message || '').includes(c));
+const stripNewColumns = (row) => {
+  const out = { ...row };
+  NEW_COLUMNS.forEach((c) => delete out[c]);
+  return out;
 };
 
 // ----------------------------------------------------------------------------
@@ -78,15 +92,40 @@ export const SupabaseAPI = {
       const clientId = tradeData.id || `trade_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
       const row = toSnakeTrade({ ...tradeData, clientId });
       delete row.id; // let Postgres assign a uuid
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from('trades')
         .insert(row)
         .select('id')
         .single();
+      if (error && isMissingColumnError(error)) {
+        console.warn('[supabaseAPI.logTrade] new columns missing — run supabase/migration-v1.9.sql. Saving without them.');
+        ({ data, error } = await supabase.from('trades').insert(stripNewColumns(row)).select('id').single());
+      }
       if (error) throw error;
       return { success: true, tradeId: data.id };
     } catch (error) {
       console.error('[supabaseAPI.logTrade]', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  async updateTrade(tradeId, updates) {
+    try {
+      const row = toSnakeTrade({ ...updates });
+      // Never overwrite identity/ownership columns
+      delete row.id;
+      delete row.client_id;
+      delete row.user_id;
+      delete row.created_at;
+      let { error } = await supabase.from('trades').update(row).eq('id', tradeId);
+      if (error && isMissingColumnError(error)) {
+        console.warn('[supabaseAPI.updateTrade] new columns missing — run supabase/migration-v1.9.sql. Saving without them.');
+        ({ error } = await supabase.from('trades').update(stripNewColumns(row)).eq('id', tradeId));
+      }
+      if (error) throw error;
+      return { success: true };
+    } catch (error) {
+      console.error('[supabaseAPI.updateTrade]', error);
       return { success: false, error: error.message };
     }
   },

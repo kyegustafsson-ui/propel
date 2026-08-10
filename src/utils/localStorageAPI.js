@@ -48,6 +48,26 @@ export const LocalStorageAPI = {
   },
 
   /**
+   * Update an existing trade (v1.9)
+   */
+  updateTrade(tradeId, updates) {
+    try {
+      const trades = this.getTrades();
+      const idx = trades.findIndex(t => t.id === tradeId);
+      if (idx === -1) return { success: false, error: 'Trade not found' };
+      const clean = { ...updates };
+      delete clean.id; // never change identity
+      trades[idx] = { ...trades[idx], ...clean };
+      localStorage.setItem(STORAGE_KEYS.TRADES, JSON.stringify(trades));
+      this.updateStats();
+      return { success: true };
+    } catch (error) {
+      console.error('Failed to update trade:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  /**
    * Delete a trade
    */
   deleteTrade(tradeId) {

@@ -1,6 +1,6 @@
 {
   "name": "propel",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "author": "Propel",
   "description": "Professional trading analysis with pattern recognition, rule auditing, real-time validation, and data backup",
   "main": "./electron/main.js",

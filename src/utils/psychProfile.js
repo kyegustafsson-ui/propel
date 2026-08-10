@@ -19,9 +19,18 @@ function winRate(ts) {
   return d.filter((t) => t.result === 'WIN').length / d.length;
 }
 function rOf(t) {
+  // v1.9: prefer actual R-multiple from prices (direction-aware) over the
+  // planned R:R — mirrors dashboardMetrics.pnlOf.
+  if (t.result !== 'WIN' && t.result !== 'LOSS') return 0;
+  const entry = parseFloat(t.entryPrice);
+  const exit = parseFloat(t.exitPrice);
+  const stop = parseFloat(t.stopLoss);
+  if (Number.isFinite(entry) && Number.isFinite(exit) && Number.isFinite(stop) && entry !== stop) {
+    const dir = String(t.direction || 'Long').toLowerCase() === 'short' ? -1 : 1;
+    return (dir * (exit - entry)) / Math.abs(entry - stop);
+  }
   if (t.result === 'WIN') return parseFloat(t.riskReward || 1);
-  if (t.result === 'LOSS') return -1;
-  return 0;
+  return -1;
 }
 function avg(a) {
   return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;

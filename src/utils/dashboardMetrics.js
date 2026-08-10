@@ -3,12 +3,36 @@
  * No dependencies, no network. Everything derives from the trade list.
  */
 
+/**
+ * Local-timezone date key (YYYY-MM-DD). Never use toISOString() for day
+ * bucketing — it's UTC, so evening trades land on the wrong day.
+ */
+export function localDateKey(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * P&L for a trade. Prefers ACTUAL prices: R-multiple from entry/exit/stop
+ * (direction-aware), scaled by risk. Falls back to risk × R:R estimate only
+ * when prices are missing. PENDING/other results = 0.
+ */
 export function pnlOf(t) {
+  if (t.result !== 'WIN' && t.result !== 'LOSS') return 0;
   const risk = parseFloat(t.riskAmount || 0);
+  const entry = parseFloat(t.entryPrice);
+  const exit = parseFloat(t.exitPrice);
+  const stop = parseFloat(t.stopLoss);
+  if (
+    risk > 0 &&
+    Number.isFinite(entry) && Number.isFinite(exit) && Number.isFinite(stop) &&
+    entry !== stop
+  ) {
+    const dir = String(t.direction || 'Long').toLowerCase() === 'short' ? -1 : 1;
+    const rMultiple = (dir * (exit - entry)) / Math.abs(entry - stop);
+    return risk * rMultiple;
+  }
   const rr = parseFloat(t.riskReward || 1);
-  if (t.result === 'WIN') return risk * rr;
-  if (t.result === 'LOSS') return -risk;
-  return 0;
+  return t.result === 'WIN' ? risk * rr : -risk;
 }
 
 export function equityCurve(trades) {
@@ -36,7 +60,7 @@ export function dailyPnl(trades, days = 30) {
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
+    const key = localDateKey(d);
     cells.push({ date: key, pnl: map[key] || 0, has: key in map });
   }
   const maxAbs = Math.max(1, ...cells.map((c) => Math.abs(c.pnl)));
@@ -100,5 +124,5 @@ export function streaks(trades) {
   return { current, currentType, longestWin, last };
 }
 
-const DashboardMetrics = { equityCurve, dailyPnl, rDistribution, streaks };
+const DashboardMetrics = { equityCurve, dailyPnl, rDistribution, streaks, pnlOf, localDateKey };
 export default DashboardMetrics;

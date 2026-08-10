@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
+import { localDateKey } from '../utils/dashboardMetrics';
 import { Lightbulb } from 'phosphor-react';
 
 function WeeklyGoals({ isEmbedded = false }) {
@@ -24,7 +25,7 @@ function WeeklyGoals({ isEmbedded = false }) {
     const now = new Date();
     const start = new Date(now);
     start.setDate(now.getDate() - now.getDay());
-    return start.toISOString().split('T')[0];
+    return localDateKey(start);
   }
 
   const loadGoals = async () => {

@@ -352,10 +352,29 @@ function AppContent() {
         await loadData();
         saveBackup();
       } else {
-        alert('Failed to delete trade: ' + result.error);
+        setNotification({ type: 'error', message: 'Failed to delete trade: ' + result.error });
       }
     } catch (error) {
-      alert('Error: ' + error.message);
+      setNotification({ type: 'error', message: 'Error: ' + error.message });
+    }
+  };
+
+  // v1.9: edit an existing trade — returns true on success so the modal can close
+  const handleUpdateTrade = async (tradeId, updates) => {
+    try {
+      const result = await window.tradingAPI.updateTrade(tradeId, updates);
+      if (result.success) {
+        await loadData();
+        saveBackup();
+        setNotification({ type: 'success', message: '✓ Trade updated' });
+        setTimeout(() => setNotification(null), 3000);
+        return true;
+      }
+      setNotification({ type: 'error', message: 'Failed to update trade: ' + result.error });
+      return false;
+    } catch (error) {
+      setNotification({ type: 'error', message: 'Error: ' + error.message });
+      return false;
     }
   };
 
@@ -448,7 +467,7 @@ function AppContent() {
         `}</style>
         <div className="container">
         <div className={`sidebar${sidebarWidth <= 100 ? ' collapsed' : ''}`} style={{ width: sidebarWidth + 'px', transition: 'width 0.22s cubic-bezier(0.4, 0, 0.2, 1)' }}>
-          <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: sidebarWidth <= 100 ? 'center' : 'flex-start', marginBottom: '30px' }}>
+          <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '30px' }}>
             {sidebarWidth <= 100 ? (
               <svg viewBox="0 0 32 32" width="32" height="32" style={{ flexShrink: 0 }} aria-label="Propel" role="img">
                 <circle cx="16" cy="16" r="13.8" fill="none" stroke="var(--accent-primary)" strokeWidth="4.2" />
@@ -710,7 +729,7 @@ function AppContent() {
               : <OfflineLogger status={connection.status} onRetry={connection.refresh} />
           )}
           {activeTab === 'dashboard' && (
-            <Dashboard trades={filteredTrades} patterns={patterns} stats={scopedStats} onDeleteTrade={handleDeleteTrade} missedTrades={missedTrades} />
+            <Dashboard trades={filteredTrades} patterns={patterns} stats={scopedStats} onDeleteTrade={handleDeleteTrade} onUpdateTrade={handleUpdateTrade} missedTrades={missedTrades} />
           )}
           {activeTab === 'profile' && (
             <TraderProfile trades={filteredTrades} stats={scopedStats} />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Icon from './Icon';
 import { Calendar, TrendUp, Lightbulb } from 'phosphor-react';
 import TradeUtils from '../utils/tradeUtils';
+import { pnlOf } from '../utils/dashboardMetrics';
 
 function Consistency({ trades }) {
   const getCurrentAccount = () => {
@@ -16,29 +17,8 @@ function Consistency({ trades }) {
     const currentAccount = getCurrentAccount();
     const targetPercent = parseFloat(accountDetails[currentAccount]?.consistencyRule || 0);
 
-    // Calculate total profit from all trades
-    const totalProfit = trades.reduce((sum, trade) => {
-      if (trade.result === 'WIN') {
-        if (trade.riskAmount) {
-          const risk = parseFloat(trade.riskAmount);
-          const rr = parseFloat(trade.riskReward || 1);
-          return sum + (risk * rr);
-        } else if (trade.entryPrice && trade.exitPrice) {
-          const profit = Math.abs(parseFloat(trade.exitPrice) - parseFloat(trade.entryPrice));
-          return sum + profit;
-        }
-        return sum;
-      } else if (trade.result === 'LOSS') {
-        if (trade.riskAmount) {
-          return sum - parseFloat(trade.riskAmount);
-        } else if (trade.entryPrice && trade.exitPrice) {
-          const loss = Math.abs(parseFloat(trade.exitPrice) - parseFloat(trade.entryPrice));
-          return sum - loss;
-        }
-        return sum;
-      }
-      return sum;
-    }, 0);
+    // v1.9: unified on pnlOf — real prices when present, R:R estimate otherwise
+    const totalProfit = trades.reduce((sum, trade) => sum + pnlOf(trade), 0);
 
     // Group trades by date and calculate daily profit
     const tradesByDate = {};
@@ -47,24 +27,8 @@ function Consistency({ trades }) {
         tradesByDate[trade.date] = { profit: 0, trades: 0, wins: 0 };
       }
       tradesByDate[trade.date].trades++;
-      if (trade.result === 'WIN') {
-        let profit = 0;
-        if (trade.riskAmount) {
-          profit = parseFloat(trade.riskAmount) * parseFloat(trade.riskReward || 1);
-        } else if (trade.entryPrice && trade.exitPrice) {
-          profit = Math.abs(parseFloat(trade.exitPrice) - parseFloat(trade.entryPrice));
-        }
-        tradesByDate[trade.date].profit += profit;
-        tradesByDate[trade.date].wins++;
-      } else if (trade.result === 'LOSS') {
-        let loss = 0;
-        if (trade.riskAmount) {
-          loss = parseFloat(trade.riskAmount);
-        } else if (trade.entryPrice && trade.exitPrice) {
-          loss = Math.abs(parseFloat(trade.exitPrice) - parseFloat(trade.entryPrice));
-        }
-        tradesByDate[trade.date].profit -= loss;
-      }
+      tradesByDate[trade.date].profit += pnlOf(trade);
+      if (trade.result === 'WIN') tradesByDate[trade.date].wins++;
     });
 
     // Calculate daily metrics with profit percentage

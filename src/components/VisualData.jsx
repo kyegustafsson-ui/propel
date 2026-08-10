@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import Icon from './Icon';
 import { TrendUp, ChartBar } from 'phosphor-react';
+import { pnlOf } from '../utils/dashboardMetrics';
 
 /**
  * Visual Data - Professional trading charts
@@ -35,8 +36,7 @@ function VisualData({ trades, stats }) {
     const sorted = [...filteredTrades].sort((a, b) => new Date(a.date) - new Date(b.date));
     let cumulative = 0;
     return sorted.map((trade) => {
-      if (trade.result === 'WIN') cumulative += parseFloat(trade.riskAmount || 0) * parseFloat(trade.riskReward || 1);
-      else if (trade.result === 'LOSS') cumulative -= parseFloat(trade.riskAmount || 0);
+      cumulative += pnlOf(trade);
       return { date: trade.date, pnl: cumulative };
     });
   }, [filteredTrades]);

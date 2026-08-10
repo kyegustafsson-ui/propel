@@ -5,6 +5,7 @@ import RulesEngine from '../utils/rulesEngine';
 import InsightsEngine from '../utils/insightsEngine';
 import LocalStorageAPI from '../utils/localStorageAPI';
 import Dropdown from './Dropdown';
+import { localDateKey, pnlOf } from '../utils/dashboardMetrics';
 
 const DEFAULT_ACCOUNTS = [];
 
@@ -12,7 +13,8 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
   const [slide, setSlide] = useState(0);
   const confluenceList = (JSON.parse(localStorage.getItem('customPatterns')) || []).map(p => p.name);
   const [formData, setFormData] = useState({
-    date: new Date().toISOString().split('T')[0],
+    date: localDateKey(),
+    symbol: '',
     patterns: [],
     direction: 'Long',
     entryPrice: '',
@@ -51,17 +53,32 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
     }));
   };
 
+  /**
+   * v1.9: screenshots are resized (max 1600px) and JPEG-compressed before
+   * storing. Raw base64 PNGs were blowing the ~5MB localStorage quota after
+   * a handful of trades and bloating Supabase rows.
+   */
   const readImageFile = (file) => {
     if (!file || !file.type || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const MAX_DIM = 1600;
+      const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
       setFormData(prev => ({
         ...prev,
-        imageUrl: event.target.result,
-        imagePreview: event.target.result
+        imageUrl: dataUrl,
+        imagePreview: dataUrl
       }));
     };
-    reader.readAsDataURL(file);
+    img.onerror = () => URL.revokeObjectURL(objectUrl);
+    img.src = objectUrl;
   };
 
   const handleImageUpload = (e) => {
@@ -129,16 +146,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
         const details = accountDetails[currentAccount] || {};
         const accountSize = parseFloat(details.size || 0);
         const trades = JSON.parse(localStorage.getItem('trading_app_trades')) || [];
-        const profitLoss = trades.reduce((sum, trade) => {
-          if (trade.result === 'WIN') {
-            const r = parseFloat(trade.riskAmount || 0);
-            const rr = parseFloat(trade.riskReward || 1);
-            return sum + (r * rr);
-          } else if (trade.result === 'LOSS') {
-            return sum - parseFloat(trade.riskAmount || 0);
-          }
-          return sum;
-        }, 0);
+        const profitLoss = trades.reduce((sum, trade) => sum + pnlOf(trade), 0);
         const currentBalance = accountSize + profitLoss;
         finalRiskAmount = (parseFloat(formData.riskAmount) / 100 * currentBalance).toFixed(2);
       } else {
@@ -170,7 +178,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
 
     // Reset
     setFormData({
-      date: new Date().toISOString().split('T')[0],
+      date: localDateKey(),
       patterns: [],
       direction: 'Long',
       entryPrice: '',
@@ -198,7 +206,18 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
     // Slide 0: Date & Time
     <div key="0" className="card">
       <div className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Icon as={Calendar} size={18} /> When?
+        <Icon as={Calendar} size={18} /> When &amp; What?
+      </div>
+      <div className="form-group">
+        <label>Symbol / Pair</label>
+        <input
+          type="text"
+          name="symbol"
+          value={formData.symbol}
+          onChange={(e) => setFormData(prev => ({ ...prev, symbol: e.target.value.toUpperCase() }))}
+          placeholder="e.g. EURUSD, NQ, BTC/USDT"
+          style={{ fontFamily: 'var(--font-mono)' }}
+        />
       </div>
       <div className="form-group">
         <label>Date</label>

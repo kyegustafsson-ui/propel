@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { equityCurve, rDistribution, streaks, pnlOf } from '../utils/dashboardMetrics';
+import { equityCurve, rDistribution, streaks, pnlOf, localDateKey } from '../utils/dashboardMetrics';
 
 const card = {
   background: 'var(--surface-card)',
@@ -62,7 +62,7 @@ function TradeCalendar({ trades }) {
   while (cells.length % 7 !== 0) cells.push(null);
 
   const keyOf = (d) => `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = localDateKey();
 
   const navBtn = {
     background: 'transparent',

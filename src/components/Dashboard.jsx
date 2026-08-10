@@ -5,9 +5,33 @@ import RulesEngine from '../utils/rulesEngine';
 import PatternInsights from './PatternInsights';
 import TradeUtils from '../utils/tradeUtils';
 import WidgetBoard from './WidgetBoard';
+import { pnlOf } from '../utils/dashboardMetrics';
 
-function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }) {
+function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, missedTrades = [] }) {
   const [selectedTrade, setSelectedTrade] = useState(null);
+  // v1.9: trade editing + themed delete confirm
+  const [editingTrade, setEditingTrade] = useState(null);
+  const [editForm, setEditForm] = useState({});
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null);
+  const startEdit = (trade) => {
+    setEditForm({
+      symbol: trade.symbol || '',
+      date: trade.date || '',
+      direction: trade.direction || 'Long',
+      entryPrice: trade.entryPrice ?? '',
+      exitPrice: trade.exitPrice ?? '',
+      stopLoss: trade.stopLoss ?? '',
+      takeProfit: trade.takeProfit ?? '',
+      riskAmount: trade.riskAmount ?? '',
+      riskReward: trade.riskReward ?? '',
+      result: trade.result || 'PENDING',
+      grade: trade.grade || 'A',
+      emotion: trade.emotion || 'Calm',
+      notes: trade.notes || ''
+    });
+    setEditingTrade(trade);
+  };
   const [dashTab, setDashTab] = useState('overview');
   // v1.9: trades tab view mode — 'list' (table) or 'gallery' (screenshot cards)
   const [tradeView, setTradeView] = useState(() => localStorage.getItem('tradeView') || 'list');
@@ -75,17 +99,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
     const currentAccount = getCurrentAccount();
     const details = accountDetails[currentAccount] || {};
 
-    // Calculate profit/loss from trades
-    const profitLoss = trades.reduce((sum, trade) => {
-      if (trade.result === 'WIN') {
-        const risk = parseFloat(trade.riskAmount || 0);
-        const rr = parseFloat(trade.riskReward || 1);
-        return sum + (risk * rr);
-      } else if (trade.result === 'LOSS') {
-        return sum - parseFloat(trade.riskAmount || 0);
-      }
-      return sum;
-    }, 0);
+    // v1.9: unified on pnlOf — real prices when present, R:R estimate otherwise
+    const profitLoss = trades.reduce((sum, trade) => sum + pnlOf(trade), 0);
 
     const accountSize = parseFloat(details.size || 0);
     const maxDrawdown = parseFloat(details.drawdown || 0);
@@ -135,10 +150,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
   const netPnl = metrics.profitLoss || 0;
   const winsDollar = trades
     .filter(t => t.result === 'WIN')
-    .reduce((s, t) => s + parseFloat(t.riskAmount || 0) * parseFloat(t.riskReward || 1), 0);
+    .reduce((s, t) => s + pnlOf(t), 0);
   const lossesDollar = trades
     .filter(t => t.result === 'LOSS')
-    .reduce((s, t) => s + parseFloat(t.riskAmount || 0), 0);
+    .reduce((s, t) => s + Math.abs(pnlOf(t)), 0);
   const openCount = trades.filter(t => t.result === 'PENDING').length;
   const fmtMoney = (n) => `${n < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString()}`;
 
@@ -542,6 +557,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
               <thead>
                 <tr>
                   <th>Date</th>
+                  <th>Symbol</th>
                   <th>Confluences</th>
                   <th>Direction</th>
                   <th>Entry</th>
@@ -563,6 +579,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
                       onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                     >
                       <td>{trade.date}</td>
+                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{trade.symbol || '—'}</td>
                       <td style={{ fontSize: '12px' }}>
                         {trade.patterns && trade.patterns.length > 0
                           ? trade.patterns.join(', ')
@@ -585,9 +602,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (window.confirm('Delete this trade?')) {
-                              onDeleteTrade(trade.id);
-                            }
+                            setConfirmDelete(trade);
                           }}
                           style={{
                             background: 'none',
@@ -872,6 +887,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
               <div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Symbol</div>
+                <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }}>{selectedTrade.symbol || '—'}</div>
+              </div>
+              <div>
                 <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Date</div>
                 <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.date}</div>
               </div>
@@ -954,23 +973,139 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
               </div>
             </div>
 
-            <button
-              onClick={() => setSelectedTrade(null)}
-              style={{
-                width: '100%',
-                padding: '11px 16px',
-                background: 'var(--accent-primary)',
-                border: '1px solid var(--accent-primary)',
-                color: 'white',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontWeight: '600',
-                fontSize: '13px',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              Close
-            </button>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <button
+                onClick={() => startEdit(selectedTrade)}
+                className="btn-secondary"
+                style={{ padding: '11px 16px', borderRadius: '6px', fontWeight: '600', fontSize: '13px' }}
+              >
+                Edit Trade
+              </button>
+              <button
+                onClick={() => setSelectedTrade(null)}
+                style={{
+                  padding: '11px 16px',
+                  background: 'var(--accent-primary)',
+                  border: '1px solid var(--accent-primary)',
+                  color: 'white',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  fontWeight: '600',
+                  fontSize: '13px'
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* v1.9: Edit Trade Modal */}
+      {editingTrade && (
+        <div
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0, 0, 0, 0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1001 }}
+          onClick={() => setEditingTrade(null)}
+        >
+          <div
+            style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-color)', borderRadius: '14px', padding: '24px', maxWidth: '560px', width: '90%', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', margin: '0 0 18px', fontWeight: '600' }}>Edit Trade</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              {[
+                ['symbol', 'Symbol', 'text'],
+                ['date', 'Date', 'date'],
+                ['entryPrice', 'Entry Price', 'number'],
+                ['exitPrice', 'Exit Price', 'number'],
+                ['stopLoss', 'Stop Loss', 'number'],
+                ['takeProfit', 'Take Profit', 'number'],
+                ['riskAmount', 'Risk ($)', 'number'],
+                ['riskReward', 'R:R', 'number']
+              ].map(([name, label, type]) => (
+                <div className="form-group" key={name} style={{ marginBottom: 0 }}>
+                  <label>{label}</label>
+                  <input
+                    type={type}
+                    step={type === 'number' ? 'any' : undefined}
+                    value={editForm[name] ?? ''}
+                    onChange={(e) => setEditForm((p) => ({ ...p, [name]: name === 'symbol' ? e.target.value.toUpperCase() : e.target.value }))}
+                  />
+                </div>
+              ))}
+              {[
+                ['direction', 'Direction', ['Long', 'Short']],
+                ['result', 'Result', ['WIN', 'LOSS', 'PENDING']],
+                ['grade', 'Grade', ['A', 'B', 'C', 'D']],
+                ['emotion', 'Emotion', ['Calm', 'Confident', 'Anxious', 'FOMO', 'Revenge', 'Bored']]
+              ].map(([name, label, opts]) => (
+                <div className="form-group" key={name} style={{ marginBottom: 0 }}>
+                  <label>{label}</label>
+                  <select value={editForm[name] ?? ''} onChange={(e) => setEditForm((p) => ({ ...p, [name]: e.target.value }))}>
+                    {opts.map((o) => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                </div>
+              ))}
+            </div>
+            <div className="form-group" style={{ marginTop: '12px', marginBottom: 0 }}>
+              <label>Notes</label>
+              <textarea
+                rows={3}
+                value={editForm.notes ?? ''}
+                onChange={(e) => setEditForm((p) => ({ ...p, notes: e.target.value }))}
+              />
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '18px' }}>
+              <button className="btn-secondary" style={{ borderRadius: '6px' }} onClick={() => setEditingTrade(null)}>Cancel</button>
+              <button
+                className="btn-primary"
+                style={{ borderRadius: '6px' }}
+                disabled={savingEdit}
+                onClick={async () => {
+                  setSavingEdit(true);
+                  const ok = await onUpdateTrade(editingTrade.id, editForm);
+                  setSavingEdit(false);
+                  if (ok) {
+                    setEditingTrade(null);
+                    setSelectedTrade(null);
+                  }
+                }}
+              >
+                {savingEdit ? 'Saving…' : 'Save Changes'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* v1.9: themed delete confirmation (replaces window.confirm) */}
+      {confirmDelete && (
+        <div
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0, 0, 0, 0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1002 }}
+          onClick={() => setConfirmDelete(null)}
+        >
+          <div
+            style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-color)', borderRadius: '14px', padding: '24px', maxWidth: '380px', width: '90%', boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', margin: '0 0 8px', fontWeight: '600' }}>Delete this trade?</h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '13px', margin: '0 0 18px', lineHeight: 1.5 }}>
+              {confirmDelete.symbol ? `${confirmDelete.symbol} · ` : ''}{confirmDelete.date} — this can't be undone.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <button className="btn-secondary" style={{ borderRadius: '6px' }} onClick={() => setConfirmDelete(null)}>Cancel</button>
+              <button
+                className="btn-danger"
+                style={{ borderRadius: '6px' }}
+                onClick={() => {
+                  onDeleteTrade(confirmDelete.id);
+                  setConfirmDelete(null);
+                  setSelectedTrade(null);
+                }}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}

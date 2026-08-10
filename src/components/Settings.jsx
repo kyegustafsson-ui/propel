@@ -219,9 +219,9 @@ function Settings() {
     { value: 'ibmplex', label: 'IBM Plex Mono' },
     { value: 'inter', label: 'Inter' },
     { value: 'josefin', label: 'Josefin Sans' },
-    { value: 'ranade', label: 'Ranade' },
+    { value: 'ranade', label: 'Poppins' },
     { value: 'manrope', label: 'Manrope' },
-    { value: 'sreda', label: 'Sreda' },
+    { value: 'sreda', label: 'Playfair' },
     { value: 'comicsans', label: 'Comic Sans MS' }
   ];
 
@@ -573,9 +573,9 @@ function Settings() {
                             ibmplex: "'IBM Plex Mono', monospace",
                             inter: "'Inter', sans-serif",
                             josefin: "'Josefin Sans', sans-serif",
-                            ranade: "'Ranade', sans-serif",
+                            ranade: "'Poppins', sans-serif",
                             manrope: "'Manrope', sans-serif",
-                            sreda: "'Sreda', sans-serif",
+                            sreda: "'Playfair Display', serif",
                             comicsans: "'Comic Sans MS', cursive"
                           };
                           return (

@@ -131,9 +131,9 @@ export const ThemeProvider = ({ children }) => {
       ibmplex: "'IBM Plex Mono', monospace",
       inter: "'Inter', sans-serif",
       josefin: "'Josefin Sans', sans-serif",
-      ranade: "'Ranade', sans-serif",
+      ranade: "'Poppins', sans-serif",
       manrope: "'Manrope', sans-serif",
-      sreda: "'Sreda', sans-serif",
+      sreda: "'Playfair Display', serif",
       comicsans: "'Comic Sans MS', cursive"
     };
     root.style.setProperty('--font-family', fontMap[fontFamily] || fontMap.jetbrains);

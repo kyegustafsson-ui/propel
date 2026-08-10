@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
 import { Target, CheckCircle, Warning, TrendUp, List, Calendar, ChartBar, CurrencyDollar } from 'phosphor-react';
 import WeeklyGoals from './WeeklyGoals';
+import { localDateKey } from '../utils/dashboardMetrics';
 
 function GoalTracker({ trades, stats }) {
   const [goals, setGoals] = useState({
@@ -30,7 +31,7 @@ function GoalTracker({ trades, stats }) {
   const daysRemaining = goals.winsNeeded - goals.winsAchieved;
   const accountCurrentEstimate = goals.accountStart + (goals.winsAchieved * 1000) - goals.drawdownUsed;
 
-  const todayTrades = trades.filter(t => t.date === new Date().toISOString().split('T')[0]);
+  const todayTrades = trades.filter(t => t.date === localDateKey());
   const todayWins = todayTrades.filter(t => t.result === 'WIN').length;
   const todayGoalMet = todayWins >= goals.dailyWinTarget;
 

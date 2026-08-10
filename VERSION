@@ -10,6 +10,18 @@ Major Updates (v1.9.0):
 - TRADE CALENDAR: Daily P&L heatmap rebuilt as full month calendar — weekday grid, month navigation, per-day symbol + WIN/LOSS tag + P&L
 - GALLERY VIEW: trades tab List/Gallery toggle — screenshot thumbnail cards with result badge and pattern tags (persisted preference)
 
+Fixes (v1.9.0):
+- P&L ENGINE: real P&L from entry/exit/stop prices (direction-aware R-multiple × risk); R:R estimate only as fallback — unified across Dashboard, Consistency, VisualData, TradeLogger balance, psych profile
+- CLOUD SYNC: risk_reward + symbol now sync (run supabase/migration-v1.9.sql); saves degrade gracefully until migration is applied
+- TIMEZONE: all day-bucketing now local-time (was UTC — evening trades landed on the wrong day)
+- SCREENSHOTS: resized to 1600px + JPEG-compressed on upload (was raw base64 blowing the localStorage quota)
+- SYMBOL FIELD: trade logger now records the instrument; shown in table, gallery, calendar, detail modal
+- TRADE EDITING: edit any trade from its detail modal — no more delete-and-relog
+- DELETE: themed confirmation dialog replaces window.confirm; errors surface as notifications, not alert()
+- FONTS: Ranade/Sreda @font-face was broken (pointed at CSS, not font files) — replaced with properly loaded Poppins/Playfair
+- BRANDING: propel. wordmark centered in sidebar
+- TESTS: first unit tests — P&L engine + date bucketing (dashboardMetrics.test.js)
+
 v1.7.0
 Released: June 19, 2026
 
