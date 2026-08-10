@@ -467,7 +467,7 @@ function AppContent() {
         `}</style>
         <div className="container">
         <div className={`sidebar${sidebarWidth <= 100 ? ' collapsed' : ''}`} style={{ width: sidebarWidth + 'px', transition: 'width 0.22s cubic-bezier(0.4, 0, 0.2, 1)' }}>
-          <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '30px' }}>
+          <div className="sidebar-brand-row" style={{ display: 'flex', alignItems: 'center', justifyContent: sidebarWidth <= 100 ? 'center' : 'flex-start', marginBottom: '30px' }}>
             {sidebarWidth <= 100 ? (
               <svg viewBox="0 0 32 32" width="32" height="32" style={{ flexShrink: 0 }} aria-label="Propel" role="img">
                 <circle cx="16" cy="16" r="13.8" fill="none" stroke="var(--accent-primary)" strokeWidth="4.2" />
