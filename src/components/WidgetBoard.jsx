@@ -1,12 +1,12 @@
-import React from 'react';
-import { equityCurve, dailyPnl, rDistribution, streaks } from '../utils/dashboardMetrics';
+import React, { useState } from 'react';
+import { equityCurve, rDistribution, streaks, pnlOf } from '../utils/dashboardMetrics';
 
 const card = {
   background: 'var(--surface-card)',
   border: '1px solid var(--surface-border)',
   borderRadius: '16px',
   padding: '14px 16px',
-  boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'
+  
 };
 const titleStyle = { color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 600, marginBottom: '10px' };
 const mono = { fontFamily: 'var(--font-mono)' };
@@ -38,23 +38,128 @@ function EquityCurve({ trades }) {
   );
 }
 
-function DailyCalendar({ trades }) {
-  const { cells } = dailyPnl(trades, 30);
-  const cellColor = (c) => {
-    if (!c.has) return 'var(--bg-tertiary)';
-    return c.pnl >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)';
+/* v1.9: full month calendar — weekday grid, month navigation, per-day trades
+   with symbol, WIN/LOSS tag and P&L. Replaces the 30-day heatmap strip. */
+function TradeCalendar({ trades }) {
+  const [offset, setOffset] = useState(0);
+  const now = new Date();
+  const view = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const year = view.getFullYear();
+  const month = view.getMonth();
+  const monthLabel = view.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  const byDate = {};
+  (trades || []).forEach((t) => {
+    if (!t.date) return;
+    (byDate[t.date] = byDate[t.date] || []).push(t);
+  });
+
+  const firstDow = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  const keyOf = (d) => `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const todayKey = new Date().toISOString().slice(0, 10);
+
+  const navBtn = {
+    background: 'transparent',
+    border: '1px solid var(--border-color)',
+    color: 'var(--text-secondary)',
+    borderRadius: '6px',
+    padding: '3px 10px',
+    fontSize: '12px',
+    lineHeight: 1.2
   };
+
+  const resultTag = (t) => {
+    const win = t.result === 'WIN';
+    const loss = t.result === 'LOSS';
+    return {
+      fontSize: '8px',
+      fontWeight: 700,
+      letterSpacing: '0.4px',
+      padding: '1px 5px',
+      borderRadius: '4px',
+      flexShrink: 0,
+      background: win ? 'rgba(52, 211, 153, 0.14)' : loss ? 'rgba(248, 113, 113, 0.14)' : 'rgba(127, 127, 140, 0.14)',
+      color: win ? 'var(--accent-success)' : loss ? 'var(--accent-danger)' : 'var(--text-tertiary)'
+    };
+  };
+
   return (
     <div style={{ ...card, gridColumn: '1 / -1' }}>
-      <div style={titleStyle}>Daily P&amp;L · last 30 days</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '5px' }}>
-        {cells.map((c, i) => (
-          <span
-            key={i}
-            title={`${c.date}: ${c.has ? fmtMoney(c.pnl) : 'no trades'}`}
-            style={{ aspectRatio: '1', borderRadius: '4px', background: cellColor(c) }}
-          />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+        <span style={titleStyle}>Trade calendar</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <button style={navBtn} onClick={() => setOffset(offset - 1)} aria-label="Previous month">‹</button>
+          <span style={{ color: 'var(--text-primary)', fontSize: '13px', fontWeight: 600, minWidth: '110px', textAlign: 'center' }}>{monthLabel}</span>
+          <button style={navBtn} onClick={() => setOffset(offset + 1)} aria-label="Next month">›</button>
+          {offset !== 0 && (
+            <button style={{ ...navBtn, color: 'var(--accent-primary)', borderColor: 'var(--accent-primary)' }} onClick={() => setOffset(0)}>Today</button>
+          )}
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', marginBottom: '4px' }}>
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
+          <span key={d} style={{ color: 'var(--text-tertiary)', fontSize: '10px', fontWeight: 600, textAlign: 'right', padding: '0 4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{d}</span>
         ))}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px' }}>
+        {cells.map((d, i) => {
+          if (d === null) {
+            return <div key={i} style={{ minHeight: '84px', borderRadius: '8px', background: 'transparent' }} />;
+          }
+          const dayKey = keyOf(d);
+          const dayTrades = byDate[dayKey] || [];
+          const decided = dayTrades.filter((t) => ['WIN', 'LOSS'].includes(t.result));
+          const net = decided.reduce((s, t) => s + pnlOf(t), 0);
+          const isToday = dayKey === todayKey;
+          const bg = decided.length === 0
+            ? 'var(--bg-elevated)'
+            : net >= 0 ? 'rgba(52, 211, 153, 0.07)' : 'rgba(248, 113, 113, 0.07)';
+          const shown = dayTrades.slice(0, 2);
+          return (
+            <div
+              key={i}
+              title={decided.length ? `${dayKey}: ${fmtMoney(net)}` : dayKey}
+              style={{
+                minHeight: '84px',
+                borderRadius: '8px',
+                background: bg,
+                border: `1px solid ${isToday ? 'var(--accent-primary)' : 'var(--border-color)'}`,
+                padding: '5px 6px',
+                overflow: 'hidden'
+              }}
+            >
+              <div style={{ textAlign: 'right', fontSize: '10px', fontWeight: 600, color: isToday ? 'var(--accent-primary)' : 'var(--text-tertiary)' }}>{d}</div>
+              {shown.map((t, j) => {
+                const pnl = pnlOf(t);
+                const isDecided = ['WIN', 'LOSS'].includes(t.result);
+                return (
+                  <div key={j} style={{ marginTop: '3px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ ...mono, fontSize: '10px', fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {t.symbol || t.pair || '—'}
+                      </span>
+                      <span style={resultTag(t)}>{t.result === 'PENDING' ? 'OPEN' : t.result}</span>
+                    </div>
+                    {isDecided && (
+                      <div style={{ ...mono, fontSize: '9px', fontWeight: 600, color: pnl >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
+                        {fmtMoney(pnl)}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {dayTrades.length > 2 && (
+                <div style={{ fontSize: '9px', color: 'var(--text-muted)', marginTop: '2px' }}>+{dayTrades.length - 2} more</div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -127,7 +232,7 @@ function WidgetBoard({ trades, showEquity = true }) {
       }}
     >
       {showEquity && <EquityCurve trades={trades} />}
-      <DailyCalendar trades={trades} />
+      <TradeCalendar trades={trades} />
       <RSpread trades={trades} />
       <Streaks trades={trades} />
     </div>

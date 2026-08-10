@@ -27,16 +27,17 @@ import Dropdown from './Dropdown';
 import { useAuth } from '../contexts/AuthContext';
 import ExportUtils from '../utils/exportUtils';
 import { supabase } from '../supabaseClient';
+import pkg from '../../package.json';
 
-// Read version from Electron's preload (which reads package.json at runtime).
-// Falls back to 'dev' in browser-only contexts (CRA npm start without Electron).
+// Read version from Electron's preload in production, or package.json directly
+// in CRA dev mode. Either way, users always see the real number.
 const getAppVersion = () => {
   try {
     if (typeof window !== 'undefined' && window.electron && typeof window.electron.getVersion === 'function') {
       return window.electron.getVersion();
     }
   } catch (_) { /* fall through */ }
-  return 'dev';
+  return pkg.version || 'dev';
 };
 
 /**
@@ -384,12 +385,12 @@ function Settings() {
               width: 'min(960px, 100%)',
               height: 'min(640px, 100%)',
               background: 'var(--surface-elevated)',
-              backdropFilter: 'blur(28px) saturate(1.5)',
-              WebkitBackdropFilter: 'blur(28px) saturate(1.5)',
+              
+              
               border: '1px solid var(--border-color)',
               borderRadius: '14px',
               overflow: 'hidden',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-sheen)',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)',
               animation: 'propelScaleIn 0.18s ease'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -1694,8 +1695,8 @@ function Settings() {
             right: 0,
             bottom: 0,
             background: 'rgba(0, 0, 0, 0.55)',
-            backdropFilter: 'blur(10px) saturate(1.2)',
-            WebkitBackdropFilter: 'blur(10px) saturate(1.2)',
+            
+            
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1706,13 +1707,13 @@ function Settings() {
           <div
             style={{
               background: 'var(--surface-elevated)',
-              backdropFilter: 'blur(24px) saturate(1.4)',
-              WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
+              
+              
               border: '1px solid var(--border-color)',
               borderRadius: '14px',
               padding: '24px',
               maxWidth: '420px',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-sheen)'
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)'
             }}
             onClick={(e) => e.stopPropagation()}
           >

@@ -73,12 +73,12 @@ function UpdateBanner() {
     minWidth: '320px',
     maxWidth: '380px',
     background: 'var(--surface-elevated)',
-    backdropFilter: 'blur(24px) saturate(1.4)',
-    WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
+    
+    
     border: '1px solid var(--border-color)',
     borderRadius: '12px',
     padding: '14px 16px',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 var(--glass-sheen)',
+    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
     color: 'var(--text-primary)',
     fontFamily: 'var(--font-family)',
     fontSize: '13px',

@@ -31,7 +31,6 @@ import './utils/localStorageAPI';
 import { activateSupabaseAPI } from './utils/supabaseAPI';
 import useFirstLoginMigration from './hooks/useFirstLoginMigration';
 import { enablePreferencesSync, hydrateFromCloud } from './utils/preferencesSync';
-import { makeSampleTrades } from './utils/sampleTrades';
 
 function App() {
   const { user, loading } = useAuth();
@@ -237,9 +236,10 @@ function AppContent() {
               console.error('Backup restore failed:', e);
             }
           }
-          if (!restored) {
-            localStorage.setItem('trading_app_trades', JSON.stringify(makeSampleTrades(10)));
-          }
+          // New users start with an empty trades list — no fake sample data.
+          // (Previously seeded 10 sample trades from makeSampleTrades(10) here;
+          // pre-cloud-sync behavior, killed 2026-08 because new signups were
+          // seeing fake trades on first launch.)
           loadData();
         }
       } catch (initErr) {
@@ -623,12 +623,12 @@ function AppContent() {
                       right: 0,
                       minWidth: '180px',
                       background: 'var(--surface-elevated)',
-                      backdropFilter: 'blur(20px) saturate(1.4)',
-                      WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+                      
+                      
                       border: '1px solid var(--border-color)',
                       borderRadius: '10px',
                       padding: '6px',
-                      boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-sheen)',
+                      boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35)',
                       zIndex: 200,
                       animation: 'fadeInDown 0.12s ease'
                     }}
@@ -689,7 +689,7 @@ function AppContent() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 transition: 'border-color 0.15s ease',
-                boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
+                boxShadow: 'none'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--surface-border)'; }}

@@ -51,89 +51,79 @@ export const ThemeProvider = ({ children }) => {
     root.setAttribute('data-theme', mode);
 
     if (mode === 'day') {
-      // Day - white base with black-glass surfaces, subtle blue gradient at top
+      // Day - v1.9 FLAT MATTE: white base, solid light-gray cards, hairline
+      // borders, real gray text hierarchy. No glass, no gradients, no grid.
       root.style.setProperty('--bg-primary', '#ffffff');
-      root.style.setProperty('--bg-secondary', 'rgba(0, 0, 0, 0.04)');
-      root.style.setProperty('--bg-tertiary', 'rgba(0, 0, 0, 0.08)');
-      root.style.setProperty('--bg-elevated', 'rgba(0, 0, 0, 0.06)');
-      root.style.setProperty('--text-primary', '#000000');
-      root.style.setProperty('--text-secondary', '#000000');
-      root.style.setProperty('--text-tertiary', '#000000');
-      root.style.setProperty('--text-muted', '#000000');
-      root.style.setProperty('--border-color', 'rgba(0, 0, 0, 0.12)');
-      root.style.setProperty('--border-secondary', 'rgba(0, 0, 0, 0.22)');
-      root.style.setProperty('--border-dark', 'rgba(0, 0, 0, 0.3)');
+      root.style.setProperty('--bg-secondary', '#fafafa');
+      root.style.setProperty('--bg-tertiary', '#f0f0f2');
+      root.style.setProperty('--bg-elevated', '#f5f5f7');
+      root.style.setProperty('--text-primary', '#0e0e10');
+      root.style.setProperty('--text-secondary', '#5f646c');
+      root.style.setProperty('--text-tertiary', '#878d95');
+      root.style.setProperty('--text-muted', '#a6abb2');
+      root.style.setProperty('--border-color', 'rgba(0, 0, 0, 0.08)');
+      root.style.setProperty('--border-secondary', 'rgba(0, 0, 0, 0.15)');
+      root.style.setProperty('--border-dark', 'rgba(0, 0, 0, 0.06)');
       root.style.setProperty('--accent-primary', '#3b66f5');
       root.style.setProperty('--accent-hover', '#2f54d4');
-      root.style.setProperty('--accent-glow', 'rgba(59, 102, 245, 0.28)');
-      root.style.setProperty('--accent-secondary', 'rgba(0, 0, 0, 0.06)');
+      root.style.setProperty('--accent-glow', 'rgba(59, 102, 245, 0.2)');
+      root.style.setProperty('--accent-secondary', '#f0f0f2');
       root.style.setProperty('--accent-blue', '#2563eb');
       root.style.setProperty('--accent-success', '#0c8f5f');
       root.style.setProperty('--accent-warning', '#d97706');
       root.style.setProperty('--accent-danger', '#e11d48');
-      // Bumped surface-card opacity from 0.04 → 0.07 so tiles occlude the grid
-      // pattern beneath. At 0.04 grid lines (0.072 black) were more opaque than
-      // the card and bled through card text — friend feedback.
-      root.style.setProperty('--surface-card', 'rgba(0, 0, 0, 0.07)');
-      root.style.setProperty('--surface-card-2', 'rgba(0, 0, 0, 0.12)');
-      root.style.setProperty('--surface-border', 'rgba(0, 0, 0, 0.14)');
-      root.style.setProperty('--glow-1', 'rgba(59, 102, 245, 0)');
-      root.style.setProperty('--glow-2', 'rgba(96, 165, 250, 0)');
+      root.style.setProperty('--surface-card', '#f7f7f8');
+      root.style.setProperty('--surface-card-2', '#ededf0');
+      root.style.setProperty('--surface-border', 'rgba(0, 0, 0, 0.08)');
+      root.style.setProperty('--glow-1', 'transparent');
+      root.style.setProperty('--glow-2', 'transparent');
       root.style.setProperty('--on-accent', '#ffffff');
-      root.style.setProperty('--radius-card', '20px');
+      root.style.setProperty('--radius-card', '12px');
       root.style.setProperty('--card-shadow', 'none');
-      root.style.setProperty('--glass-sheen', 'rgba(0, 0, 0, 0.06)');
-      // Barely-there tint at the top, gone by 30%. Mirrors dark mode's proportions
-      // instead of the beach-towel pastel gradient it used to be.
-      root.style.setProperty('--app-bg', 'linear-gradient(180deg, #f0f3fb 0%, #f8fafd 18%, #ffffff 38%)');
-      // Grid dimmed from 0.072 → 0.028: still visible as texture, no longer
-      // fights card text where cards are semi-translucent.
-      root.style.setProperty('--grid-color', 'rgba(0, 0, 0, 0.028)');
+      root.style.setProperty('--glass-sheen', 'transparent');
+      root.style.setProperty('--app-bg', '#ffffff');
+      root.style.setProperty('--grid-color', 'transparent');
       root.style.setProperty('--surface-elevated', '#ffffff');
-      root.style.setProperty('--surface-elevated-2', '#f4f6fb');
+      root.style.setProperty('--surface-elevated-2', '#f4f4f6');
       root.style.setProperty('--aurora-op', '0');
-      root.style.setProperty('--chart-op', '0.5');
+      root.style.setProperty('--chart-op', '0');
     } else {
-      // Night - pure black with light gridlines, subtle blue gradient at top
+      // Night - v1.9 FLAT MATTE: pure black canvas, solid near-black cards,
+      // hairline borders, white→gray text tiers. No glass, no gradients, no grid.
       root.style.setProperty('--bg-primary', '#000000');
-      root.style.setProperty('--bg-secondary', 'rgba(255, 255, 255, 0.05)');
-      root.style.setProperty('--bg-tertiary', 'rgba(255, 255, 255, 0.12)');
-      root.style.setProperty('--bg-elevated', 'rgba(255, 255, 255, 0.10)');
-      root.style.setProperty('--text-primary', '#ffffff');
-      root.style.setProperty('--text-secondary', '#ffffff');
-      root.style.setProperty('--text-tertiary', '#ffffff');
-      root.style.setProperty('--text-muted', '#ffffff');
-      root.style.setProperty('--border-color', 'rgba(255, 255, 255, 0.14)');
-      root.style.setProperty('--border-secondary', 'rgba(255, 255, 255, 0.24)');
-      root.style.setProperty('--border-dark', 'rgba(255, 255, 255, 0.1)');
+      root.style.setProperty('--bg-secondary', '#0c0c0e');
+      root.style.setProperty('--bg-tertiary', '#16161a');
+      root.style.setProperty('--bg-elevated', '#121216');
+      root.style.setProperty('--text-primary', '#f7f8f8');
+      root.style.setProperty('--text-secondary', '#9a9fa8');
+      root.style.setProperty('--text-tertiary', '#6f7480');
+      root.style.setProperty('--text-muted', '#565b66');
+      root.style.setProperty('--border-color', 'rgba(255, 255, 255, 0.08)');
+      root.style.setProperty('--border-secondary', 'rgba(255, 255, 255, 0.15)');
+      root.style.setProperty('--border-dark', 'rgba(255, 255, 255, 0.06)');
       root.style.setProperty('--accent-primary', '#6088fb');
-      root.style.setProperty('--accent-hover', '#3b66f5');
-      root.style.setProperty('--accent-glow', 'rgba(96, 136, 251, 0.45)');
-      root.style.setProperty('--accent-secondary', 'rgba(255, 255, 255, 0.1)');
+      root.style.setProperty('--accent-hover', '#7b9cfc');
+      root.style.setProperty('--accent-glow', 'rgba(96, 136, 251, 0.3)');
+      root.style.setProperty('--accent-secondary', '#16161a');
       root.style.setProperty('--accent-blue', '#60a5fa');
-      root.style.setProperty('--accent-success', '#6ee7b7');
-      root.style.setProperty('--accent-warning', '#fcd34d');
-      root.style.setProperty('--accent-danger', '#fb7185');
-      // Bumped surface-card opacity from 0.04 → 0.07 so tiles occlude the grid
-      // pattern beneath. At 0.04 grid lines (0.072 white) were more opaque than
-      // the card and bled through card text — friend feedback.
-      root.style.setProperty('--surface-card', 'rgba(255, 255, 255, 0.07)');
-      root.style.setProperty('--surface-card-2', 'rgba(255, 255, 255, 0.12)');
-      root.style.setProperty('--surface-border', 'rgba(255, 255, 255, 0.14)');
-      root.style.setProperty('--glow-1', 'rgba(59, 102, 245, 0)');
-      root.style.setProperty('--glow-2', 'rgba(96, 165, 250, 0)');
+      root.style.setProperty('--accent-success', '#34d399');
+      root.style.setProperty('--accent-warning', '#fbbf24');
+      root.style.setProperty('--accent-danger', '#f87171');
+      root.style.setProperty('--surface-card', '#0e0e10');
+      root.style.setProperty('--surface-card-2', '#17171a');
+      root.style.setProperty('--surface-border', 'rgba(255, 255, 255, 0.08)');
+      root.style.setProperty('--glow-1', 'transparent');
+      root.style.setProperty('--glow-2', 'transparent');
       root.style.setProperty('--on-accent', '#0b1027');
-      root.style.setProperty('--radius-card', '20px');
+      root.style.setProperty('--radius-card', '12px');
       root.style.setProperty('--card-shadow', 'none');
-      root.style.setProperty('--glass-sheen', 'rgba(255, 255, 255, 0.12)');
-      root.style.setProperty('--app-bg', 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 38%)');
-      // Grid dimmed from 0.072 → 0.028: still visible as texture, no longer
-      // fights card text where cards are semi-translucent.
-      root.style.setProperty('--grid-color', 'rgba(255, 255, 255, 0.028)');
-      root.style.setProperty('--surface-elevated', 'rgba(255, 255, 255, 0.06)');
-      root.style.setProperty('--surface-elevated-2', 'rgba(255, 255, 255, 0.12)');
+      root.style.setProperty('--glass-sheen', 'transparent');
+      root.style.setProperty('--app-bg', '#000000');
+      root.style.setProperty('--grid-color', 'transparent');
+      root.style.setProperty('--surface-elevated', '#121216');
+      root.style.setProperty('--surface-elevated-2', '#1c1c21');
       root.style.setProperty('--aurora-op', '0');
-      root.style.setProperty('--chart-op', '0.55');
+      root.style.setProperty('--chart-op', '0');
     }
 
     const fontMap = {

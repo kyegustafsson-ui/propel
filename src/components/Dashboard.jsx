@@ -9,6 +9,12 @@ import WidgetBoard from './WidgetBoard';
 function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }) {
   const [selectedTrade, setSelectedTrade] = useState(null);
   const [dashTab, setDashTab] = useState('overview');
+  // v1.9: trades tab view mode — 'list' (table) or 'gallery' (screenshot cards)
+  const [tradeView, setTradeView] = useState(() => localStorage.getItem('tradeView') || 'list');
+  const switchTradeView = (v) => {
+    setTradeView(v);
+    localStorage.setItem('tradeView', v);
+  };
   const [accountDetails] = useState(() => {
     const saved = localStorage.getItem('accountDetails');
     return saved ? JSON.parse(saved) : {};
@@ -233,7 +239,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Account Type
           </div>
@@ -251,7 +257,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Account Size
           </div>
@@ -269,7 +275,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)',
+          
           borderLeft: metrics.profitLoss >= 0 ? '4px solid var(--accent-success)' : '4px solid var(--accent-danger)'
         }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
@@ -289,7 +295,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)',
+          
           borderLeft: parseFloat(metrics.drawdownPercent) > 50 ? '4px solid var(--accent-danger)' : '4px solid var(--accent-warning)'
         }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
@@ -312,7 +318,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Win Rate
           </div>
@@ -334,7 +340,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
@@ -450,8 +456,87 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
 
       {dashTab === 'trades' && (
       <div className="card">
-        <div className="card-title">Your Trades ({recentTrades.length})</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+          <div className="card-title" style={{ margin: 0 }}>Your Trades ({recentTrades.length})</div>
+          <div style={{ display: 'flex', gap: '2px', background: 'var(--bg-elevated)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '2px' }}>
+            {[['list', 'List'], ['gallery', 'Gallery']].map(([v, label]) => (
+              <button
+                key={v}
+                onClick={() => switchTradeView(v)}
+                style={{
+                  background: tradeView === v ? 'var(--bg-tertiary)' : 'transparent',
+                  color: tradeView === v ? 'var(--text-primary)' : 'var(--text-tertiary)',
+                  border: 'none',
+                  borderRadius: '6px',
+                  padding: '4px 12px',
+                  fontSize: '12px',
+                  fontWeight: 600
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
         {recentTrades.length > 0 ? (
+          tradeView === 'gallery' ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '14px' }}>
+            {recentTrades.map((trade) => {
+              const img = trade.imageUrl || trade.imagePreview;
+              return (
+                <div
+                  key={trade.id}
+                  onClick={() => setSelectedTrade(trade)}
+                  style={{
+                    background: 'var(--surface-card-2)',
+                    border: '1px solid var(--surface-border)',
+                    borderRadius: 'var(--radius-card)',
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.15s ease'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--border-secondary)'}
+                  onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--surface-border)'}
+                >
+                  {img ? (
+                    <img
+                      src={img}
+                      alt="Trade chart"
+                      style={{ width: '100%', height: '124px', objectFit: 'cover', display: 'block', background: 'var(--bg-primary)', borderBottom: '1px solid var(--border-color)' }}
+                    />
+                  ) : (
+                    <div style={{ width: '100%', height: '124px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-elevated)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)', fontSize: '11px' }}>
+                      <Icon as={ChartBar} size={22} />
+                    </div>
+                  )}
+                  <div style={{ padding: '10px 12px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {trade.symbol || trade.pair || trade.direction}
+                      </span>
+                      <span className={`badge badge-${trade.result === 'WIN' ? 'win' : trade.result === 'LOSS' ? 'loss' : 'pending'}`}>
+                        {trade.result}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '3px' }}>
+                      {trade.date}{trade.grade ? ` · Grade ${trade.grade}` : ''}
+                    </div>
+                    {trade.patterns && trade.patterns.length > 0 && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '7px' }}>
+                        {trade.patterns.slice(0, 3).map((p) => (
+                          <span key={p} style={{ fontSize: '9px', fontWeight: 600, padding: '2px 6px', borderRadius: '4px', background: 'rgba(96, 136, 251, 0.12)', color: 'var(--accent-primary)' }}>{p}</span>
+                        ))}
+                        {trade.patterns.length > 3 && (
+                          <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>+{trade.patterns.length - 3}</span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          ) : (
           <div style={{ overflowX: 'auto' }}>
             <table className="table" style={{ fontSize: '12px' }}>
               <thead>
@@ -530,6 +615,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
               </tbody>
             </table>
           </div>
+          )
         ) : (
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>No trades logged yet.</p>
         )}
@@ -732,8 +818,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
             right: 0,
             bottom: 0,
             background: 'rgba(0, 0, 0, 0.55)',
-            backdropFilter: 'blur(10px) saturate(1.2)',
-            WebkitBackdropFilter: 'blur(10px) saturate(1.2)',
+            
+            
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -744,8 +830,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
           <div
             style={{
               background: 'var(--surface-elevated)',
-              backdropFilter: 'blur(24px) saturate(1.4)',
-              WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
+              
+              
               border: '1px solid var(--border-color)',
               borderRadius: '14px',
               padding: '28px',
@@ -753,7 +839,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, missedTrades = [] }
               width: '90%',
               maxHeight: '90vh',
               overflow: 'auto',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-sheen)'
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)'
             }}
             onClick={(e) => e.stopPropagation()}
           >

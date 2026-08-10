@@ -172,7 +172,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Largest Single Day
           </div>
@@ -190,7 +190,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)',
+          
           borderLeft: parseFloat(consistency.totalProfit) >= 0 ? '4px solid var(--accent-success)' : '4px solid var(--accent-danger)'
         }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
@@ -210,7 +210,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)', backdropFilter: 'blur(5px) saturate(1.35)', WebkitBackdropFilter: 'blur(5px) saturate(1.35)',
+          
           borderLeft: consistency.onTarget ? '4px solid var(--accent-success)' : '4px solid var(--accent-warning)'
         }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
@@ -230,7 +230,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
             Consistency Rule
           </div>
@@ -250,7 +250,7 @@ function Consistency({ trades }) {
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
           padding: '20px',
-          boxShadow: 'var(--card-shadow), inset 0 1px 0 var(--glass-sheen)'        }}>
+                 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
               Largest Day vs Rule Limit

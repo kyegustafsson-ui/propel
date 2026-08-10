@@ -3,7 +3,7 @@
  * No dependencies, no network. Everything derives from the trade list.
  */
 
-function pnlOf(t) {
+export function pnlOf(t) {
   const risk = parseFloat(t.riskAmount || 0);
   const rr = parseFloat(t.riskReward || 1);
   if (t.result === 'WIN') return risk * rr;

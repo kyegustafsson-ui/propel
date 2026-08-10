@@ -122,7 +122,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
+              boxShadow: 'none'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 Win Rate Progression
@@ -223,7 +223,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
+              boxShadow: 'none'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 P&L Equity Curve
@@ -318,7 +318,7 @@ function VisualData({ trades, stats }) {
               border: '1px solid var(--border-color)',
               borderRadius: '8px',
               padding: '20px 20px 40px 20px',
-              boxShadow: 'inset 0 1px 0 var(--glass-sheen)'
+              boxShadow: 'none'
             }}>
               <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
                 Confluence Win Rate Ranking

@@ -18,8 +18,8 @@ function ErrorModal({ isOpen, title, message, error, onClose, onRetry, retryLabe
         right: 0,
         bottom: 0,
         background: 'rgba(0, 0, 0, 0.55)',
-        backdropFilter: 'blur(10px) saturate(1.2)',
-        WebkitBackdropFilter: 'blur(10px) saturate(1.2)',
+        
+        
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -30,14 +30,14 @@ function ErrorModal({ isOpen, title, message, error, onClose, onRetry, retryLabe
       <div
         style={{
           background: 'var(--surface-elevated)',
-          backdropFilter: 'blur(24px) saturate(1.4)',
-          WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
+          
+          
           border: '1px solid var(--border-color)',
           borderRadius: '14px',
           padding: '24px',
           maxWidth: '500px',
           width: '90%',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-sheen)'
+          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)'
         }}
         onClick={(e) => e.stopPropagation()}
       >

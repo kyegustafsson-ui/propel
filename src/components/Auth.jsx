@@ -87,8 +87,8 @@ function Auth() {
     maxWidth: '400px',
     padding: '32px',
     background: 'rgba(255, 255, 255, 0.06)',
-    backdropFilter: 'blur(20px) saturate(1.3)',
-    WebkitBackdropFilter: 'blur(20px) saturate(1.3)',
+    
+    
     border: '1px solid rgba(255, 255, 255, 0.14)',
     borderRadius: '14px',
     boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12)'

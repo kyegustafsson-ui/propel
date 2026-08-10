@@ -101,12 +101,12 @@ function Dropdown({
       : `${menuRect.left}px`,
     minWidth: `${menuRect.width}px`,
     background: 'var(--surface-elevated)',
-    backdropFilter: 'blur(20px) saturate(1.4)',
-    WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+    
+    
     border: '1px solid var(--border-color)',
     borderRadius: '10px',
     padding: '6px',
-    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-sheen)',
+    boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35)',
     zIndex: 99999,
     animation: 'propelDropdownIn 0.12s ease',
     maxHeight: '320px',

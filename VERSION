@@ -1,3 +1,15 @@
+v1.9.0 (branch: redesign-flat — not yet merged)
+Built: August 10, 2026
+
+Major Updates (v1.9.0):
+- FLAT MATTE REDESIGN: liquid-glass look removed app-wide — no backdrop blur, glass sheen, aurora glow, grid texture, or gradient washes
+- SOLID SURFACES: near-black cards (#0e0e10) on pure black; solid light-gray cards on white in day mode; hairline borders; radius 20px → 12px
+- TEXT HIERARCHY: secondary/tertiary/muted text now real gray tiers (was all pure white/black)
+- ACCENT DISCIPLINE: stat numbers white, blue reserved for interactive elements; ghost sidebar nav (no fills/borders, subtle active state)
+- MOTION: hover lift animations removed for a calmer feel
+- TRADE CALENDAR: Daily P&L heatmap rebuilt as full month calendar — weekday grid, month navigation, per-day symbol + WIN/LOSS tag + P&L
+- GALLERY VIEW: trades tab List/Gallery toggle — screenshot thumbnail cards with result badge and pattern tags (persisted preference)
+
 v1.7.0
 Released: June 19, 2026
 
