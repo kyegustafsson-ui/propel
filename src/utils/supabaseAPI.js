@@ -22,6 +22,7 @@ const TRADE_TO_CAMEL = {
   take_profit: 'takeProfit',
   risk_amount: 'riskAmount',
   risk_type: 'riskType',
+  risk_reward: 'riskReward',
   image_url: 'imageUrl',
   client_id: 'clientId',
   created_at: 'createdAt',
@@ -59,7 +60,7 @@ const toSnakeTrade = (trade) => {
  * ... column"). Rather than hard-failing the save, strip the new columns and
  * retry once — the trade still saves, just without the new fields.
  */
-const NEW_COLUMNS = ['symbol', 'risk_reward'];
+const NEW_COLUMNS = ['symbol', 'risk_reward', 'riskReward'];
 const isMissingColumnError = (error) =>
   /column/i.test(error?.message || '') && NEW_COLUMNS.some((c) => (error?.message || '').includes(c));
 const stripNewColumns = (row) => {
