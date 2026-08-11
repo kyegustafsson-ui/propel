@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
-import { Target, CheckCircle, Warning, TrendUp, List, Calendar, ChartBar, CurrencyDollar } from 'phosphor-react';
+import { Target, CheckCircle, Warning, TrendUp, List, Calendar, ChartBar } from 'phosphor-react';
 import WeeklyGoals from './WeeklyGoals';
 import { localDateKey } from '../utils/dashboardMetrics';
 
@@ -29,7 +29,6 @@ function GoalTracker({ trades, stats }) {
   const progressPercent = (goals.winsAchieved / goals.winsNeeded) * 100;
   const drawdownPercent = (goals.drawdownUsed / goals.maxDrawdown) * 100;
   const daysRemaining = goals.winsNeeded - goals.winsAchieved;
-  const accountCurrentEstimate = goals.accountStart + (goals.winsAchieved * 1000) - goals.drawdownUsed;
 
   const todayTrades = trades.filter(t => t.date === localDateKey());
   const todayWins = todayTrades.filter(t => t.result === 'WIN').length;
@@ -176,56 +175,6 @@ function GoalTracker({ trades, stats }) {
         >
           <Icon as={Warning} size={16} style={{ marginRight: '6px', flexShrink: 0 }} /> <strong>Warning:</strong> You have {((goals.maxDrawdown - goals.drawdownUsed) / goals.maxDrawdown * 100).toFixed(0)}% buffer remaining.
           Focus on clean setups only.
-        </div>
-      </div>
-
-      {/* Account Balance Projection */}
-      <div className="card">
-        <div className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon as={CurrencyDollar} size={18} /> Account Balance Projection
-        </div>
-
-        <div className="grid">
-          <div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>STARTING BALANCE</div>
-            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--text-primary)' }}>
-              ${goals.accountStart.toLocaleString()}
-            </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>CURRENT (EST)</div>
-            <div
-              style={{
-                fontSize: '24px',
-                fontWeight: '500',
-                color: accountCurrentEstimate >= goals.accountStart ? 'var(--accent-success)' : 'var(--accent-danger)'
-              }}
-            >
-              ${accountCurrentEstimate.toLocaleString()}
-            </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TARGET</div>
-            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--accent-warning)' }}>
-              ${goals.accountTarget.toLocaleString()}
-            </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TO PAYOUT</div>
-            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--text-primary)' }}>
-              ${(goals.accountTarget - accountCurrentEstimate).toLocaleString()}
-            </div>
-          </div>
-        </div>
-
-        <div style={{ marginTop: '20px', padding: '12px', background: 'var(--surface-card-2)', border: '1px solid var(--surface-border)', borderRadius: '6px' }}>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>CALCULATION</div>
-          <ul style={{ fontSize: '12px', color: 'var(--text-primary)', lineHeight: '1.8' }}>
-            <li>✓ Starting: ${goals.accountStart.toLocaleString()}</li>
-            <li>✓ Wins gained: {goals.winsAchieved} × $1,000 = ${(goals.winsAchieved * 1000).toLocaleString()}</li>
-            <li>- Drawdown used: ${goals.drawdownUsed.toLocaleString()}</li>
-            <li>= <strong>Estimated current: ${accountCurrentEstimate.toLocaleString()}</strong></li>
-          </ul>
         </div>
       </div>
 
