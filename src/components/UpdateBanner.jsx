@@ -104,7 +104,7 @@ function UpdateBanner() {
         <div style={{ flex: 1, minWidth: 0 }}>
           {state.phase === 'downloading' && (
             <>
-              <div style={{ fontWeight: 600, marginBottom: '4px' }}>
+              <div style={{ fontWeight: 500, marginBottom: '4px' }}>
                 Downloading update{state.version ? ` v${state.version}` : ''}…
               </div>
               <div style={{ height: '4px', background: 'var(--bg-tertiary)', borderRadius: '2px', overflow: 'hidden' }}>
@@ -123,7 +123,7 @@ function UpdateBanner() {
 
           {state.phase === 'ready' && (
             <>
-              <div style={{ fontWeight: 600, marginBottom: '4px' }}>
+              <div style={{ fontWeight: 500, marginBottom: '4px' }}>
                 Update ready{state.version ? ` (v${state.version})` : ''}
               </div>
               <div style={{ color: 'var(--text-secondary)', marginBottom: '10px' }}>
@@ -139,7 +139,7 @@ function UpdateBanner() {
                   borderRadius: '6px',
                   cursor: 'pointer',
                   fontSize: '12px',
-                  fontWeight: 600,
+                  fontWeight: 500,
                   fontFamily: 'inherit'
                 }}
               >
@@ -150,7 +150,7 @@ function UpdateBanner() {
 
           {state.phase === 'error' && (
             <>
-              <div style={{ fontWeight: 600, marginBottom: '4px' }}>Update failed</div>
+              <div style={{ fontWeight: 500, marginBottom: '4px' }}>Update failed</div>
               <div style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>
                 {state.error || 'Could not check for updates. Will retry later.'}
               </div>

@@ -96,7 +96,7 @@ function Auth() {
   const labelStyle = {
     display: 'block',
     fontSize: '12px',
-    fontWeight: '600',
+    fontWeight: '500',
     textTransform: 'uppercase',
     letterSpacing: '0.5px',
     marginBottom: '6px',
@@ -118,7 +118,7 @@ function Auth() {
     width: '100%',
     padding: '12px 16px',
     fontSize: '14px',
-    fontWeight: '600',
+    fontWeight: '500',
     fontFamily: 'inherit',
     background: '#6088fb',
     color: '#ffffff',
@@ -141,7 +141,7 @@ function Auth() {
 
   const propellerLogo = (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '28px' }}>
-      <h1 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '38px', fontWeight: '700', margin: 0, letterSpacing: '-1.5px', lineHeight: 1 }}>
+      <h1 style={{ fontFamily: "'Inter', system-ui, sans-serif", fontSize: '38px', fontWeight: '500', margin: 0, letterSpacing: '-1.5px', lineHeight: 1 }}>
         <span style={{ color: '#6088fb' }}>prop</span>el<span style={{ color: '#6088fb' }}>.</span>
       </h1>
     </div>
@@ -180,7 +180,7 @@ function Auth() {
 
         {view === VIEW.LOGIN && (
           <form onSubmit={handleLogin}>
-            <h2 style={{ fontSize: '18px', fontWeight: '600', margin: '0 0 20px 0', textAlign: 'center' }}>Sign in to your account</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: '500', margin: '0 0 20px 0', textAlign: 'center' }}>Sign in to your account</h2>
             {messageBanner}
             <label style={labelStyle}>Email</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} autoComplete="email" required />
@@ -196,7 +196,7 @@ function Auth() {
 
         {view === VIEW.SIGNUP && (
           <form onSubmit={handleSignup}>
-            <h2 style={{ fontSize: '18px', fontWeight: '600', margin: '0 0 20px 0', textAlign: 'center' }}>Create your account</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: '500', margin: '0 0 20px 0', textAlign: 'center' }}>Create your account</h2>
             {messageBanner}
             <label style={labelStyle}>Email</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} autoComplete="email" required />
@@ -213,7 +213,7 @@ function Auth() {
 
         {view === VIEW.RESET && (
           <form onSubmit={handleReset}>
-            <h2 style={{ fontSize: '18px', fontWeight: '600', margin: '0 0 8px 0', textAlign: 'center' }}>Reset your password</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: '500', margin: '0 0 8px 0', textAlign: 'center' }}>Reset your password</h2>
             <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.68)', textAlign: 'center', margin: '0 0 20px 0' }}>
               We'll email you a link to set a new password.
             </p>
@@ -229,7 +229,7 @@ function Auth() {
 
         {view === VIEW.CHECK_EMAIL && (
           <div style={{ textAlign: 'center' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: '600', margin: '0 0 12px 0' }}>Check your inbox</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: '500', margin: '0 0 12px 0' }}>Check your inbox</h2>
             <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.68)', lineHeight: 1.5, margin: '0 0 20px 0' }}>
               We sent a confirmation link to <strong style={{ color: '#ffffff' }}>{email}</strong>. Click it to activate your account, then come back here to sign in.
             </p>

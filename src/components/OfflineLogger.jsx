@@ -40,7 +40,7 @@ function OfflineLogger({ status, onRetry }) {
 
       <h2 style={{
         fontSize: '22px',
-        fontWeight: 700,
+        fontWeight: 500,
         color: 'var(--text-primary)',
         marginBottom: '10px',
         fontFamily: "'Inter', system-ui, sans-serif",
@@ -73,7 +73,7 @@ function OfflineLogger({ status, onRetry }) {
           border: 'none',
           borderRadius: '8px',
           fontSize: '13px',
-          fontWeight: 600,
+          fontWeight: 500,
           fontFamily: 'inherit',
           cursor: isReconnecting ? 'wait' : 'pointer',
           opacity: isReconnecting ? 0.7 : 1,

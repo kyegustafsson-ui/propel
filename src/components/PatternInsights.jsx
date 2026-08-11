@@ -186,14 +186,14 @@ function PatternInsights({ trades }) {
                             color: 'white',
                             borderRadius: '4px',
                             fontSize: '11px',
-                            fontWeight: '600'
+                            fontWeight: '500'
                           }}
                         >
                           {analysis.status}
                         </span>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '16px', fontWeight: '700', color: statusColor, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
+                        <div style={{ fontSize: '16px', fontWeight: '500', color: statusColor, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
                           <Icon as={decayNum > 0 ? TrendDown : TrendUp} size={18} /> {decayNum > 0 ? '-' : '+'}{Math.abs(decayNum)}%
                         </div>
                         <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>decay</div>
@@ -203,15 +203,15 @@ function PatternInsights({ trades }) {
                     {/* Performance Comparison */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '14px', paddingBottom: '14px', borderBottom: '1px solid var(--border-color)' }}>
                       <div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '600' }}>RECENT</div>
-                        <div style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '500' }}>RECENT</div>
+                        <div style={{ fontSize: '18px', fontWeight: '500', color: 'var(--text-primary)' }}>
                           {analysis.recentRate}%
                         </div>
                         <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>{analysis.recentSample} trades</div>
                       </div>
                       <div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '600' }}>OLDER</div>
-                        <div style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '500' }}>OLDER</div>
+                        <div style={{ fontSize: '18px', fontWeight: '500', color: 'var(--text-primary)' }}>
                           {analysis.olderRate}%
                         </div>
                         <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>{analysis.olderSample} trades</div>
@@ -311,7 +311,7 @@ function PatternInsights({ trades }) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--accent-primary)', minWidth: '25px' }}>
+                    <div style={{ fontSize: '16px', fontWeight: '500', color: 'var(--accent-primary)', minWidth: '25px' }}>
                       #{idx + 1}
                     </div>
                     <div>
@@ -322,7 +322,7 @@ function PatternInsights({ trades }) {
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '18px', fontWeight: '700', color: pattern.winRate > 50 ? 'var(--accent-success)' : pattern.winRate > 40 ? '#ff9800' : 'var(--accent-danger)' }}>
+                    <div style={{ fontSize: '18px', fontWeight: '500', color: pattern.winRate > 50 ? 'var(--accent-success)' : pattern.winRate > 40 ? '#ff9800' : 'var(--accent-danger)' }}>
                       {pattern.winRate}%
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
@@ -415,7 +415,7 @@ function PatternInsights({ trades }) {
                       </>
                     )}
                   </div>
-                  <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--text-primary)', marginBottom: '4px' }}>
                     {stats.winRate}%
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>

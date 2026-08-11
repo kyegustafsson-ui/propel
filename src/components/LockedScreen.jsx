@@ -49,7 +49,7 @@ function LockedScreen({ reason }) {
           ⚠
         </div>
 
-        <h1 style={{ fontSize: '22px', fontWeight: 700, margin: '0 0 8px 0', letterSpacing: '-0.5px' }}>
+        <h1 style={{ fontSize: '22px', fontWeight: 500, margin: '0 0 8px 0', letterSpacing: '-0.5px' }}>
           Account locked
         </h1>
         <p style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.68)', margin: '0 0 18px 0', lineHeight: 1.5 }}>
@@ -68,7 +68,7 @@ function LockedScreen({ reason }) {
             lineHeight: 1.5,
             textAlign: 'left'
           }}>
-            <div style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.5)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 600, marginBottom: '6px' }}>
+            <div style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.5)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 500, marginBottom: '6px' }}>
               Reason
             </div>
             {reason}
@@ -90,7 +90,7 @@ function LockedScreen({ reason }) {
             border: '1px solid rgba(255, 255, 255, 0.2)',
             borderRadius: '8px',
             fontSize: '13px',
-            fontWeight: 600,
+            fontWeight: 500,
             fontFamily: 'inherit',
             cursor: 'pointer',
             transition: 'all 0.15s ease'

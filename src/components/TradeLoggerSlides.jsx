@@ -179,6 +179,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
     // Reset
     setFormData({
       date: localDateKey(),
+      symbol: '',
       patterns: [],
       direction: 'Long',
       entryPrice: '',
@@ -323,7 +324,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
 
           {/* Risk Amount Section */}
           <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600' }}>Position Size & Risk</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500' }}>Position Size & Risk</div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
               <div className="form-group" style={{ margin: 0 }}>
@@ -386,8 +387,8 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
           </div>
           {formData.entryPrice && formData.stopLoss && formData.takeProfit && (
             <div style={{ background: 'var(--bg-tertiary)', border: '2px solid var(--accent-success)', borderRadius: '8px', padding: '16px', marginTop: '16px' }}>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '600' }}>Risk/Reward Ratio</div>
-              <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--accent-success)' }}>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '500' }}>Risk/Reward Ratio</div>
+              <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--accent-success)' }}>
                 {(() => {
                   const rr = (Math.abs(parseFloat(formData.takeProfit) - parseFloat(formData.entryPrice)) / Math.abs(parseFloat(formData.entryPrice) - parseFloat(formData.stopLoss))).toFixed(2);
                   return `1:${rr}`;
@@ -466,7 +467,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
             onChange={handleImageUpload}
             style={{ display: 'none' }}
           />
-          <label htmlFor="trade-image-input" style={{ cursor: 'pointer', color: 'var(--accent-primary)', fontSize: '13px', fontWeight: 600 }}>
+          <label htmlFor="trade-image-input" style={{ cursor: 'pointer', color: 'var(--accent-primary)', fontSize: '13px', fontWeight: 500 }}>
             Click to choose a file
           </label>
           <div style={{ color: 'var(--text-secondary)', fontSize: '12px', marginTop: '6px' }}>
@@ -497,7 +498,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
               border: 'none',
               borderRadius: '6px',
               cursor: 'pointer',
-              fontWeight: '600',
+              fontWeight: '500',
               fontSize: '12px'
             }}
           >
@@ -564,7 +565,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
             padding: '8px 14px',
             borderRadius: '20px',
             fontSize: '12px',
-            fontWeight: '600',
+            fontWeight: '500',
             fontFamily: 'inherit',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
@@ -622,12 +623,12 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
             <div style={{ display: 'grid', gap: '16px' }}>
               {/* Confidence */}
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                   Pattern Confidence
                 </div>
                 <div style={{
                   fontSize: '20px',
-                  fontWeight: '700',
+                  fontWeight: '500',
                   color: aiAnalysis.insights.patternConfidence >= 70 ? 'var(--accent-success)' : aiAnalysis.insights.patternConfidence >= 50 ? 'var(--accent-warning)' : 'var(--accent-danger)',
                   marginBottom: '4px'
                 }}>
@@ -637,7 +638,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
 
               {/* Edge Assessment */}
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                   Edge Assessment
                 </div>
                 <div style={{
@@ -647,7 +648,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
                   color: aiAnalysis.insights.edgeAssessment === 'HIGH' ? 'var(--accent-success)' : aiAnalysis.insights.edgeAssessment === 'MEDIUM' ? 'var(--accent-warning)' : 'var(--accent-danger)',
                   borderRadius: '4px',
                   fontSize: '12px',
-                  fontWeight: '600'
+                  fontWeight: '500'
                 }}>
                   {aiAnalysis.insights.edgeAssessment}
                 </div>
@@ -656,7 +657,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
               {/* Improvement Tip */}
               {aiAnalysis.insights.improvementTip && (
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                     Optimization Tip
                   </div>
                   <div style={{ fontSize: '13px', color: 'var(--text-primary)', fontStyle: 'italic', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
@@ -669,7 +670,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
               {/* Risk Assessment */}
               {aiAnalysis.insights.riskAssessment && (
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                     Risk Assessment
                   </div>
                   <div style={{

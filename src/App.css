@@ -108,7 +108,7 @@
 .topnav-tab.active {
   color: var(--text-primary);
   border-bottom-color: var(--accent-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .topnav-right {
@@ -122,7 +122,7 @@
 .topnav-stats {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -143,7 +143,7 @@
 
 .sidebar h2 {
   font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0 0 var(--spacing-sm) 0;
   letter-spacing: 0.5px;
@@ -177,7 +177,7 @@
   font-weight: 500;
   border-radius: 8px;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
   font-family: var(--font-family);
 }
 
@@ -189,7 +189,7 @@
 .sidebar-nav button.active {
   color: var(--text-primary);
   background: var(--bg-tertiary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Sidebar stats section */
@@ -225,7 +225,7 @@
 .header h1 {
   font-family: 'Space Grotesk', var(--font-family);
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-primary);
   margin: 0;
   letter-spacing: -1px;
@@ -289,11 +289,11 @@
 }
 
 .card-title {
-  font-size: var(--font-size-lg);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
   margin: 0;
-  letter-spacing: -0.2px;
+  letter-spacing: 0;
 }
 
 .card-subtitle {
@@ -369,7 +369,7 @@
 
 .form-group label {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: var(--spacing-sm);
   color: var(--text-secondary);
   letter-spacing: 0.1px;
@@ -450,11 +450,11 @@
 }
 
 .stat-value {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.3px;
   font-family: var(--font-mono);
 }
 
@@ -489,10 +489,10 @@ button {
   border-radius: 8px;
   padding: var(--spacing-md) var(--spacing-lg);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   font-family: var(--font-family);
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
 }
 
 button:disabled {
@@ -563,7 +563,7 @@ button:disabled {
   color: var(--text-secondary);
   padding: var(--spacing-md) var(--spacing-lg);
   text-align: left;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border-right: 1px solid var(--border-color);
@@ -597,7 +597,7 @@ button:disabled {
   padding: 3px 8px;
   border-radius: 3px;
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.3px;
   white-space: nowrap;
@@ -749,15 +749,15 @@ li {
 .hero-label { font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: 6px; }
 
 .hero-number {
-  font-size: 76px;
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -3px;
+  letter-spacing: -1.5px;
   color: var(--text-primary);
   font-family: 'Space Grotesk', var(--font-family);
 }
 
-.hero-sub { margin-top: 10px; font-size: var(--font-size-base); font-weight: 600; font-family: var(--font-mono); }
+.hero-sub { margin-top: 10px; font-size: var(--font-size-base); font-weight: 500; font-family: var(--font-mono); }
 
 .hero-meta { display: flex; gap: var(--spacing-3xl); padding-top: 8px; }
 .hero-meta-label { font-size: var(--font-size-xs); color: var(--text-tertiary); margin-bottom: 5px; }
@@ -772,7 +772,7 @@ li {
   padding: 9px 15px;
   border-radius: 22px;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -810,7 +810,7 @@ li {
 .icon-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); transform: none; }
 
 .insight-card { border-radius: 16px; padding: 13px 15px; }
-.insight-card .insight-title { font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px; }
+.insight-card .insight-title { font-size: var(--font-size-sm); font-weight: 500; margin-bottom: 4px; }
 .insight-card .insight-body { font-size: var(--font-size-xs); line-height: 1.45; }
 
 .insight-violet { background: #c4b5fd; }

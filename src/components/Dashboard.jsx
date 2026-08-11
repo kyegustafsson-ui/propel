@@ -237,7 +237,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           onClick={() => setDashTab('missed')}
           style={{ padding: '12px 16px', background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '14px', borderBottom: dashTab === 'missed' ? '2px solid var(--accent-warning)' : '2px solid transparent', color: dashTab === 'missed' ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: dashTab === 'missed' ? '600' : '500', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
         >
-          Missed {missedTrades.length > 0 && <span style={{ fontSize: '11px', padding: '2px 7px', borderRadius: '10px', background: 'var(--accent-warning)', color: '#1a1300', fontWeight: '700' }}>{missedTrades.length}</span>}
+          Missed {missedTrades.length > 0 && <span style={{ fontSize: '11px', padding: '2px 7px', borderRadius: '10px', background: 'var(--accent-warning)', color: '#1a1300', fontWeight: '500' }}>{missedTrades.length}</span>}
         </button>
       </div>
 
@@ -255,10 +255,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           borderRadius: '8px',
           padding: '20px',
                  }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Account Type
           </div>
-          <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--accent-primary)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '20px', fontWeight: '500', color: 'var(--accent-primary)', marginBottom: '8px' }}>
             {metrics.accountType}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -273,10 +273,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           borderRadius: '8px',
           padding: '20px',
                  }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Account Size
           </div>
-          <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '20px', fontWeight: '500', color: 'var(--text-primary)', marginBottom: '8px' }}>
             ${metrics.accountSize.toLocaleString('en-US', { maximumFractionDigits: 0 })}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -293,10 +293,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           
           borderLeft: metrics.profitLoss >= 0 ? '4px solid var(--accent-success)' : '4px solid var(--accent-danger)'
         }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Current Balance
           </div>
-          <div style={{ fontSize: '20px', fontWeight: '700', color: metrics.profitLoss >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '20px', fontWeight: '500', color: metrics.profitLoss >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)', marginBottom: '8px' }}>
             ${metrics.currentBalance.toLocaleString('en-US', { maximumFractionDigits: 0 })}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -313,10 +313,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           
           borderLeft: parseFloat(metrics.drawdownPercent) > 50 ? '4px solid var(--accent-danger)' : '4px solid var(--accent-warning)'
         }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Drawdown
           </div>
-          <div style={{ fontSize: '20px', fontWeight: '700', color: parseFloat(metrics.drawdownPercent) > 50 ? 'var(--accent-danger)' : 'var(--accent-warning)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '20px', fontWeight: '500', color: parseFloat(metrics.drawdownPercent) > 50 ? 'var(--accent-danger)' : 'var(--accent-warning)', marginBottom: '8px' }}>
             {metrics.drawdownPercent}%
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -334,10 +334,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
           borderRadius: '8px',
           padding: '20px',
                  }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Win Rate
           </div>
-          <div style={{ fontSize: '36px', fontWeight: '700', color: 'var(--accent-success)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '36px', fontWeight: '500', color: 'var(--accent-success)', marginBottom: '8px' }}>
             {stats?.winRate || 0}%
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -358,18 +358,18 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                  }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
-              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                 Avg R:R
               </div>
-              <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--accent-blue)' }}>
+              <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--accent-blue)' }}>
                 1:{calculateAvgRR()}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>
                 Profit Factor
               </div>
-              <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--text-primary)' }}>
+              <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--text-primary)' }}>
                 {calculateProfitFactor()}
               </div>
             </div>
@@ -390,7 +390,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             color: 'var(--text-primary)',
             borderRadius: '6px',
             cursor: 'pointer',
-            fontWeight: '600',
+            fontWeight: '500',
             fontSize: '13px',
             transition: 'all 0.15s ease'
           }}
@@ -414,7 +414,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             color: 'var(--text-primary)',
             borderRadius: '6px',
             cursor: 'pointer',
-            fontWeight: '600',
+            fontWeight: '500',
             fontSize: '13px',
             transition: 'all 0.15s ease'
           }}
@@ -445,10 +445,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '12px' }}>
               {patternStats.slice(0, 5).map((p, idx) => (
                 <div key={p.pattern} style={{ padding: '12px', background: 'var(--bg-tertiary)', borderRadius: '6px', borderLeft: '3px solid var(--accent-success)' }}>
-                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '600' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '4px', fontWeight: '500' }}>
                     #{idx + 1} {p.pattern}
                   </div>
-                  <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--accent-success)', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--accent-success)', marginBottom: '4px' }}>
                     {p.winRate}%
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
@@ -485,7 +485,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                   borderRadius: '6px',
                   padding: '4px 12px',
                   fontSize: '12px',
-                  fontWeight: 600
+                  fontWeight: 500
                 }}
               >
                 {label}
@@ -526,7 +526,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                   )}
                   <div style={{ padding: '10px 12px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {trade.symbol || trade.pair || trade.direction}
                       </span>
                       <span className={`badge badge-${trade.result === 'WIN' ? 'win' : trade.result === 'LOSS' ? 'loss' : 'pending'}`}>
@@ -539,7 +539,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                     {trade.patterns && trade.patterns.length > 0 && (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '7px' }}>
                         {trade.patterns.slice(0, 3).map((p) => (
-                          <span key={p} style={{ fontSize: '9px', fontWeight: 600, padding: '2px 6px', borderRadius: '4px', background: 'rgba(96, 136, 251, 0.12)', color: 'var(--accent-primary)' }}>{p}</span>
+                          <span key={p} style={{ fontSize: '9px', fontWeight: 500, padding: '2px 6px', borderRadius: '4px', background: 'rgba(96, 136, 251, 0.12)', color: 'var(--accent-primary)' }}>{p}</span>
                         ))}
                         {trade.patterns.length > 3 && (
                           <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>+{trade.patterns.length - 3}</span>
@@ -579,7 +579,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                       onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                     >
                       <td>{trade.date}</td>
-                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{trade.symbol || '—'}</td>
+                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 500 }}>{trade.symbol || '—'}</td>
                       <td style={{ fontSize: '12px' }}>
                         {trade.patterns && trade.patterns.length > 0
                           ? trade.patterns.join(', ')
@@ -651,7 +651,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', margin: 0 }}>
+                <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', margin: 0 }}>
                   {month.monthDisplay}
                 </h3>
                 <span style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>
@@ -661,25 +661,25 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '12px' }}>
                 <div>
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px', marginBottom: '4px' }}>Win Rate</div>
-                  <div style={{ color: 'var(--accent-success)', fontSize: '18px', fontWeight: '700' }}>
+                  <div style={{ color: 'var(--accent-success)', fontSize: '18px', fontWeight: '500' }}>
                     {month.stats.winRate}%
                   </div>
                 </div>
                 <div>
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px', marginBottom: '4px' }}>Wins/Losses</div>
-                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700' }}>
+                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500' }}>
                     {month.stats.wins}/{month.stats.losses}
                   </div>
                 </div>
                 <div>
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px', marginBottom: '4px' }}>Avg R:R</div>
-                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700' }}>
+                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500' }}>
                     1:{month.stats.avgRR}
                   </div>
                 </div>
                 <div>
                   <div style={{ color: 'var(--text-secondary)', fontSize: '11px', marginBottom: '4px' }}>Profit Factor</div>
-                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700' }}>
+                  <div style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500' }}>
                     {month.stats.profitFactor}
                   </div>
                 </div>
@@ -718,10 +718,10 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                 const realWinRate = realWithPattern.length ? Math.round((realWins / realWithPattern.length) * 100) : null;
                 return (
                   <div className="card" style={{ borderLeft: '4px solid var(--accent-warning)', marginBottom: '20px' }}>
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '500', marginBottom: '8px' }}>
                       Pattern you keep skipping
                     </div>
-                    <div style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '18px', fontWeight: '500', color: 'var(--text-primary)', marginBottom: '6px' }}>
                       {topPattern} <span style={{ color: 'var(--accent-warning)', fontSize: '14px', fontWeight: '500' }}>· missed {topCount}×</span>
                     </div>
                     <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
@@ -755,7 +755,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                           <td>{(t.patterns || []).join(', ') || '—'}</td>
                           <td>{t.direction}</td>
                           <td>
-                            <span style={{ color: t.result === 'WIN' ? 'var(--accent-success)' : t.result === 'LOSS' ? 'var(--accent-danger)' : 'var(--text-secondary)', fontWeight: '600' }}>
+                            <span style={{ color: t.result === 'WIN' ? 'var(--accent-success)' : t.result === 'LOSS' ? 'var(--accent-danger)' : 'var(--text-secondary)', fontWeight: '500' }}>
                               {t.result}
                             </span>
                           </td>
@@ -783,8 +783,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
           <div>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>Rule Pass Rate</div>
-            <div style={{ fontSize: '36px', fontWeight: '700', color: 'var(--accent-success)', letterSpacing: '-1px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>Rule Pass Rate</div>
+            <div style={{ fontSize: '36px', fontWeight: '500', color: 'var(--accent-success)', letterSpacing: '-1px' }}>
               {trades.length > 0
                 ? ((trades.reduce((sum, t) => {
                     let vCount = 0;
@@ -802,8 +802,8 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             </div>
           </div>
           <div>
-            <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>Trades With Violations</div>
-            <div style={{ fontSize: '36px', fontWeight: '700', color: 'var(--accent-danger)', letterSpacing: '-1px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>Trades With Violations</div>
+            <div style={{ fontSize: '36px', fontWeight: '500', color: 'var(--accent-danger)', letterSpacing: '-1px' }}>
               {trades.filter(t => {
                 let vCount = 0;
                 if (t.violations) {
@@ -859,7 +859,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-              <h2 style={{ color: 'var(--text-primary)', fontSize: '20px', margin: 0, fontWeight: '600' }}>Trade Details</h2>
+              <h2 style={{ color: 'var(--text-primary)', fontSize: '20px', margin: 0, fontWeight: '500' }}>Trade Details</h2>
               <button
                 onClick={() => setSelectedTrade(null)}
                 style={{
@@ -887,23 +887,23 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Symbol</div>
-                <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '600', fontFamily: 'var(--font-mono)' }}>{selectedTrade.symbol || '—'}</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Symbol</div>
+                <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500', fontFamily: 'var(--font-mono)' }}>{selectedTrade.symbol || '—'}</div>
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Date</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Date</div>
                 <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.date}</div>
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Time</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Time</div>
                 <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.entryTime || '-'}</div>
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Direction</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Direction</div>
                 <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.direction}</div>
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Result</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Result</div>
                 <span className={`badge badge-${selectedTrade.result === 'WIN' ? 'win' : selectedTrade.result === 'LOSS' ? 'loss' : 'pending'}`}>
                   {selectedTrade.result}
                 </span>
@@ -913,23 +913,23 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', marginBottom: '24px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Entry Price</div>
-                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '600' }}>{selectedTrade.entryPrice}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Entry Price</div>
+                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.entryPrice}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Stop Loss</div>
-                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '600' }}>{selectedTrade.stopLoss}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Stop Loss</div>
+                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.stopLoss}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Take Profit</div>
-                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '600' }}>{selectedTrade.takeProfit}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Take Profit</div>
+                  <div style={{ fontSize: '16px', color: 'var(--text-primary)', fontWeight: '500' }}>{selectedTrade.takeProfit}</div>
                 </div>
               </div>
             </div>
 
             {selectedTrade.patterns && selectedTrade.patterns.length > 0 && (
               <div style={{ marginBottom: '24px' }}>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '600' }}>Confluences</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '500' }}>Confluences</div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   {selectedTrade.patterns.map((pattern, idx) => (
                     <span key={idx} className="badge badge-a" style={{ padding: '6px 12px' }}>
@@ -942,7 +942,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
 
             {selectedTrade.notes && (
               <div style={{ marginBottom: '24px' }}>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '600' }}>Trade Notes</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '500' }}>Trade Notes</div>
                 <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px', fontSize: '13px', color: 'var(--text-primary)', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
                   {selectedTrade.notes}
                 </div>
@@ -951,7 +951,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
 
             {(selectedTrade.imageUrl || selectedTrade.imagePreview) && (
               <div style={{ marginBottom: '24px' }}>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '600' }}>Screenshot</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '10px', textTransform: 'uppercase', fontWeight: '500' }}>Screenshot</div>
                 <img
                   src={selectedTrade.imageUrl || selectedTrade.imagePreview}
                   alt="Trade screenshot"
@@ -962,11 +962,11 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px' }}>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Emotion</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Emotion</div>
                 <div style={{ fontSize: '14px', color: 'var(--text-primary)' }}>{selectedTrade.emotion || '-'}</div>
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Grade</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Grade</div>
                 <span className={`badge badge-${selectedTrade.grade.toLowerCase()}`}>
                   {selectedTrade.grade}
                 </span>
@@ -977,7 +977,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
               <button
                 onClick={() => startEdit(selectedTrade)}
                 className="btn-secondary"
-                style={{ padding: '11px 16px', borderRadius: '6px', fontWeight: '600', fontSize: '13px' }}
+                style={{ padding: '11px 16px', borderRadius: '6px', fontWeight: '500', fontSize: '13px' }}
               >
                 Edit Trade
               </button>
@@ -990,7 +990,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
                   color: 'white',
                   borderRadius: '6px',
                   cursor: 'pointer',
-                  fontWeight: '600',
+                  fontWeight: '500',
                   fontSize: '13px'
                 }}
               >
@@ -1011,7 +1011,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-color)', borderRadius: '14px', padding: '24px', maxWidth: '560px', width: '90%', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', margin: '0 0 18px', fontWeight: '600' }}>Edit Trade</h2>
+            <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', margin: '0 0 18px', fontWeight: '500' }}>Edit Trade</h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               {[
                 ['symbol', 'Symbol', 'text'],
@@ -1088,7 +1088,7 @@ function Dashboard({ trades, patterns, stats, onDeleteTrade, onUpdateTrade, miss
             style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-color)', borderRadius: '14px', padding: '24px', maxWidth: '380px', width: '90%', boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', margin: '0 0 8px', fontWeight: '600' }}>Delete this trade?</h3>
+            <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', margin: '0 0 8px', fontWeight: '500' }}>Delete this trade?</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '13px', margin: '0 0 18px', lineHeight: 1.5 }}>
               {confirmDelete.symbol ? `${confirmDelete.symbol} · ` : ''}{confirmDelete.date} — this can't be undone.
             </p>

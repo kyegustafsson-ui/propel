@@ -18,7 +18,7 @@ import { useConnectionStatus } from './hooks/useConnectionStatus';
 import ErrorBoundary from './components/ErrorBoundary';
 import ErrorModal from './components/ErrorModal';
 import Icon from './components/Icon';
-import { FileText, ChartBar, TrendUp, Target, Circle, Brain, Gear, ShieldCheck } from 'phosphor-react';
+import { Gear } from 'phosphor-react';
 import RulesEngine from './utils/rulesEngine';
 import useError from './hooks/useError';
 import { ThemeProvider } from './ThemeContext';
@@ -93,7 +93,7 @@ function App() {
         background: 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 50%)',
         color: '#ffffff', fontFamily: "'Inter', system-ui, sans-serif", gap: '12px'
       }}>
-        <div style={{ fontSize: '15px', fontWeight: 600 }}>
+        <div style={{ fontSize: '15px', fontWeight: 500 }}>
           {migration.status === 'checking' ? 'Checking for local data…' : 'Uploading your local data to the cloud…'}
         </div>
         <div style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.6)' }}>One-time only. Hang tight.</div>
@@ -419,7 +419,7 @@ function AppContent() {
             padding: '12px 16px',
             borderRadius: '8px',
             fontSize: '13px',
-            fontWeight: '600',
+            fontWeight: '500',
             animation: 'slideIn 0.3s ease',
             background: notification.type === 'success' ? 'var(--accent-success)' : 'var(--accent-danger)',
             color: 'white',
@@ -447,7 +447,7 @@ function AppContent() {
               display: 'inline-flex',
               alignItems: 'baseline',
               fontSize: '20px',
-              fontWeight: '700',
+              fontWeight: '500',
               color: 'var(--text-primary)',
               letterSpacing: '-0.8px',
               fontFamily: "'Inter', system-ui, sans-serif",
@@ -497,48 +497,11 @@ function AppContent() {
         </header>
 
       <div className="main-content">
-        <div className="header">
-          <h1>
-            {activeTab === 'logger' && (
-              <>
-                <Icon as={FileText} size={24} style={{ marginRight: '8px' }} /> Trade Logger
-              </>
-            )}
-            {activeTab === 'dashboard' && (
-              <>
-                <Icon as={ChartBar} size={24} style={{ marginRight: '8px' }} /> Performance Dashboard
-              </>
-            )}
-            {activeTab === 'profile' && (
-              <>
-                <Icon as={Brain} size={24} style={{ marginRight: '8px' }} /> Trader Profile
-              </>
-            )}
-            {activeTab === 'visual' && (
-              <>
-                <Icon as={TrendUp} size={24} style={{ marginRight: '8px' }} /> Visual Data
-              </>
-            )}
-            {activeTab === 'consistency' && (
-              <>
-                <Icon as={Circle} size={24} style={{ marginRight: '8px' }} /> Consistency
-              </>
-            )}
-            {activeTab === 'goals' && (
-              <>
-                <Icon as={Target} size={24} style={{ marginRight: '8px' }} /> {goalsSubTab === 'daily' ? 'Daily Goals' : 'Weekly Goals'}
-              </>
-            )}
-            {activeTab === 'admin' && (
-              <>
-                <Icon as={ShieldCheck} size={24} style={{ marginRight: '8px' }} /> Admin
-              </>
-            )}
-          </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="header page-toolbar">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
             {accounts && accounts.length > 0 && (
               <div data-account-dropdown style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', position: 'relative' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.5px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Account</span>
+                <span style={{ fontSize: '11px', fontWeight: '500', letterSpacing: '0.5px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Account</span>
                 <button
                   type="button"
                   onClick={() => setAccountMenuOpen((v) => !v)}

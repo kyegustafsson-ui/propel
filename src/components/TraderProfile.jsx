@@ -3,8 +3,8 @@ import { psychProfile } from '../utils/psychProfile';
 import AIInsights from './AIInsights';
 
 const card = { background: 'var(--surface-card)', border: '1px solid var(--surface-border)', borderRadius: '16px', padding: '16px 18px', boxShadow: 'none' };
-const lbl = { fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: 600 };
-const big = { fontSize: '22px', fontWeight: 700, fontFamily: 'var(--font-mono)' };
+const lbl = { fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: 500 };
+const big = { fontSize: '22px', fontWeight: 500, fontFamily: 'var(--font-mono)' };
 const pct = (x) => (x == null ? '—' : Math.round(x * 100) + '%');
 const sevClass = (s) => (s === 'bad' ? 'insight-rose' : s === 'warn' ? 'insight-amber' : s === 'good' ? 'insight-mint' : 'insight-violet');
 

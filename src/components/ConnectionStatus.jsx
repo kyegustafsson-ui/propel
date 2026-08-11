@@ -53,7 +53,7 @@ function ConnectionStatus({ status, onRefresh }) {
         borderRadius: '999px',
         color: c.color,
         fontSize: '11px',
-        fontWeight: 600,
+        fontWeight: 500,
         fontFamily: 'inherit',
         letterSpacing: '0.3px',
         textTransform: 'uppercase',

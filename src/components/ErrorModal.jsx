@@ -44,7 +44,7 @@ function ErrorModal({ isOpen, title, message, error, onClose, onRetry, retryLabe
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px', gap: '12px' }}>
           <Icon as={Warning} size={24} style={{ color: 'var(--accent-danger)', flexShrink: 0 }} />
-          <h2 style={{ margin: 0, color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700' }}>
+          <h2 style={{ margin: 0, color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500' }}>
             {title || 'Error'}
           </h2>
         </div>
@@ -94,7 +94,7 @@ function ErrorModal({ isOpen, title, message, error, onClose, onRetry, retryLabe
                 border: '1px solid var(--accent-primary)',
                 borderRadius: '6px',
                 cursor: 'pointer',
-                fontWeight: '600',
+                fontWeight: '500',
                 fontSize: '13px',
                 transition: 'all 0.15s ease'
               }}
@@ -119,7 +119,7 @@ function ErrorModal({ isOpen, title, message, error, onClose, onRetry, retryLabe
               border: '1px solid var(--border-color)',
               borderRadius: '6px',
               cursor: 'pointer',
-              fontWeight: '600',
+              fontWeight: '500',
               fontSize: '13px',
               transition: 'all 0.15s ease'
             }}

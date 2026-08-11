@@ -20,8 +20,8 @@ function Admin() {
     <div style={{ padding: '0 0 40px' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
         <Icon as={ShieldCheck} size={22} style={{ color: 'var(--accent-primary)' }} />
-        <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: 700, margin: 0 }}>Admin</h2>
-        <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '999px', background: 'rgba(96,136,251,0.12)', color: 'var(--accent-primary)', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+        <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: 500, margin: 0 }}>Admin</h2>
+        <span style={{ fontSize: '11px', padding: '3px 8px', borderRadius: '999px', background: 'rgba(96,136,251,0.12)', color: 'var(--accent-primary)', fontWeight: 500, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
           Internal
         </span>
       </header>
@@ -107,8 +107,8 @@ function StatsTab() {
 function StatCard({ label, value, loading }) {
   return (
     <div style={{ background: 'var(--surface-card)', border: '1px solid var(--surface-border)', borderRadius: '12px', padding: '16px 18px' }}>
-      <div style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 600, marginBottom: '6px' }}>{label}</div>
-      <div style={{ fontSize: '26px', fontWeight: 700, fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
+      <div style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 500, marginBottom: '6px' }}>{label}</div>
+      <div style={{ fontSize: '26px', fontWeight: 500, fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
         {loading ? '...' : value}
       </div>
     </div>
@@ -242,7 +242,7 @@ function SuggestionsTab({ table, label }) {
     <>
       {/* Add form */}
       <div style={{ background: 'var(--surface-card)', border: '1px solid var(--surface-border)', borderRadius: '12px', padding: '16px', marginBottom: '16px' }}>
-        <div style={{ fontSize: '12px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 600, marginBottom: '12px' }}>Add new {label}</div>
+        <div style={{ fontSize: '12px', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 500, marginBottom: '12px' }}>Add new {label}</div>
         <input
           type="text"
           placeholder="Name (e.g. FVG Sweep CISD)"
@@ -271,7 +271,7 @@ function SuggestionsTab({ table, label }) {
         ) : items.map((it) => (
           <div key={it.id} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '14px 16px', borderTop: '1px solid var(--border-color)' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{it.name}</div>
+              <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)' }}>{it.name}</div>
               {it.description && <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>{it.description}</div>}
             </div>
             <button onClick={() => remove(it.id)} style={btnSmall('danger')}>
@@ -359,7 +359,7 @@ function FeedbackTab() {
               border: '1px solid ' + (filter === f.id ? 'var(--accent-primary)' : 'var(--border-color)'),
               borderRadius: '999px',
               fontSize: '12px',
-              fontWeight: 600,
+              fontWeight: 500,
               fontFamily: 'inherit',
               cursor: 'pointer'
             }}
@@ -417,7 +417,7 @@ function FeedbackRow({ row, onStatus, onSaveNotes }) {
               {row.created_at ? new Date(row.created_at).toLocaleString() : '-'}
             </span>
           </div>
-          <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', lineHeight: 1.35 }}>
             {row.title}
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '3px' }}>
@@ -443,7 +443,7 @@ function FeedbackRow({ row, onStatus, onSaveNotes }) {
           {bodyLong && (
             <button
               onClick={() => setExpanded((v) => !v)}
-              style={{ marginLeft: '6px', background: 'none', border: 'none', color: 'var(--accent-primary)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, padding: 0, fontFamily: 'inherit' }}
+              style={{ marginLeft: '6px', background: 'none', border: 'none', color: 'var(--accent-primary)', cursor: 'pointer', fontSize: '12px', fontWeight: 500, padding: 0, fontFamily: 'inherit' }}
             >
               {expanded ? 'Show less' : 'Show more'}
             </button>
@@ -456,7 +456,7 @@ function FeedbackRow({ row, onStatus, onSaveNotes }) {
         open={Boolean(row.admin_notes)}
         style={{ marginTop: '10px', borderTop: '1px solid var(--border-color)', paddingTop: '10px' }}
       >
-        <summary style={{ cursor: 'pointer', fontSize: '11px', color: 'var(--text-tertiary)', userSelect: 'none', fontWeight: 600, letterSpacing: '0.3px', textTransform: 'uppercase' }}>
+        <summary style={{ cursor: 'pointer', fontSize: '11px', color: 'var(--text-tertiary)', userSelect: 'none', fontWeight: 500, letterSpacing: '0.3px', textTransform: 'uppercase' }}>
           {row.admin_notes ? 'Admin notes (saved)' : 'Admin notes'}
         </summary>
         <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -480,7 +480,7 @@ function FeedbackRow({ row, onStatus, onSaveNotes }) {
               {savingNote ? 'Saving...' : 'Save note'}
             </button>
             {noteSaved && (
-              <span style={{ fontSize: '11px', color: 'var(--accent-success)', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: 'var(--accent-success)', fontWeight: 500 }}>
                 Saved
               </span>
             )}
@@ -506,7 +506,7 @@ function FeedbackRow({ row, onStatus, onSaveNotes }) {
 // ----------------------------------------------------------------------------
 // Shared styles
 // ----------------------------------------------------------------------------
-const th = { padding: '10px 14px', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' };
+const th = { padding: '10px 14px', fontSize: '11px', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.5px' };
 const td = { padding: '10px 14px', color: 'var(--text-primary)', verticalAlign: 'middle' };
 
 function Pill({ children, kind = 'primary' }) {
@@ -517,7 +517,7 @@ function Pill({ children, kind = 'primary' }) {
   };
   const c = colors[kind] || colors.primary;
   return (
-    <span style={{ display: 'inline-block', fontSize: '11px', padding: '2px 8px', borderRadius: '999px', background: c.bg, color: c.fg, fontWeight: 600, letterSpacing: '0.3px', textTransform: 'uppercase' }}>
+    <span style={{ display: 'inline-block', fontSize: '11px', padding: '2px 8px', borderRadius: '999px', background: c.bg, color: c.fg, fontWeight: 500, letterSpacing: '0.3px', textTransform: 'uppercase' }}>
       {children}
     </span>
   );
@@ -533,7 +533,7 @@ const btnSmall = (kind) => ({
   border: 'none',
   borderRadius: '6px',
   fontSize: '11px',
-  fontWeight: 600,
+  fontWeight: 500,
   fontFamily: 'inherit',
   cursor: 'pointer'
 });

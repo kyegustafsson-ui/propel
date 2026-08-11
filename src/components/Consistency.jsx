@@ -137,10 +137,10 @@ function Consistency({ trades }) {
           borderRadius: '8px',
           padding: '20px',
                  }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Largest Single Day
           </div>
-          <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--text-primary)', marginBottom: '8px' }}>
             ${consistency.largestDay}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -157,10 +157,10 @@ function Consistency({ trades }) {
           
           borderLeft: parseFloat(consistency.totalProfit) >= 0 ? '4px solid var(--accent-success)' : '4px solid var(--accent-danger)'
         }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Total Profit
           </div>
-          <div style={{ fontSize: '28px', fontWeight: '700', color: parseFloat(consistency.totalProfit) >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '28px', fontWeight: '500', color: parseFloat(consistency.totalProfit) >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)', marginBottom: '8px' }}>
             ${consistency.totalProfit}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -177,10 +177,10 @@ function Consistency({ trades }) {
           
           borderLeft: consistency.onTarget ? '4px solid var(--accent-success)' : '4px solid var(--accent-warning)'
         }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Consistency Score
           </div>
-          <div style={{ fontSize: '28px', fontWeight: '700', color: consistency.onTarget ? 'var(--accent-success)' : 'var(--accent-warning)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '28px', fontWeight: '500', color: consistency.onTarget ? 'var(--accent-success)' : 'var(--accent-warning)', marginBottom: '8px' }}>
             {consistency.consistency}%
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -195,10 +195,10 @@ function Consistency({ trades }) {
           borderRadius: '8px',
           padding: '20px',
                  }}>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
             Consistency Rule
           </div>
-          <div style={{ fontSize: '28px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>
+          <div style={{ fontSize: '28px', fontWeight: '500', color: 'var(--text-primary)', marginBottom: '8px' }}>
             {consistency.target}%
           </div>
           <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -216,10 +216,10 @@ function Consistency({ trades }) {
           padding: '20px',
                  }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '14px', fontWeight: '500', color: 'var(--text-primary)' }}>
               Largest Day vs Rule Limit
             </div>
-            <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '14px', fontWeight: '500', color: 'var(--text-secondary)' }}>
               {consistency.consistency}% of {consistency.target}%
             </div>
           </div>
@@ -267,12 +267,12 @@ function Consistency({ trades }) {
                     <td>{day.trades}</td>
                     <td>{day.wins}</td>
                     <td>
-                      <span style={{ fontWeight: '600', color: parseFloat(day.profit) >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
+                      <span style={{ fontWeight: '500', color: parseFloat(day.profit) >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
                         ${day.profit}
                       </span>
                     </td>
                     <td>
-                      <span style={{ fontWeight: '600', color: day.withinRule ? 'var(--accent-success)' : 'var(--accent-warning)' }}>
+                      <span style={{ fontWeight: '500', color: day.withinRule ? 'var(--accent-success)' : 'var(--accent-warning)' }}>
                         {day.profitPercent}%
                       </span>
                     </td>
@@ -304,15 +304,15 @@ function Consistency({ trades }) {
               return (
                 <>
                   <div style={{ padding: '16px', background: 'var(--bg-secondary)', borderRadius: '8px', borderLeft: '4px solid var(--accent-success)' }}>
-                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '600' }}>Best Day</div>
-                    <div style={{ fontSize: '18px', fontWeight: '700', color: 'var(--accent-success)', marginBottom: '4px' }}>{bestDay.date}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '500' }}>Best Day</div>
+                    <div style={{ fontSize: '18px', fontWeight: '500', color: 'var(--accent-success)', marginBottom: '4px' }}>{bestDay.date}</div>
                     <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
                       ${bestDay.profit} ({bestDay.profitPercent}% of total)
                     </div>
                   </div>
                   <div style={{ padding: '16px', background: 'var(--bg-secondary)', borderRadius: '8px', borderLeft: '4px solid var(--accent-danger)' }}>
-                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '600' }}>Worst Day</div>
-                    <div style={{ fontSize: '18px', fontWeight: '700', color: 'var(--accent-danger)', marginBottom: '4px' }}>{worstDay.date}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', fontWeight: '500' }}>Worst Day</div>
+                    <div style={{ fontSize: '18px', fontWeight: '500', color: 'var(--accent-danger)', marginBottom: '4px' }}>{worstDay.date}</div>
                     <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
                       ${worstDay.profit} ({worstDay.profitPercent}% of total)
                     </div>

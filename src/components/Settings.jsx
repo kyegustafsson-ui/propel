@@ -408,7 +408,7 @@ function Settings() {
                 overflowY: 'auto'
               }}
             >
-              <h2 style={{ color: 'var(--text-primary)', padding: '0 20px', marginBottom: '20px', fontSize: '15px', fontWeight: '700', letterSpacing: '0.3px' }}>
+              <h2 style={{ color: 'var(--text-primary)', padding: '0 20px', marginBottom: '20px', fontSize: '15px', fontWeight: '500', letterSpacing: '0.3px' }}>
                 Settings
               </h2>
 
@@ -451,7 +451,7 @@ function Settings() {
               {/* Signed-in user footer */}
               {user && (
                 <div style={{ marginTop: 'auto', padding: '16px 20px 0', borderTop: '1px solid var(--border-color)' }}>
-                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)', marginBottom: '6px', fontWeight: '600' }}>Signed in as</div>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-tertiary)', marginBottom: '6px', fontWeight: '500' }}>Signed in as</div>
                   <div style={{ fontSize: '13px', color: 'var(--text-primary)', marginBottom: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={user.email}>{user.email}</div>
                   <button
                     type="button"
@@ -464,7 +464,7 @@ function Settings() {
                       border: '1px solid var(--border-color)',
                       borderRadius: '6px',
                       fontSize: '12px',
-                      fontWeight: '600',
+                      fontWeight: '500',
                       fontFamily: 'inherit',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease'
@@ -489,7 +489,7 @@ function Settings() {
             >
               {/* Header */}
               <div style={{ padding: '16px 22px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h1 style={{ color: 'var(--text-primary)', fontSize: '18px', margin: 0, fontWeight: '700', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <h1 style={{ color: 'var(--text-primary)', fontSize: '18px', margin: 0, fontWeight: '500', display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Icon as={tabs.find(t => t.id === activeSettingsTab)?.icon} size={20} />
                   {tabs.find(t => t.id === activeSettingsTab)?.label}
                 </h1>
@@ -522,7 +522,7 @@ function Settings() {
                 {activeSettingsTab === 'display' && (
                   <div style={{ maxWidth: '700px' }}>
                     <div style={{ marginBottom: '28px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '14px' }}>Theme</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '14px' }}>Theme</h3>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                         {[
                           { id: 'night', label: 'Night', IconCmp: NightLaptop, sub: 'Dark surfaces' },
@@ -565,7 +565,7 @@ function Settings() {
                     </div>
 
                     <div>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>Font Family</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '16px' }}>Font Family</h3>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                         {fontOptions.map((option) => {
                           const fontMap = {
@@ -607,7 +607,7 @@ function Settings() {
                 {/* Accounts Tab - Enhanced */}
                 {activeSettingsTab === 'accounts' && (
                   <div style={{ maxWidth: '900px' }}>
-                    <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '20px' }}>Your Trading Accounts</h3>
+                    <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '20px' }}>Your Trading Accounts</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                       {accounts.map((accountName) => {
                         const details = accountDetails[accountName] || {
@@ -632,7 +632,7 @@ function Settings() {
                             {/* Header */}
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: editingAccount === accountName ? '16px' : '0' }}>
                               <div>
-                                <h4 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', margin: '0 0 4px 0' }}>
+                                <h4 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', margin: '0 0 4px 0' }}>
                                   {accountName}
                                 </h4>
                                 {editingAccount !== accountName && details.size && (
@@ -655,7 +655,7 @@ function Settings() {
                                     padding: '6px 12px',
                                     cursor: 'pointer',
                                     fontSize: '12px',
-                                    fontWeight: '600',
+                                    fontWeight: '500',
                                     transition: 'all 0.15s ease'
                                   }}
                                   onMouseEnter={(e) => {
@@ -689,7 +689,7 @@ function Settings() {
                                     padding: '6px 12px',
                                     cursor: getAccountTradeCount(accountName) > 0 ? 'not-allowed' : 'pointer',
                                     fontSize: '12px',
-                                    fontWeight: '600',
+                                    fontWeight: '500',
                                     opacity: getAccountTradeCount(accountName) > 0 ? 0.5 : 1
                                   }}
                                   title={getAccountTradeCount(accountName) > 0 ? `Account has ${getAccountTradeCount(accountName)} trade(s) - cannot delete` : ''}
@@ -703,7 +703,7 @@ function Settings() {
                             {editingAccount === accountName && (
                               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--border-color)' }}>
                                 <div>
-                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '600' }}>Account Size ($)</label>
+                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Account Size ($)</label>
                                   <input
                                     type="number"
                                     value={accountDetails[accountName]?.size || ''}
@@ -729,7 +729,7 @@ function Settings() {
                                 </div>
 
                                 <div>
-                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '600' }}>Max Drawdown ($)</label>
+                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Max Drawdown ($)</label>
                                   <input
                                     type="number"
                                     value={accountDetails[accountName]?.maxDrawdown || ''}
@@ -755,7 +755,7 @@ function Settings() {
                                 </div>
 
                                 <div>
-                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '600' }}>Account Type</label>
+                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Account Type</label>
                                   <Dropdown
                                     value={accountDetails[accountName]?.type || 'LIVE'}
                                     onChange={(v) => {
@@ -774,7 +774,7 @@ function Settings() {
                                 </div>
 
                                 <div>
-                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '600' }}>Consistency Rule (%)</label>
+                                  <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Consistency Rule (%)</label>
                                   <input
                                     type="number"
                                     value={accountDetails[accountName]?.consistencyRule || ''}
@@ -802,7 +802,7 @@ function Settings() {
 
                                 {(accountDetails[accountName]?.type || details.type) === 'EVAL' && (
                                   <div>
-                                    <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '600' }}>Profit Target ($)</label>
+                                    <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Profit Target ($)</label>
                                     <input
                                       type="number"
                                       value={accountDetails[accountName]?.profitTarget || ''}
@@ -835,7 +835,7 @@ function Settings() {
 
                       {/* Add New Account */}
                       <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border-color)' }}>
-                        <h4 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '12px' }}>Add New Account</h4>
+                        <h4 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '12px' }}>Add New Account</h4>
                         <div style={{ display: 'flex', gap: '8px' }}>
                           <input
                             type="text"
@@ -863,7 +863,7 @@ function Settings() {
                               border: 'none',
                               borderRadius: '6px',
                               cursor: 'pointer',
-                              fontWeight: '600',
+                              fontWeight: '500',
                               fontSize: '14px'
                             }}
                           >
@@ -884,7 +884,7 @@ function Settings() {
                     </div>
 
                     <div style={{ marginBottom: '28px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>Add Custom Confluence</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '16px' }}>Add Custom Confluence</h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <input
                           type="text"
@@ -926,7 +926,7 @@ function Settings() {
                             border: '1px solid var(--accent-primary)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '14px'
                           }}
                         >
@@ -937,7 +937,7 @@ function Settings() {
 
                     {customPatterns.length > 0 && (
                       <div>
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px' }}>Your Custom Patterns</h3>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '16px' }}>Your Custom Patterns</h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                           {customPatterns.map((pattern) => (
                             <div
@@ -951,7 +951,7 @@ function Settings() {
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '8px' }}>
                                 <div>
-                                  <h4 style={{ color: 'var(--text-primary)', margin: '0 0 4px 0', fontSize: '14px', fontWeight: '600' }}>
+                                  <h4 style={{ color: 'var(--text-primary)', margin: '0 0 4px 0', fontSize: '14px', fontWeight: '500' }}>
                                     {pattern.name}
                                   </h4>
                                   <p style={{ color: 'var(--text-secondary)', fontSize: '12px', margin: 0, lineHeight: '1.5' }}>
@@ -1000,7 +1000,7 @@ function Settings() {
 
                     {/* Add New Rule Section */}
                     <div style={{ marginBottom: '28px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <Icon as={Plus} size={18} /> Add New Rule
                       </h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1044,7 +1044,7 @@ function Settings() {
                             border: '1px solid var(--accent-primary)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '14px'
                           }}
                         >
@@ -1055,7 +1055,7 @@ function Settings() {
 
                     {/* All Rules Section */}
                     <div>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <Icon as={List} size={18} /> Your Rules ({allRules.length})
                       </h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1112,7 +1112,7 @@ function Settings() {
                                       border: 'none',
                                       borderRadius: '4px',
                                       cursor: 'pointer',
-                                      fontWeight: '600',
+                                      fontWeight: '500',
                                       fontSize: '13px'
                                     }}
                                   >
@@ -1128,7 +1128,7 @@ function Settings() {
                                       border: '1px solid var(--border-color)',
                                       borderRadius: '4px',
                                       cursor: 'pointer',
-                                      fontWeight: '600',
+                                      fontWeight: '500',
                                       fontSize: '13px'
                                     }}
                                   >
@@ -1140,7 +1140,7 @@ function Settings() {
                               // View Mode
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                                 <div style={{ flex: 1 }}>
-                                  <h4 style={{ color: 'var(--text-primary)', margin: '0 0 4px 0', fontSize: '14px', fontWeight: '600' }}>
+                                  <h4 style={{ color: 'var(--text-primary)', margin: '0 0 4px 0', fontSize: '14px', fontWeight: '500' }}>
                                     {rule.name}
                                   </h4>
                                   <p style={{ color: 'var(--text-secondary)', fontSize: '12px', margin: 0, lineHeight: '1.5' }}>
@@ -1206,7 +1206,7 @@ function Settings() {
                 {activeSettingsTab === 'data' && (
                   <div style={{ maxWidth: '700px' }}>
                     <div style={{ marginBottom: '24px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600', marginBottom: '12px' }}>Data Backup</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '16px', fontWeight: '500', marginBottom: '12px' }}>Data Backup</h3>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: '1.6', marginBottom: '16px' }}>
                         Your trading data is stored locally on your computer. Regular backups protect against data loss.
                       </p>
@@ -1216,14 +1216,14 @@ function Settings() {
                     <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px', marginBottom: '24px' }}>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
                         <div>
-                          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Last Backup</div>
-                          <div style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: '600' }}>
+                          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Last Backup</div>
+                          <div style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: '500' }}>
                             {lastBackupTime ? lastBackupTime : 'No backups yet'}
                           </div>
                         </div>
                         <div>
-                          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '600' }}>Data Status</div>
-                          <div style={{ fontSize: '14px', color: 'var(--accent-success)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '6px', textTransform: 'uppercase', fontWeight: '500' }}>Data Status</div>
+                          <div style={{ fontSize: '14px', color: 'var(--accent-success)', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <Icon as={CheckCircle} size={14} /> Secure
                           </div>
                         </div>
@@ -1245,7 +1245,7 @@ function Settings() {
                           border: '1px solid var(--accent-primary)',
                           borderRadius: '6px',
                           cursor: 'pointer',
-                          fontWeight: '600',
+                          fontWeight: '500',
                           fontSize: '13px',
                           transition: 'all 0.15s ease',
                           display: 'flex',
@@ -1268,7 +1268,7 @@ function Settings() {
 
                     {/* What Gets Backed Up */}
                     <div style={{ marginBottom: '24px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '12px' }}>Backup Includes</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '12px' }}>Backup Includes</h3>
                       <ul style={{ margin: 0, paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '2' }}>
                         <li>✓ All logged trades</li>
                         <li>✓ Account configurations</li>
@@ -1281,7 +1281,7 @@ function Settings() {
 
                     {/* Storage Info */}
                     <div style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '16px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '12px', fontWeight: '600', marginBottom: '8px', textTransform: 'uppercase' }}>Storage Details</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '12px', fontWeight: '500', marginBottom: '8px', textTransform: 'uppercase' }}>Storage Details</h3>
                       <ul style={{ margin: 0, paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '11px', lineHeight: '1.8' }}>
                         <li><strong>Location:</strong> Local app data folder</li>
                         <li><strong>Format:</strong> JSON (human-readable)</li>
@@ -1307,7 +1307,7 @@ function Settings() {
                       <h3 style={{
                         color: 'var(--text-primary)',
                         fontSize: '15px',
-                        fontWeight: '600',
+                        fontWeight: '500',
                         marginBottom: '6px',
                         display: 'flex',
                         alignItems: 'center',
@@ -1331,7 +1331,7 @@ function Settings() {
                             color: 'var(--text-secondary)',
                             display: 'block',
                             marginBottom: '6px',
-                            fontWeight: '600'
+                            fontWeight: '500'
                           }}>Type</label>
                           <Dropdown
                             value={feedbackType}
@@ -1391,7 +1391,7 @@ function Settings() {
                               border: '1px solid var(--accent-primary)',
                               borderRadius: '6px',
                               cursor: feedbackStatus === 'submitting' ? 'not-allowed' : 'pointer',
-                              fontWeight: '600',
+                              fontWeight: '500',
                               fontSize: '13px',
                               opacity: feedbackStatus === 'submitting' ? 0.6 : 1,
                               transition: 'all 0.15s ease'
@@ -1404,7 +1404,7 @@ function Settings() {
                             <span style={{
                               fontSize: '12px',
                               color: 'var(--accent-success)',
-                              fontWeight: '600',
+                              fontWeight: '500',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '6px'
@@ -1427,21 +1427,21 @@ function Settings() {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                       <div>
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={FileText} size={16} /> Log Trade
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
                           Record your trades using the 7-slide form: date/time, patterns, entry, risk management, exit, screenshot, and psychology. You can attach chart screenshots to trades for reference.
                         </p>
 
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={HelpCircle} size={16} /> Keyboard Shortcuts
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
                           <strong>Ctrl+L</strong> (Log Trade), <strong>Ctrl+D</strong> (Dashboard), <strong>Ctrl+G</strong> (Goals). Use <strong>Cmd</strong> on Mac.
                         </p>
 
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={ChartBar} size={16} /> Dashboard
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
@@ -1450,21 +1450,21 @@ function Settings() {
                       </div>
 
                       <div>
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={Target} size={16} /> Confluences
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
                           Define your own confluences in the Confluences tab. Track which ones work best for you with detailed analytics.
                         </p>
 
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={Briefcase} size={16} /> Accounts
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
                           Manage multiple trading accounts (Live, Demo, Paper, etc). Switch accounts when logging trades to track performance separately.
                         </p>
 
-                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <Icon as={Target} size={16} /> Goals
                         </h3>
                         <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6' }}>
@@ -1479,7 +1479,7 @@ function Settings() {
                 {activeSettingsTab === 'about' && (
                   <div style={{ maxWidth: '700px' }}>
                     <div style={{ marginBottom: '24px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700', marginBottom: '8px' }}>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500', marginBottom: '8px' }}>
                         Propel
                       </h3>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '8px' }}>
@@ -1491,7 +1491,7 @@ function Settings() {
                     </div>
 
                     <div style={{ marginBottom: '24px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '12px' }}>Features</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '12px' }}>Features</h3>
                       <ul style={{ margin: 0, paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '2' }}>
                         <li>7-slide trade logger with chart screenshots</li>
                         <li>Custom confluence management</li>
@@ -1508,7 +1508,7 @@ function Settings() {
                     </div>
 
                     <div style={{ marginBottom: '24px' }}>
-                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '12px' }}>Data Management</h3>
+                      <h3 style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '500', marginBottom: '12px' }}>Data Management</h3>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.6', marginBottom: '16px' }}>
                         Trades sync to your account via Supabase (encrypted in transit, isolated per user by Row Level Security). Insights are computed locally in the app — never on a server. Export your data anytime.
                       </p>
@@ -1528,7 +1528,7 @@ function Settings() {
                             border: '1px solid var(--accent-primary)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '13px',
                             transition: 'all 0.15s ease'
                           }}
@@ -1549,7 +1549,7 @@ function Settings() {
                             border: '1px solid var(--accent-primary)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '13px',
                             transition: 'all 0.15s ease',
                             display: 'flex',
@@ -1590,7 +1590,7 @@ function Settings() {
                             border: '1px solid var(--accent-primary)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '13px',
                             transition: 'all 0.15s ease',
                             display: 'flex',
@@ -1614,7 +1614,7 @@ function Settings() {
 
                       {/* Danger Zone */}
                       <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '16px' }}>
-                        <p style={{ color: 'var(--text-secondary)', fontSize: '12px', marginBottom: '12px', fontWeight: '600', color: 'var(--accent-danger)' }}>
+                        <p style={{ color: 'var(--text-secondary)', fontSize: '12px', marginBottom: '12px', fontWeight: '500', color: 'var(--accent-danger)' }}>
                           ⚠️ Danger Zone
                         </p>
                         <button
@@ -1660,7 +1660,7 @@ function Settings() {
                             border: '1px solid var(--accent-danger)',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontWeight: '600',
+                            fontWeight: '500',
                             fontSize: '13px',
                             transition: 'all 0.15s ease'
                           }}
@@ -1717,7 +1717,7 @@ function Settings() {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700', margin: '0 0 12px 0' }}>
+            <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500', margin: '0 0 12px 0' }}>
               {confirmModal.title}
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', margin: '0 0 24px 0' }}>
@@ -1733,7 +1733,7 @@ function Settings() {
                   border: '1px solid var(--border-color)',
                   borderRadius: '6px',
                   cursor: 'pointer',
-                  fontWeight: '600',
+                  fontWeight: '500',
                   fontSize: '13px',
                   transition: 'all 0.15s ease'
                 }}
@@ -1757,7 +1757,7 @@ function Settings() {
                   border: 'none',
                   borderRadius: '6px',
                   cursor: 'pointer',
-                  fontWeight: '600',
+                  fontWeight: '500',
                   fontSize: '13px',
                   transition: 'all 0.15s ease'
                 }}

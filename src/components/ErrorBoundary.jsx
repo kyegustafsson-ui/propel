@@ -61,7 +61,7 @@ class ErrorBoundary extends React.Component {
             </p>
             {process.env.NODE_ENV === 'development' && (
               <details style={{ marginBottom: '20px', textAlign: 'left' }}>
-                <summary style={{ cursor: 'pointer', color: 'var(--accent-danger)', fontWeight: '600' }}>
+                <summary style={{ cursor: 'pointer', color: 'var(--accent-danger)', fontWeight: '500' }}>
                   Error details (dev only)
                 </summary>
                 <pre style={{
@@ -92,7 +92,7 @@ class ErrorBoundary extends React.Component {
                 border: '1px solid var(--accent-primary)',
                 borderRadius: '6px',
                 cursor: 'pointer',
-                fontWeight: '600',
+                fontWeight: '500',
                 fontSize: '14px'
               }}
             >

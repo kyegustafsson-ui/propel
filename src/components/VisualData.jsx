@@ -71,7 +71,7 @@ function VisualData({ trades, stats }) {
   return (
     <div style={{ padding: '28px 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
-        <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '700', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h2 style={{ color: 'var(--text-primary)', fontSize: '18px', fontWeight: '500', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
           <Icon as={ChartBar} size={22} /> Visual Performance Data
         </h2>
         <div style={{ display: 'flex', gap: '8px' }}>
@@ -124,7 +124,7 @@ function VisualData({ trades, stats }) {
               padding: '20px 20px 40px 20px',
               boxShadow: 'none'
             }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                 Win Rate Progression
               </div>
               <svg width={chartWidth} height={chartHeight + 30} style={{ overflow: 'visible', display: 'block' }}>
@@ -225,7 +225,7 @@ function VisualData({ trades, stats }) {
               padding: '20px 20px 40px 20px',
               boxShadow: 'none'
             }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                 P&L Equity Curve
               </div>
               <svg width={chartWidth} height={chartHeight + 30} style={{ overflow: 'visible', display: 'block' }}>
@@ -320,7 +320,7 @@ function VisualData({ trades, stats }) {
               padding: '20px 20px 40px 20px',
               boxShadow: 'none'
             }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '600', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                 Confluence Win Rate Ranking
               </div>
               <svg width={chartWidth} height={chartHeight + 30} style={{ overflow: 'visible', display: 'block' }}>

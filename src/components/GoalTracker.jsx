@@ -53,7 +53,7 @@ function GoalTracker({ trades, stats }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TODAY'S WINS</div>
-            <div style={{ fontSize: '48px', fontWeight: '700', color: 'var(--accent-success)' }}>
+            <div style={{ fontSize: '48px', fontWeight: '500', color: 'var(--accent-success)' }}>
               {todayWins}/{goals.dailyWinTarget}
             </div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -68,7 +68,7 @@ function GoalTracker({ trades, stats }) {
           </div>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TODAY'S TRADES</div>
-            <div style={{ fontSize: '48px', fontWeight: '700', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '48px', fontWeight: '500', color: 'var(--text-primary)' }}>
               {todayTrades.length}
             </div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '8px' }}>
@@ -86,7 +86,7 @@ function GoalTracker({ trades, stats }) {
 
         <div style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: '600' }}>Progress</span>
+            <span style={{ fontSize: '14px', fontWeight: '500' }}>Progress</span>
             <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
               {goals.winsAchieved} of {goals.winsNeeded}
             </span>
@@ -132,7 +132,7 @@ function GoalTracker({ trades, stats }) {
 
         <div style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: '600' }}>Used / Allowed</span>
+            <span style={{ fontSize: '14px', fontWeight: '500' }}>Used / Allowed</span>
             <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
               ${goals.drawdownUsed.toLocaleString()} / ${goals.maxDrawdown.toLocaleString()}
             </span>
@@ -188,7 +188,7 @@ function GoalTracker({ trades, stats }) {
         <div className="grid">
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>STARTING BALANCE</div>
-            <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--text-primary)' }}>
               ${goals.accountStart.toLocaleString()}
             </div>
           </div>
@@ -197,7 +197,7 @@ function GoalTracker({ trades, stats }) {
             <div
               style={{
                 fontSize: '24px',
-                fontWeight: '700',
+                fontWeight: '500',
                 color: accountCurrentEstimate >= goals.accountStart ? 'var(--accent-success)' : 'var(--accent-danger)'
               }}
             >
@@ -206,13 +206,13 @@ function GoalTracker({ trades, stats }) {
           </div>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TARGET</div>
-            <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--accent-warning)' }}>
+            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--accent-warning)' }}>
               ${goals.accountTarget.toLocaleString()}
             </div>
           </div>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>TO PAYOUT</div>
-            <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '24px', fontWeight: '500', color: 'var(--text-primary)' }}>
               ${(goals.accountTarget - accountCurrentEstimate).toLocaleString()}
             </div>
           </div>
@@ -238,13 +238,13 @@ function GoalTracker({ trades, stats }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>DAYS TRADED</div>
-            <div style={{ fontSize: '32px', fontWeight: '700', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '32px', fontWeight: '500', color: 'var(--text-primary)' }}>
               {goals.daysTraded}
             </div>
           </div>
           <div>
             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>WIN RATE NEEDED</div>
-            <div style={{ fontSize: '32px', fontWeight: '700', color: 'var(--accent-success)' }}>
+            <div style={{ fontSize: '32px', fontWeight: '500', color: 'var(--accent-success)' }}>
               {goals.daysTraded > 0 ? (goals.winsAchieved / goals.daysTraded * 100).toFixed(0) : 0}%
             </div>
           </div>

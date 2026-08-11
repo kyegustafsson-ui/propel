@@ -8,7 +8,7 @@ const card = {
   padding: '14px 16px',
   
 };
-const titleStyle = { color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 600, marginBottom: '10px' };
+const titleStyle = { color: 'var(--text-secondary)', fontSize: '13px', fontWeight: 500, marginBottom: '10px' };
 const mono = { fontFamily: 'var(--font-mono)' };
 const fmtMoney = (n) => `${n < 0 ? '-' : '+'}$${Math.abs(Math.round(n)).toLocaleString()}`;
 
@@ -28,7 +28,7 @@ function EquityCurve({ trades }) {
     <div style={{ ...card, gridColumn: '1 / -1' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
         <span style={titleStyle}>Equity curve</span>
-        <span style={{ ...mono, color: stroke, fontSize: '13px', fontWeight: 600 }}>{fmtMoney(eq.last)}</span>
+        <span style={{ ...mono, color: stroke, fontSize: '13px', fontWeight: 500 }}>{fmtMoney(eq.last)}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ width: '100%', height: '100px', display: 'block' }}>
         <path d={area} fill={stroke} fillOpacity="0.14" />
@@ -79,7 +79,7 @@ function TradeCalendar({ trades }) {
     const loss = t.result === 'LOSS';
     return {
       fontSize: '8px',
-      fontWeight: 700,
+      fontWeight: 500,
       letterSpacing: '0.4px',
       padding: '1px 5px',
       borderRadius: '4px',
@@ -95,7 +95,7 @@ function TradeCalendar({ trades }) {
         <span style={titleStyle}>Trade calendar</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <button style={navBtn} onClick={() => setOffset(offset - 1)} aria-label="Previous month">‹</button>
-          <span style={{ color: 'var(--text-primary)', fontSize: '13px', fontWeight: 600, minWidth: '110px', textAlign: 'center' }}>{monthLabel}</span>
+          <span style={{ color: 'var(--text-primary)', fontSize: '13px', fontWeight: 500, minWidth: '110px', textAlign: 'center' }}>{monthLabel}</span>
           <button style={navBtn} onClick={() => setOffset(offset + 1)} aria-label="Next month">›</button>
           {offset !== 0 && (
             <button style={{ ...navBtn, color: 'var(--accent-primary)', borderColor: 'var(--accent-primary)' }} onClick={() => setOffset(0)}>Today</button>
@@ -104,7 +104,7 @@ function TradeCalendar({ trades }) {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', marginBottom: '4px' }}>
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-          <span key={d} style={{ color: 'var(--text-tertiary)', fontSize: '10px', fontWeight: 600, textAlign: 'right', padding: '0 4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{d}</span>
+          <span key={d} style={{ color: 'var(--text-tertiary)', fontSize: '10px', fontWeight: 500, textAlign: 'right', padding: '0 4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{d}</span>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px' }}>
@@ -134,20 +134,20 @@ function TradeCalendar({ trades }) {
                 overflow: 'hidden'
               }}
             >
-              <div style={{ textAlign: 'right', fontSize: '10px', fontWeight: 600, color: isToday ? 'var(--accent-primary)' : 'var(--text-tertiary)' }}>{d}</div>
+              <div style={{ textAlign: 'right', fontSize: '10px', fontWeight: 500, color: isToday ? 'var(--accent-primary)' : 'var(--text-tertiary)' }}>{d}</div>
               {shown.map((t, j) => {
                 const pnl = pnlOf(t);
                 const isDecided = ['WIN', 'LOSS'].includes(t.result);
                 return (
                   <div key={j} style={{ marginTop: '3px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ ...mono, fontSize: '10px', fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ ...mono, fontSize: '10px', fontWeight: 500, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {t.symbol || t.pair || '—'}
                       </span>
                       <span style={resultTag(t)}>{t.result === 'PENDING' ? 'OPEN' : t.result}</span>
                     </div>
                     {isDecided && (
-                      <div style={{ ...mono, fontSize: '9px', fontWeight: 600, color: pnl >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
+                      <div style={{ ...mono, fontSize: '9px', fontWeight: 500, color: pnl >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
                         {fmtMoney(pnl)}
                       </div>
                     )}
@@ -200,7 +200,7 @@ function Streaks({ trades }) {
   return (
     <div style={card}>
       <div style={titleStyle}>Current streak</div>
-      <div style={{ ...mono, color, fontSize: '30px', fontWeight: 700 }}>{label}</div>
+      <div style={{ ...mono, color, fontSize: '22px', fontWeight: 500 }}>{label}</div>
       <div style={{ color: 'var(--text-tertiary)', fontSize: '11px', marginTop: '4px' }}>
         best win streak: {s.longestWin}
       </div>

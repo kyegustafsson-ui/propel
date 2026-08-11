@@ -147,7 +147,7 @@ function WeeklyGoals({ isEmbedded = false }) {
       {/* Completion Progress - Show in both modes */}
       <div style={{ marginBottom: '20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-          <span style={{ fontSize: '14px', fontWeight: '600' }}>Completion</span>
+          <span style={{ fontSize: '14px', fontWeight: '500' }}>Completion</span>
           <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
             {completedCount} of {goals.length}
           </span>
