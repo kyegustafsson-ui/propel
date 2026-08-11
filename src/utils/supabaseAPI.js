@@ -276,3 +276,6 @@ export function activateSupabaseAPI() {
 }
 
 export default SupabaseAPI;
+
+// v1.9: exported for schema-mapping tests only
+export { toSnakeTrade, toCamelTrade, TRADE_TO_CAMEL };
