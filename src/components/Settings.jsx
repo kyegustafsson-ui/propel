@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
+import { localDateKey } from '../utils/dashboardMetrics';
 import {
   Gear as SettingsIcon,
   Palette,
@@ -801,6 +802,75 @@ function Settings() {
                                     }}
                                   />
                                 </div>
+
+                                {(accountDetails[accountName]?.type || details.type) === 'XFA' && (
+                                  <div>
+                                    <label style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px', fontWeight: '500' }}>Days Between Payouts</label>
+                                    <input
+                                      type="number"
+                                      min="1"
+                                      value={accountDetails[accountName]?.payoutDays || ''}
+                                      onChange={(e) => {
+                                        const updated = { ...accountDetails };
+                                        updated[accountName] = {
+                                          ...details,
+                                          payoutDays: e.target.value,
+                                          // starting a countdown implies a cycle start date
+                                          payoutResetAt: accountDetails[accountName]?.payoutResetAt || localDateKey()
+                                        };
+                                        setAccountDetails(updated);
+                                        localStorage.setItem('accountDetails', JSON.stringify(updated));
+                                      }}
+                                      onClick={(e) => e.stopPropagation()}
+                                      placeholder="e.g., 14"
+                                      style={{
+                                        width: '100%',
+                                        background: 'var(--bg-secondary)',
+                                        color: 'var(--text-primary)',
+                                        border: '1px solid var(--border-color)',
+                                        borderRadius: '6px',
+                                        padding: '10px 12px',
+                                        fontSize: '14px',
+                                        fontFamily: 'inherit'
+                                      }}
+                                    />
+                                    {accountDetails[accountName]?.payoutDays && (() => {
+                                      const resetAt = accountDetails[accountName]?.payoutResetAt;
+                                      const elapsed = resetAt ? Math.floor((Date.now() - new Date(resetAt + 'T00:00:00')) / 86400000) : 0;
+                                      const left = Math.max(0, Number(accountDetails[accountName].payoutDays) - elapsed);
+                                      return (
+                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '8px' }}>
+                                          <span style={{ fontSize: '12px', color: left === 0 ? 'var(--accent-success)' : 'var(--text-secondary)' }}>
+                                            {left === 0 ? '✓ Payout eligible' : `${left} day${left === 1 ? '' : 's'} until payout`}
+                                            <span style={{ color: 'var(--text-muted)' }}> · cycle started {resetAt}</span>
+                                          </span>
+                                          <button
+                                            type="button"
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              const updated = { ...accountDetails };
+                                              updated[accountName] = { ...details, payoutResetAt: localDateKey() };
+                                              setAccountDetails(updated);
+                                              localStorage.setItem('accountDetails', JSON.stringify(updated));
+                                            }}
+                                            title="Click after taking a payout — restarts the countdown from today"
+                                            style={{
+                                              background: 'transparent',
+                                              border: '1px solid var(--border-color)',
+                                              color: 'var(--text-secondary)',
+                                              borderRadius: '6px',
+                                              padding: '4px 10px',
+                                              fontSize: '11px',
+                                              fontWeight: 500
+                                            }}
+                                          >
+                                            Took a payout — reset
+                                          </button>
+                                        </div>
+                                      );
+                                    })()}
+                                  </div>
+                                )}
 
                                 {(accountDetails[accountName]?.type || details.type) === 'EVAL' && (
                                   <div>

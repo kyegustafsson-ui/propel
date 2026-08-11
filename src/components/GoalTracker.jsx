@@ -135,6 +135,19 @@ function GoalTracker({ trades, stats }) {
               <strong style={{ color: 'var(--accent-success)' }}>✓ Payout goal achieved!</strong>
             )}
           </div>
+
+          {/* v1.9.1: XFA payout countdown from Settings → Accounts */}
+          {details.type === 'XFA' && details.payoutDays && details.payoutResetAt && (() => {
+            const elapsed = Math.floor((Date.now() - new Date(details.payoutResetAt + 'T00:00:00')) / 86400000);
+            const left = Math.max(0, Number(details.payoutDays) - elapsed);
+            return (
+              <div style={{ marginTop: '10px', fontSize: '13px', color: left === 0 ? 'var(--accent-success)' : 'var(--text-secondary)' }}>
+                {left === 0
+                  ? '✓ Payout window open — take it, then hit reset in Settings'
+                  : <><strong>{left} day{left === 1 ? '' : 's'}</strong> until payout window opens</>}
+              </div>
+            );
+          })()}
         </div>
       </div>
 

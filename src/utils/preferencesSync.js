@@ -63,7 +63,10 @@ async function pushAccountDetails(details) {
     size: d.size === '' || d.size == null ? null : Number(d.size),
     max_drawdown: d.maxDrawdown === '' || d.maxDrawdown == null ? null : Number(d.maxDrawdown),
     profit_target: d.profitTarget === '' || d.profitTarget == null ? null : Number(d.profitTarget),
-    consistency_rule: d.consistencyRule == null ? 80 : Number(d.consistencyRule)
+    consistency_rule: d.consistencyRule == null ? 80 : Number(d.consistencyRule),
+    // v1.9.1: XFA payout cycle (needs supabase/migration-v1.9.1.sql)
+    payout_days: d.payoutDays === '' || d.payoutDays == null ? null : Number(d.payoutDays),
+    payout_reset_at: d.payoutResetAt || null
   }));
   if (rows.length) {
     await supabase.from('accounts').upsert(rows, { onConflict: 'user_id,name' });
@@ -161,7 +164,9 @@ export async function hydrateFromCloud() {
           maxDrawdown: r.max_drawdown ?? '',
           type: r.type || 'LIVE',
           profitTarget: r.profit_target ?? '',
-          consistencyRule: r.consistency_rule ?? 80
+          consistencyRule: r.consistency_rule ?? 80,
+          payoutDays: r.payout_days ?? '',
+          payoutResetAt: r.payout_reset_at ?? ''
         };
       }
       writeLocal('tradingAccounts', names);
