@@ -1,20 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Icon from './Icon';
 import { Target, CheckCircle, Warning, TrendUp, List, Calendar, ChartBar } from 'phosphor-react';
 import WeeklyGoals from './WeeklyGoals';
-import { localDateKey } from '../utils/dashboardMetrics';
+import { localDateKey, pnlOf } from '../utils/dashboardMetrics';
 
 function GoalTracker({ trades, stats }) {
   const [goals, setGoals] = useState({
-    accountStart: 50000,
-    accountTarget: 60000,
     winsNeeded: 5,
     winsAchieved: stats?.wins || 0,
-    maxDrawdown: 2000,
-    drawdownUsed: 1572,
     dailyWinTarget: 1,
     daysTraded: 0
   });
+
+  // v1.9: real account data — was hardcoded 50k/2000/1572 demo values.
+  // Pulled from the active account's Settings → Accounts details.
+  const activeAccount = localStorage.getItem('activeAccount') || '__ALL__';
+  const accountDetails = JSON.parse(localStorage.getItem('accountDetails') || '{}');
+  const details = (activeAccount !== '__ALL__' && accountDetails[activeAccount]) || {};
+  const maxDrawdown = parseFloat(details.maxDrawdown) || null;
+
+  // Real drawdown used: worst peak-to-trough dip on the cumulative P&L curve
+  const drawdownUsed = useMemo(() => {
+    const sorted = [...trades].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    let cum = 0, peak = 0, maxDD = 0;
+    sorted.forEach((t) => {
+      cum += pnlOf(t);
+      if (cum > peak) peak = cum;
+      if (peak - cum > maxDD) maxDD = peak - cum;
+    });
+    return Math.round(maxDD);
+  }, [trades]);
 
   useEffect(() => {
     // Calculate days traded
@@ -27,7 +42,7 @@ function GoalTracker({ trades, stats }) {
   }, [trades, stats]);
 
   const progressPercent = (goals.winsAchieved / goals.winsNeeded) * 100;
-  const drawdownPercent = (goals.drawdownUsed / goals.maxDrawdown) * 100;
+  const drawdownPercent = maxDrawdown ? Math.min(100, (drawdownUsed / maxDrawdown) * 100) : 0;
   const daysRemaining = goals.winsNeeded - goals.winsAchieved;
 
   const todayTrades = trades.filter(t => t.date === localDateKey());
@@ -80,7 +95,7 @@ function GoalTracker({ trades, stats }) {
       {/* Payout Goal Progress */}
       <div className="card">
         <div className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon as={Target} size={18} /> XFA Payout Goal: 5 Winning Days
+          <Icon as={Target} size={18} /> {activeAccount !== '__ALL__' ? `${activeAccount} — ` : ''}Payout Goal: {goals.winsNeeded} Winning Days
         </div>
 
         <div style={{ marginBottom: '20px' }}>
@@ -123,59 +138,72 @@ function GoalTracker({ trades, stats }) {
         </div>
       </div>
 
-      {/* Drawdown Monitor */}
+      {/* Drawdown Monitor — real peak-to-trough from trades vs account limit */}
       <div className="card" style={{ borderLeft: '3px solid var(--accent-warning)' }}>
         <div className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Icon as={ChartBar} size={18} /> Drawdown Status
         </div>
 
-        <div style={{ marginBottom: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <span style={{ fontSize: '14px', fontWeight: '500' }}>Used / Allowed</span>
-            <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-              ${goals.drawdownUsed.toLocaleString()} / ${goals.maxDrawdown.toLocaleString()}
-            </span>
-          </div>
+        {maxDrawdown ? (
+          <>
+            <div style={{ marginBottom: '20px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <span style={{ fontSize: '14px', fontWeight: '500' }}>Used / Allowed</span>
+                <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
+                  ${drawdownUsed.toLocaleString()} / ${maxDrawdown.toLocaleString()}
+                </span>
+              </div>
 
-          <div
-            style={{
-              width: '100%',
-              height: '28px',
-              background: 'var(--bg-tertiary)',
-              borderRadius: '6px',
-              overflow: 'hidden',
-              border: '1px solid var(--border-color)'
-            }}
-          >
-            <div
-              style={{
-                width: `${drawdownPercent}%`,
-                height: '100%',
-                background: drawdownPercent > 75 ? 'var(--accent-danger)' : drawdownPercent > 50 ? 'var(--accent-warning)' : 'var(--accent-success)',
-                transition: 'width 0.3s ease'
-              }}
-            />
-          </div>
+              <div
+                style={{
+                  width: '100%',
+                  height: '28px',
+                  background: 'var(--bg-tertiary)',
+                  borderRadius: '6px',
+                  overflow: 'hidden',
+                  border: '1px solid var(--border-color)'
+                }}
+              >
+                <div
+                  style={{
+                    width: `${drawdownPercent}%`,
+                    height: '100%',
+                    background: drawdownPercent > 75 ? 'var(--accent-danger)' : drawdownPercent > 50 ? 'var(--accent-warning)' : 'var(--accent-success)',
+                    transition: 'width 0.3s ease'
+                  }}
+                />
+              </div>
 
-          <div style={{ marginTop: '12px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-            Remaining buffer: <strong>${(goals.maxDrawdown - goals.drawdownUsed).toLocaleString()}</strong>
-          </div>
-        </div>
+              <div style={{ marginTop: '12px', fontSize: '13px', color: 'var(--text-secondary)' }}>
+                Remaining buffer: <strong>${Math.max(0, maxDrawdown - drawdownUsed).toLocaleString()}</strong>
+                <span style={{ color: 'var(--text-muted)' }}> · worst peak-to-trough on your P&amp;L curve</span>
+              </div>
+            </div>
 
-        <div
-          style={{
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid var(--accent-warning)',
-            borderRadius: '6px',
-            padding: '12px',
-            fontSize: '12px',
-            color: '#fcd34d',
-            lineHeight: '1.6'
-          }}
-        >
-          <Icon as={Warning} size={16} style={{ marginRight: '6px', flexShrink: 0 }} /> <strong>Warning:</strong> You have {((goals.maxDrawdown - goals.drawdownUsed) / goals.maxDrawdown * 100).toFixed(0)}% buffer remaining.
-          Focus on clean setups only.
-        </div>
+            {drawdownPercent > 50 && (
+              <div
+                style={{
+                  background: 'rgba(245, 158, 11, 0.1)',
+                  border: '1px solid var(--accent-warning)',
+                  borderRadius: '6px',
+                  padding: '12px',
+                  fontSize: '12px',
+                  color: 'var(--accent-warning)',
+                  lineHeight: '1.6'
+                }}
+              >
+                <Icon as={Warning} size={16} style={{ marginRight: '6px', flexShrink: 0 }} /> <strong>Warning:</strong> Only {(100 - drawdownPercent).toFixed(0)}% of your drawdown buffer remains.
+                Focus on clean setups only.
+              </div>
+            )}
+          </>
+        ) : (
+          <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            {activeAccount === '__ALL__'
+              ? 'Select a specific account to track drawdown against its limit.'
+              : `Set a max drawdown for ${activeAccount} in Settings → Accounts to activate this monitor.`}
+          </div>
+        )}
       </div>
 
       {/* Daily Average Needed */}

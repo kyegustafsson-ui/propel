@@ -174,9 +174,11 @@ function Settings() {
     }
   };
 
-  const createBackup = () => {
+  const createBackup = async () => {
     try {
-      const trades = JSON.parse(localStorage.getItem('trading_app_trades')) || [];
+      // v1.9: pull trades from the active data API (Supabase when logged in).
+      // localStorage is a stale cache post-login — backups were exporting it.
+      const trades = await window.tradingAPI.getTrades();
       const patterns = JSON.parse(localStorage.getItem('customPatterns')) || [];
       const rules = JSON.parse(localStorage.getItem('tradingRules')) || [];
       const accounts = JSON.parse(localStorage.getItem('tradingAccounts')) || [];
@@ -189,7 +191,7 @@ function Settings() {
         rules,
         accounts,
         accountDetails,
-        version: '1.2.3'
+        version: '1.9.0'
       };
 
       const dataStr = JSON.stringify(backup, null, 2);

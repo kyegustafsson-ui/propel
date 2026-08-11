@@ -17,7 +17,7 @@ function LockedScreen({ reason }) {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '24px',
-      background: 'linear-gradient(180deg, #1a0a14 0%, #0a050c 38%, #000000 70%)',
+      background: '#000000',
       fontFamily: "'Inter', system-ui, sans-serif",
       color: '#ffffff'
     }}>

@@ -9,7 +9,7 @@ import { localDateKey, pnlOf } from '../utils/dashboardMetrics';
 
 const DEFAULT_ACCOUNTS = [];
 
-function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUNTS }) {
+function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUNTS, trades: liveTrades = [] }) {
   const [slide, setSlide] = useState(0);
   const confluenceList = (JSON.parse(localStorage.getItem('customPatterns')) || []).map(p => p.name);
   const [formData, setFormData] = useState({
@@ -145,7 +145,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
         const currentAccount = formData.account || '';
         const details = accountDetails[currentAccount] || {};
         const accountSize = parseFloat(details.size || 0);
-        const trades = JSON.parse(localStorage.getItem('trading_app_trades')) || [];
+        const trades = liveTrades;
         const profitLoss = trades.reduce((sum, trade) => sum + pnlOf(trade), 0);
         const currentBalance = accountSize + profitLoss;
         finalRiskAmount = (parseFloat(formData.riskAmount) / 100 * currentBalance).toFixed(2);
@@ -166,7 +166,8 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
 
     // Local, offline insight analysis (always on, no API key required)
     try {
-      const pastTrades = LocalStorageAPI.getTrades();
+      // v1.9: use live trades (cloud when logged in) — LocalStorageAPI is stale post-login
+      const pastTrades = liveTrades.length ? liveTrades : LocalStorageAPI.getTrades();
       const analysis = InsightsEngine.analyzeTrade(tradeData, pastTrades);
       setAiAnalysis(analysis);
     } catch (error) {
@@ -296,7 +297,7 @@ function TradeLoggerSlides({ onTradeLocked, isLoading, accounts = DEFAULT_ACCOUN
         const accountSize = parseFloat(details.size || 0);
 
         // Calculate current balance from trades
-        const trades = JSON.parse(localStorage.getItem('trading_app_trades')) || [];
+        const trades = liveTrades;
         const profitLoss = trades.reduce((sum, trade) => {
           if (trade.result === 'WIN') {
             const risk = parseFloat(trade.riskAmount || 0);

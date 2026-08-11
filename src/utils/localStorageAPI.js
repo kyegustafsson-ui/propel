@@ -134,10 +134,7 @@ export const LocalStorageAPI = {
         totalTrades,
         wins,
         losses,
-        winRate: parseFloat(winRate),
-        accountValue: 50000,
-        dayPnL: '+250',
-        monthPnL: '+1250'
+        winRate: parseFloat(winRate)
       };
     } catch (error) {
       console.error('Failed to get stats:', error);

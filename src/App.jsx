@@ -596,7 +596,7 @@ function AppContent() {
           <Suspense fallback={<div style={{ padding: '40px', color: 'var(--text-secondary)', fontSize: '13px' }}>Loading…</div>}>
           {activeTab === 'logger' && (
             connection.isOnline
-              ? <TradeLoggerSlides onTradeLocked={handleTradeLocked} isLoading={loading} accounts={accounts} />
+              ? <TradeLoggerSlides onTradeLocked={handleTradeLocked} isLoading={loading} accounts={accounts} trades={filteredTrades} />
               : <OfflineLogger status={connection.status} onRetry={connection.refresh} />
           )}
           {activeTab === 'dashboard' && (

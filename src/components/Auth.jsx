@@ -78,7 +78,7 @@ function Auth() {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '24px',
-    background: 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 50%)',
+    background: '#000000',
     fontFamily: "'Inter', system-ui, sans-serif",
     color: '#ffffff'
   };
