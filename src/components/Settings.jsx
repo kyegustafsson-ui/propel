@@ -1067,7 +1067,7 @@ function Settings() {
                   <div style={{ maxWidth: '700px' }}>
                     <div style={{ background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.2)', borderRadius: '6px', padding: '12px', marginBottom: '24px', fontSize: '13px', color: 'var(--text-secondary)', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                       <Icon as={List} size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
-                      <div>Create your own rules to enforce discipline. Add 1-2 you actually enforce — quality over quantity.</div>
+                      <div>Create your own rules to enforce discipline.</div>
                     </div>
 
                     {/* Add New Rule Section */}
