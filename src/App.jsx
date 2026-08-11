@@ -32,6 +32,24 @@ import { activateSupabaseAPI } from './utils/supabaseAPI';
 import useFirstLoginMigration from './hooks/useFirstLoginMigration';
 import { enablePreferencesSync, hydrateFromCloud } from './utils/preferencesSync';
 
+// v1.9: shared boot screen — wordmark on flat black, matches the static
+// splash in public/index.html so app startup reads as one continuous state.
+function BootScreen({ label }) {
+  return (
+    <div style={{
+      position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
+      alignItems: 'center', justifyContent: 'center', gap: '14px', background: '#000000'
+    }}>
+      <span style={{ fontSize: '28px', fontWeight: 500, letterSpacing: '-1px', fontFamily: "'Inter', system-ui, sans-serif" }}>
+        <span style={{ color: '#6088fb' }}>prop</span>
+        <span style={{ color: '#f7f8f8' }}>el</span>
+        <span style={{ color: '#6088fb' }}>.</span>
+      </span>
+      {label && <span style={{ fontSize: '13px', color: '#6f7480', fontFamily: "'Inter', system-ui, sans-serif" }}>{label}</span>}
+    </div>
+  );
+}
+
 function App() {
   const { user, loading } = useAuth();
   const [hydrated, setHydrated] = useState(!user);
@@ -59,13 +77,7 @@ function App() {
   const migration = useFirstLoginMigration(user);
 
   if (loading) {
-    return (
-      <div style={{
-        position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 50%)',
-        color: 'rgba(255, 255, 255, 0.7)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '14px'
-      }}>Loading…</div>
-    );
+    return <BootScreen />;
   }
 
   if (!user) {
@@ -75,30 +87,13 @@ function App() {
   // Block on hydrate so AppContent doesn't render with stale localStorage from
   // a previous user's session before cloud data lands.
   if (!hydrated) {
-    return (
-      <div style={{
-        position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 50%)',
-        color: 'rgba(255, 255, 255, 0.7)', fontFamily: "'Inter', system-ui, sans-serif", fontSize: '14px'
-      }}>Syncing your account…</div>
-    );
+    return <BootScreen label="Syncing your account…" />;
   }
 
   // While we're checking for / uploading local data, block the main app so the
   // user doesn't see an empty dashboard before their data appears.
   if (migration.status === 'checking' || migration.status === 'uploading') {
-    return (
-      <div style={{
-        position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        background: 'linear-gradient(180deg, #0a1736 0%, #050a1c 18%, #000000 50%)',
-        color: '#ffffff', fontFamily: "'Inter', system-ui, sans-serif", gap: '12px'
-      }}>
-        <div style={{ fontSize: '15px', fontWeight: 500 }}>
-          {migration.status === 'checking' ? 'Checking for local data…' : 'Uploading your local data to the cloud…'}
-        </div>
-        <div style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.6)' }}>One-time only. Hang tight.</div>
-      </div>
-    );
+    return <BootScreen label={migration.status === 'checking' ? 'Checking for local data…' : 'Uploading your local data — one-time only'} />;
   }
 
   return <AppContent />;

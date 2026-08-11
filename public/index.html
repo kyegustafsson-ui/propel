@@ -26,8 +26,29 @@
         font-family: var(--font-family);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        background: #0a0e27;
+        background: #000000;
         color: #e0e0e0;
+      }
+
+      /* Boot splash — visible from window-open until React mounts and
+         replaces #root's children. Pure static HTML: no JS required. */
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000000;
+      }
+      #boot-splash .wordmark {
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -1px;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.55; }
       }
 
       code {
@@ -38,6 +59,10 @@
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-splash">
+        <span class="wordmark"><span style="color:#6088fb">prop</span><span style="color:#f7f8f8">el</span><span style="color:#6088fb">.</span></span>
+      </div>
+    </div>
   </body>
 </html>
